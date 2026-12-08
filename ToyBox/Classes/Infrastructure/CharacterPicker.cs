@@ -1,102 +1,96 @@
-﻿// Copyright < 2021 > Narria (github user Cabarius) - License: MIT
-using Kingmaker;
+﻿using Kingmaker;
 using Kingmaker.Designers;
 using Kingmaker.EntitySystem.Entities;
-using Kingmaker.Mechanics.Entities;
-using ModKit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Kingmaker.UnitLogic;
+using ToyBox.Infrastructure.Utilities;
 using UnityEngine;
-using static ModKit.UI;
 
-namespace ToyBox {
-    public class CharacterPicker {
-        public static NamedFunc<List<BaseUnitEntity>>[] PartyFilterChoices = null;
-        private static readonly Player partyFilterPlayer = null;
-        public static float nearbyRange = 25;
-        public static IEnumerable<BaseUnitEntity> GetTargetsAround(Vector3 point, int radius, bool checkLOS = true, bool includeDead = false) {
-            foreach (AbstractUnitEntity abstractUnitEntity in Game.Instance.State.AllUnits.OfType<BaseUnitEntity>()) {
-                BaseUnitEntity baseUnitEntity = (BaseUnitEntity)abstractUnitEntity;
-                if ((!baseUnitEntity.LifeState.IsDead || includeDead) && !baseUnitEntity.Features.IsUntargetable && baseUnitEntity.IsUnitInRangeCells(point, radius, checkLOS)) {
-                    yield return baseUnitEntity;
-                }
-            }
-            yield break;
-        }
-        public static NamedFunc<List<BaseUnitEntity>>[] GetPartyFilterChoices() {
-            if (partyFilterPlayer != Game.Instance.Player) PartyFilterChoices = null;
-            if (Game.Instance.Player != null && PartyFilterChoices == null) {
-                PartyFilterChoices = new NamedFunc<List<BaseUnitEntity>>[] {
-                    new NamedFunc<List<BaseUnitEntity>>("Party".localize(), () => Game.Instance.Player.Party),
-                    new NamedFunc<List<BaseUnitEntity>>("Party & Pets".localize(), () => Game.Instance.Player.m_PartyAndPets),
-                    new NamedFunc<List<BaseUnitEntity>>("All".localize(), () => Game.Instance.Player.AllCharactersAndStarships),
-                    new NamedFunc<List<BaseUnitEntity>>("Active".localize(), () => Game.Instance.Player.ActiveCompanions),
-                    new NamedFunc<List<BaseUnitEntity>>("Remote".localize(), () => Game.Instance.Player.m_RemoteCompanions),
-                    new NamedFunc<List<BaseUnitEntity>>("Custom".localize(), PartyUtils.GetCustomCompanions),
-                    new NamedFunc<List<BaseUnitEntity>>("Pets".localize(), PartyUtils.GetPets),
-                    new NamedFunc<List<BaseUnitEntity>>("Starships".localize(), () => Game.Instance.Player.AllStarships),
-                    //new NamedFunc<List<UnitEntityData>>("Familiars", Game.Instance.Player.Party.SelectMany(ch => ch.Familiars),
-                    new NamedFunc<List<BaseUnitEntity>>("Nearby".localize(), () => {
-                        var player = GameHelper.GetPlayerCharacter();
-                        return (player == null) ? new() : GetTargetsAround(player.Position, (int)nearbyRange , false, false).ToList();
-                    }),
-                    new NamedFunc<List<BaseUnitEntity>>("Friendly".localize(), () => Shodan.AllBaseUnits.Where((u) => u != null && !u.IsEnemy(GameHelper.GetPlayerCharacter())).ToList()),
-                    new NamedFunc<List<BaseUnitEntity>>("Enemies".localize(), () => Shodan.AllBaseUnits.Where((u) => u != null && u.IsEnemy(GameHelper.GetPlayerCharacter())).ToList()),
-                    new NamedFunc<List<BaseUnitEntity>>("All Units".localize(), () => Shodan.AllBaseUnits.m_Entities),
-               };
-            }
-            return PartyFilterChoices;
-        }
-        public static List<BaseUnitEntity> GetCharacterList() {
-            var partyFilterChoices = GetPartyFilterChoices();
-            return partyFilterChoices?[Main.Settings.selectedPartyFilter].func();
-        }
+namespace ToyBox.Infrastructure;
 
-        private static int _selectedIndex = 0;
-        public static BaseUnitEntity GetSelectedCharacter() {
-            var characters = GetCharacterList();
-            if (characters == null || characters.Count == 0) {
-                return Game.Instance.Player.MainCharacterEntity;
-            }
-            if (_selectedIndex >= characters.Count) _selectedIndex = 0;
-            return characters[_selectedIndex];
-        }
-        public static void ResetGUI() => _selectedIndex = 0;
-
-        public static NamedFunc<List<BaseUnitEntity>> OnFilterPickerGUI() {
-            var filterChoices = GetPartyFilterChoices();
-            if (filterChoices == null) { return null; }
-
-            var characterListFunc = TypePicker(
-                null,
-                ref Main.Settings.selectedPartyFilter,
-                filterChoices,
-                true
-                );
-            return characterListFunc;
-        }
-        public static void OnCharacterPickerGUI(float indent = 0) {
-
-            var characters = GetCharacterList();
-            if (characters == null) { return; }
-            using (HorizontalScope(AutoWidth())) {
-                Space(indent);
-                ActionSelectionGrid(ref _selectedIndex,
-                    characters.Select((ch) => ch.CharacterName).ToArray(),
-                    8,
-                    null,
-                    AutoWidth());
-            }
-            var selectedCharacter = GetSelectedCharacter();
-            if (selectedCharacter != null) {
-                using (HorizontalScope(AutoWidth())) {
-                    Space(indent);
-                    Label($"{selectedCharacter.CharacterName}".Orange().Bold(), AutoWidth());
-                    Space(5);
-                    Label("will be used for editing ".localize().Green());
-                }
+public static partial class CharacterPicker {
+    private const int m_CacheDuration = 1;
+    private static readonly Dictionary<CharacterListType, TimedCache<List<BaseUnitEntity>>> m_Lists = new() {
+        [CharacterListType.Party] = new(() => Game.Instance.Player.Party ?? [], m_CacheDuration),
+        [CharacterListType.PartyAndPets] = new(() => Game.Instance.Player.PartyAndPets ?? [], m_CacheDuration),
+        [CharacterListType.AllCharacters] = new(() => Game.Instance.Player.AllCharacters ?? [], m_CacheDuration),
+        [CharacterListType.Active] = new(() => Game.Instance.Player.ActiveCompanions ?? [], m_CacheDuration),
+        [CharacterListType.Remote] = new(() => Game.Instance.Player.RemoteCompanions?.ToList() ?? [], m_CacheDuration),
+        [CharacterListType.CustomCompanions] = new(() => Game.Instance.Player.AllCharacters.Where(u => u.IsCustomCompanion())?.ToList() ?? [], m_CacheDuration),
+        [CharacterListType.Pets] = new(() => Game.Instance.Player.AllCharacters.Where(u => u.IsPet)?.ToList() ?? [], m_CacheDuration),
+        [CharacterListType.Starships] = new(() => Game.Instance.Player.AllStarships ?? [], m_CacheDuration),
+        [CharacterListType.Nearby] = new(() => {
+            var player = GameHelper.GetPlayerCharacter();
+            return GameHelper.GetTargetsAround(player.Position, Settings.NearbyRange, false, false)?.ToList() ?? [];
+        }, m_CacheDuration),
+        [CharacterListType.Friendly] = new(() => {
+            var player = GameHelper.GetPlayerCharacter();
+            return Game.Instance.State.AllBaseUnits.Where(u => u != null && !u.IsEnemy(player))?.ToList() ?? [];
+        }, m_CacheDuration),
+        [CharacterListType.Enemies] = new(() => {
+            var player = GameHelper.GetPlayerCharacter();
+            return Game.Instance.State.AllBaseUnits.Where(u => u != null && u.IsEnemy(player))?.ToList() ?? [];
+        }, m_CacheDuration),
+        [CharacterListType.AllUnits] = new(() => Game.Instance.State.AllBaseUnits?.ToList() ?? [], m_CacheDuration)
+    };
+    public static CharacterListType CurrentList {
+        private set;
+        get;
+    }
+    private static WeakReference<BaseUnitEntity>? m_CurrentUnit;
+    public static BaseUnitEntity? CurrentUnit {
+        get {
+            if (m_CurrentUnit is not null && m_CurrentUnit.TryGetTarget(out var unit) && !unit.IsDisposed && !unit.IsDisposingNow) {
+                return unit;
+            } else {
+                return null;
             }
         }
     }
+    public static List<BaseUnitEntity> CurrentUnits {
+        get {
+            return m_Lists[CurrentList];
+        }
+    }
+    public static void InvalidateAllCaches() {
+        foreach (var list in m_Lists) {
+            list.Value.ForceRefresh();
+        }
+    }
+    public static bool OnFilterPickerGUI(int? xcols = null, params GUILayoutOption[] options) {
+        if (!IsInGame()) {
+            UI.Label(SharedStrings.ThisCannotBeUsedFromTheMainMenu.Red());
+            return false;
+        }
+        var current = CurrentList;
+        if (UI.SelectionGrid(ref current, xcols ?? Math.Min(11, m_Lists.Count), type => type.GetLocalized(), options)) {
+            CurrentList = current;
+            m_CurrentUnit = null;
+            return true;
+        }
+        return false;
+    }
+    public static bool OnCharacterPickerGUI(int? xcols = null, params GUILayoutOption[] options) {
+        if (!IsInGame()) {
+            UI.Label(SharedStrings.TheCharacterPickerCannotBeUsedFromTheMainMenu.Red());
+            return false;
+        }
+        var charactersList = CurrentUnits;
+        if (charactersList.Count == 0) {
+            UI.Label(m_ThereAreNoCharactersInThisList.Orange(), options);
+        } else {
+            var tmp = CurrentUnit;
+            if (UI.SelectionGrid(ref tmp, charactersList, xcols ?? Math.Min(8, charactersList.Count + 1), unit => ToyBoxUnitHelper.GetUnitName(unit), null, options)) {
+                if (tmp != null) {
+                    m_CurrentUnit = new(tmp);
+                } else {
+                    m_CurrentUnit = null;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    [LocalizedString("ToyBox_Infrastructure_CharacterPicker_ThereAreNoCharactersInThisList", "There are no characters in this list!")]
+    private static partial string m_ThereAreNoCharactersInThisList { get; }
 }

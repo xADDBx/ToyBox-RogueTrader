@@ -5,7 +5,7 @@
 GamePath.props
 # Rider
 .idea/
-
+UpdateBuildTools.bat
 # User-specific files
 *.rsuser
 *.suo
@@ -39,6 +39,7 @@ bld/
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
+.vshistory/
 
 #Visual Studio Code options directory
 .vscode/
@@ -370,3 +371,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /GitDiff
+/VersionCheckDesign.png

@@ -1,397 +1,568 @@
-﻿// Copyright < 2021 > Narria(github user Cabarius) - License: MIT
-using HarmonyLib;
-using Kingmaker;
-using Kingmaker.Blueprints;
+﻿using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.JsonSystem.BinaryFormat;
 using Kingmaker.Blueprints.JsonSystem.Converters;
+using Kingmaker.Blueprints.JsonSystem.Helpers;
 using Kingmaker.Localization;
 using Kingmaker.Modding;
-using ModKit;
+using Kingmaker.Utility.DotNetExtensions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Owlcat.Runtime.Core.Utility;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using ToyBox.classes.Infrastructure.Blueprints;
 
-namespace ToyBox {
-    public class SharedStringAssetPool : MonoSingleton<SharedStringAssetPool> {
-        public const int Size = 100;
-        private readonly ConcurrentQueue<SharedStringAsset> m_Pool = new();
-        private SemaphoreSlim m_Available;
-        private void Awake() {
-            m_Available = new SemaphoreSlim(0, int.MaxValue);
-            for (var i = 0; i < Size; i++) {
-                var inst = UnityEngine.ScriptableObject.CreateInstance<SharedStringAsset>();
-                m_Pool.Enqueue(inst);
-                m_Available.Release();
-            }
+namespace ToyBox.Infrastructure.Blueprints;
+
+public class BlueprintLoader {
+    private const int m_MaxFileStreamBlueprints = 1000;
+    private List<SimpleBlueprint?> m_BlueprintBeingLoaded = null!;
+    private List<SimpleBlueprint>? m_Blueprints;
+    private readonly Dictionary<Type, List<SimpleBlueprint>> m_BlueprintsByType = [];
+    private readonly HashSet<SimpleBlueprint> m_BlueprintsToAdd = [];
+    private readonly HashSet<string> m_BlueprintsToRemove = [];
+    public bool CanStart = false;
+    public readonly bool IsThreaded = false;
+    public static BlueprintLoader BPLoader { get; } = new();
+    // public readonly HashSet<string> BadBlueprints = ["ce0842546b73aa34b8fcf40a970ede68", "2e3280bf21ec832418f51bee5136ec7a", "b60252a8ae028ba498340199f48ead67", "fb379e61500421143b52c739823b4082", "5d2b9742ce82457a9ae7209dce770071"];
+    public BlueprintLoader() {
+        if (Settings.EnableThreadedBlueprintLoader) {
+            IsThreaded = true;
+            _ = SharedStringAssetPool.Instance;
+
+            var toPatch = AccessTools.Method(typeof(ResourcesLibrary), nameof(ResourcesLibrary.InitializeLibrary));
+            var patch = AccessTools.Method(typeof(BlueprintLoader), nameof(InitPatch));
+            _ = Main.HarmonyInstance.Patch(toPatch, postfix: new(patch));
+
+            var cacheTranspiler = new HarmonyMethod(typeof(BlueprintLoader), nameof(BlueprintsCache_ThreadSafeAccess));
+            toPatch = AccessTools.Method(typeof(BlueprintsCache), nameof(BlueprintsCache.AddCachedBlueprint));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(AddCachedBlueprintPatch));
+            _ = Main.HarmonyInstance.Patch(toPatch, postfix: new(patch), transpiler: cacheTranspiler);
+
+            toPatch = AccessTools.Method(typeof(BlueprintsCache), nameof(BlueprintsCache.RemoveCachedBlueprint));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(RemoveCachedBlueprintPatch));
+            _ = Main.HarmonyInstance.Patch(toPatch, prefix: new(patch), transpiler: cacheTranspiler);
+
+            toPatch = AccessTools.Method(typeof(BlueprintsCache), nameof(BlueprintsCache.Load));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(BlueprintsCache_LoadPrefix));
+            var patch2 = AccessTools.Method(typeof(BlueprintLoader), nameof(BlueprintsCache_LoadPostfix));
+            _ = Main.HarmonyInstance.Patch(toPatch, prefix: new(patch), postfix: new(patch2), transpiler: cacheTranspiler);
+
+            toPatch = AccessTools.Method(typeof(OwlcatModificationBlueprintPatcher), nameof(OwlcatModificationBlueprintPatcher.ApplyPatchEntry));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(OwlcatModificationBlueprintPatcher_ApplyPatchEntry));
+            _ = Main.HarmonyInstance.Patch(toPatch, prefix: new(patch));
+
+            toPatch = AccessTools.Method(typeof(OwlcatModificationBlueprintPatcher), nameof(OwlcatModificationBlueprintPatcher.GetJObject));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(OwlcatModificationBlueprintPatcher_GetJObject));
+            _ = Main.HarmonyInstance.Patch(toPatch, prefix: new(patch));
+
+            toPatch = AccessTools.Method(typeof(SharedStringConverter), nameof(SharedStringConverter.ReadJson));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(SharedStringConverter_ReadJson_Patch));
+            _ = Main.HarmonyInstance.Patch(toPatch, prefix: new(patch));
+
+            toPatch = AccessTools.Method(typeof(BlueprintFieldsTraverser), nameof(BlueprintFieldsTraverser.GetUnitySerializedFields));
+            patch = AccessTools.Method(typeof(BlueprintLoader), nameof(BlueprintFieldsTraverser_GetUnitySerializedFields));
+            _ = Main.HarmonyInstance.Patch(toPatch, transpiler: new(patch));
         }
-        private void OnDestroy() {
-            while (m_Pool.TryDequeue(out var result)) {
-                Destroy(result);
-            }
-            m_Available.Dispose();
-        }
-        private void Update() {
-            var toAdd = Size - m_Pool.Count;
-            for (var i = 0; i < toAdd; i++) {
-                var inst = UnityEngine.ScriptableObject.CreateInstance<SharedStringAsset>();
-                m_Pool.Enqueue(inst);
-                m_Available.Release();
-            }
-        }
-        public SharedStringAsset Request() {
-            if (UnityEngine.Object.CurrentThreadIsMainThread()) {
-                return UnityEngine.ScriptableObject.CreateInstance<SharedStringAsset>();
-            } else {
-                m_Available.Wait();
-                if (m_Pool.TryDequeue(out var requested)) {
-                    return requested;
+    }
+    public List<SimpleBlueprint>? GetBlueprints(Action<IEnumerable<SimpleBlueprint>>? blueprintsAreLoadedCallback = null) {
+        if (m_Blueprints == null) {
+            lock (this) {
+                if (blueprintsAreLoadedCallback != null) {
+                    _ = m_OnFinishLoadingCallback.Add(blueprintsAreLoadedCallback);
+                }
+                if (IsLoading) {
+                    return null;
                 } else {
-                    Mod.Log($"[Critical] SharedStringAssetPool had no instance in pool despite signalling availability! {new StackTrace()}");
-                    throw new InvalidOperationException($"SharedStringAssetPool had no instance in pool");
+                    Debug($"Starting Blueprint Loading");
+                    Load((bps) => {
+                        lock (m_BlueprintsToAdd) {
+                            bps.AddRange(m_BlueprintsToAdd);
+                            m_BlueprintsToAdd.Clear();
+                        }
+                        lock (m_BlueprintsToRemove) {
+                            _ = bps.RemoveAll(bp => m_BlueprintsToRemove.Contains(bp.AssetGuid));
+                            m_BlueprintsToRemove.Clear();
+                        }
+                        m_Blueprints = bps;
+                        if (BlueprintIdCache.NeedsCacheRebuilt) {
+                            BlueprintIdCache.RebuildCache(m_Blueprints);
+                        }
+                        lock (m_BlueprintsByType) {
+                            m_BlueprintsByType.Clear();
+                        }
+                    });
+                    return null;
+                }
+            }
+        } else {
+            if (m_BlueprintsToAdd.Count > 0) {
+                lock (m_BlueprintsToAdd) {
+                    m_Blueprints.AddRange(m_BlueprintsToAdd);
+                    m_BlueprintsToAdd.Clear();
+                }
+            }
+            if (m_BlueprintsToRemove.Count > 0) {
+                lock (m_BlueprintsToRemove) {
+                    _ = m_Blueprints.RemoveAll(bp => m_BlueprintsToRemove.Contains(bp.AssetGuid));
+                    m_BlueprintsToRemove.Clear();
+                }
+            }
+            blueprintsAreLoadedCallback?.Invoke(m_Blueprints);
+            return m_Blueprints;
+        }
+    }
+    public static IEnumerable<SimpleBlueprint>? BlueprintsOfType(Type type, Action<IEnumerable<SimpleBlueprint>>? onFinishLoadingCallback = null) {
+        return (IEnumerable<SimpleBlueprint>)AccessTools.Method(typeof(BlueprintLoader), nameof(GetBlueprintsOfType)).MakeGenericMethod(type).Invoke(BPLoader, [onFinishLoadingCallback]);
+    }
+
+    public IEnumerable<BPType>? GetBlueprintsOfType<BPType>(Action<IEnumerable<BPType>>? onFinishLoadingCallback = null) where BPType : notnull, SimpleBlueprint {
+        if (m_Blueprints == null) {
+            if (Settings.UseBPIdCache && !BlueprintIdCache.NeedsCacheRebuilt) {
+                var hasCached = false;
+                List<SimpleBlueprint>? bps;
+                lock (m_BlueprintsByType) {
+                    hasCached = m_BlueprintsByType.TryGetValue(typeof(BPType), out bps);
+                }
+                if (hasCached) {
+                    var bps2 = bps.Cast<BPType>();
+                    onFinishLoadingCallback?.Invoke(bps2);
+                    return bps2;
+                } else if (BlueprintIdCache.Instance.IdsByType.TryGetValue(typeof(BPType), out var ids) && ids?.Count > 0) {
+                    Load(bps => {
+                        lock (m_BlueprintsToAdd) {
+                            // OfType is lazy; fully evaluate the collection to prevent InvalidOperationException
+                            IEnumerable<BPType> toAdd = [.. m_BlueprintsToAdd.OfType<BPType>()];
+                            if (toAdd != null) {
+                                m_BlueprintsToAdd.ExceptWith(toAdd);
+                                bps.AddRange(toAdd);
+                            }
+                        }
+                        // Is this really necessary?
+                        lock (m_BlueprintsToRemove) {
+                            if (m_BlueprintsToRemove.Count > 0) {
+                                bps.ToArray().ForEach(bp => {
+                                    if (m_BlueprintsToRemove.Contains(bp.AssetGuid)) {
+                                        _ = m_BlueprintsToRemove.Remove(bp.AssetGuid);
+                                        _ = bps.Remove(bp);
+                                    }
+                                });
+                            }
+                        }
+                        lock (m_BlueprintsByType) {
+                            m_BlueprintsByType[typeof(BPType)] = bps;
+                        }
+                        onFinishLoadingCallback?.Invoke(bps.Cast<BPType>());
+                    }, ids);
+                    return null;
+                }
+            }
+            return GetBlueprints((onFinishLoadingCallback == null) ? null : (IEnumerable<SimpleBlueprint> bps2) => onFinishLoadingCallback(bps2.OfType<BPType>()))
+                ?.OfType<BPType>();
+        } else {
+            IEnumerable<BPType>? bps = null;
+            if (Settings.UseBPIdCache && !BlueprintIdCache.NeedsCacheRebuilt) {
+                lock (m_BlueprintsByType) {
+                    if (m_BlueprintsByType.TryGetValue(typeof(BPType), out var bps2)) {
+                        bps = bps2.Cast<BPType>();
+                    }
+                }
+            }
+            bps ??= m_Blueprints.OfType<BPType>();
+            onFinishLoadingCallback?.Invoke(bps);
+            return bps;
+        }
+    }
+    public IEnumerable<BPType> GetBlueprintsByGuids<BPType>(IEnumerable<string> guids) where BPType : SimpleBlueprint {
+        foreach (var guid in guids) {
+            if (ResourcesLibrary.TryGetBlueprint(guid) is BPType bp) {
+                yield return bp;
+            }
+        }
+    }
+    private int m_TotalLoading;
+    private int m_EstimateLoaded;
+    private readonly HashSet<Action<IEnumerable<SimpleBlueprint>>> m_OnFinishLoadingCallback = [];
+    private Action<List<SimpleBlueprint>> m_OnFinishLoading = null!;
+    private ConcurrentDictionary<string, object>[]? m_StartedLoadingShards;
+    private readonly List<Task> m_WorkerTasks = [];
+    private ConcurrentQueue<(int start, int end)> m_ChunkQueue = null!;
+    [Obsolete("FasterAreaLoads gets this via reflection ._.; Prefer the HashSet overload. Remove this soon.")]
+    private void Load(Action<List<SimpleBlueprint>> callback, ISet<string>? toLoad) {
+        Load(callback, toLoad as HashSet<string>);
+    }
+    private void Load(Action<List<SimpleBlueprint>> callback, HashSet<string>? toLoad = null) {
+        // If:
+        // 1. Is Loading
+        // 2. Or: Is not set as startable and has null m_PackFile (if Hotreloading is used, CanStart is false even though it should be possible to load
+        // 3. Or: Already loaded
+        if (IsLoading || (!CanStart && ResourcesLibrary.BlueprintsCache.m_PackFile == null) || m_Blueprints != null) {
+            return;
+        }
+
+        m_EstimateLoaded = 0;
+        var numberOfShards = Math.Max(1, Settings.BlueprintsLoaderNumShards);
+        var estimatedBlueprintCount = toLoad?.Count ?? ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints.Count;
+        var averageShardCapacity = (estimatedBlueprintCount + numberOfShards - 1) / numberOfShards;
+        var shardCapacity = Math.Max(31, averageShardCapacity + Math.Max(1, averageShardCapacity / 10));
+        var shardConcurrency = Math.Max(1, (Settings.BlueprintsLoaderNumThreads + numberOfShards - 1) / numberOfShards);
+        var startedLoadingShards = new ConcurrentDictionary<string, object>[numberOfShards];
+        for (var i = 0; i < numberOfShards; i++) {
+            startedLoadingShards[i] = new(shardConcurrency, shardCapacity);
+        }
+        m_StartedLoadingShards = startedLoadingShards;
+        m_OnFinishLoading = callback;
+        m_WorkerTasks.Clear();
+        IsLoading = true;
+        if (IsThreaded) {
+            _ = Task.Run(() => Run(toLoad));
+        } else {
+            Run(toLoad);
+        }
+    }
+    public float Progress {
+        get {
+            if (ImguiCanChangeStateAtBeginning()) {
+                if (m_TotalLoading > 0) {
+                    field = (float)m_EstimateLoaded / m_TotalLoading;
+                } else {
+                    field = 0;
+                }
+            }
+            return field;
+        }
+    }
+    public bool IsLoading = false;
+    public bool HasLoaded {
+        get {
+            return m_Blueprints != null;
+        }
+    }
+
+    public void Run(ISet<string>? toLoad) {
+        try {
+            var watch = Stopwatch.StartNew();
+            var bpCache = ResourcesLibrary.BlueprintsCache;
+            string[] allEntries;
+            var blueprintsToDeserialize = 0;
+            var toc = bpCache.m_LoadedBlueprints;
+            if (toLoad == null) {
+                var emptyEntries = new List<string>();
+                var packedEntries = new List<(string Guid, uint Offset)>(toc.Count);
+                var offsetsAreOrdered = true;
+                var previousOffset = 0U;
+                lock (toc) {
+                    foreach (var (guid, entry) in toc) {
+                        if (entry.Offset == 0U) {
+                            emptyEntries.Add(guid);
+                        } else {
+                            offsetsAreOrdered &= entry.Offset >= previousOffset;
+                            previousOffset = entry.Offset;
+                            packedEntries.Add((guid, entry.Offset));
+                        }
+                    }
+                }
+                if (!offsetsAreOrdered) {
+                    packedEntries = [.. packedEntries.OrderBy(entry => entry.Offset)];
+                }
+                allEntries = new string[emptyEntries.Count + packedEntries.Count];
+                emptyEntries.CopyTo(allEntries, 0);
+                for (var i = 0; i < packedEntries.Count; i++) {
+                    allEntries[emptyEntries.Count + i] = packedEntries[i].Guid;
+                }
+            } else {
+                var packedEntries = new List<(string Guid, uint Offset)>(toLoad.Count);
+                lock (toc) {
+                    foreach (var guid in toLoad) {
+                        if (toc.TryGetValue(guid, out var entry)) {
+                            packedEntries.Add((guid, entry.Offset));
+                            if (entry.Offset != 0U && entry.Blueprint == null) {
+                                blueprintsToDeserialize++;
+                            }
+                        }
+                    }
+                }
+                allEntries = new string[packedEntries.Count];
+                var index = 0;
+                foreach (var entry in packedEntries.OrderBy(entry => entry.Offset)) {
+                    allEntries[index++] = entry.Guid;
+                }
+            }
+            m_TotalLoading = allEntries.Length;
+            Log($"Loading {m_TotalLoading} Blueprints");
+            m_BlueprintBeingLoaded = [with(m_TotalLoading), .. Enumerable.Repeat<SimpleBlueprint?>(null, m_TotalLoading)];
+            byte[]? bytes = null;
+            if (toLoad == null || blueprintsToDeserialize > m_MaxFileStreamBlueprints) {
+                lock (bpCache.m_Lock) {
+                    bytes = new byte[checked((int)bpCache.m_PackFile.Length)];
+                    bpCache.m_PackFile.Position = 0;
+                    var bytesRead = 0;
+                    while (bytesRead < bytes.Length) {
+                        var read = bpCache.m_PackFile.Read(bytes, bytesRead, bytes.Length - bytesRead);
+                        if (read == 0) {
+                            throw new EndOfStreamException("Unexpected end of blueprint pack file");
+                        }
+                        bytesRead += read;
+                    }
+                }
+            }
+            var chunkSize = Settings.BlueprintsLoaderChunkSize;
+            m_ChunkQueue = new();
+            for (var start = 0; start < allEntries.Length; start += chunkSize) {
+                m_ChunkQueue.Enqueue((start, Math.Min(start + chunkSize, allEntries.Length)));
+            }
+            if (IsThreaded) {
+                for (var i = 0; i < Settings.BlueprintsLoaderNumThreads; i++) {
+                    var t = Task.Run(() => HandleChunks(allEntries, bytes));
+                    m_WorkerTasks.Add(t);
+                }
+                foreach (var task in m_WorkerTasks) {
+                    task.Wait();
+                }
+            } else {
+                HandleChunks(allEntries, bytes);
+            }
+            m_WorkerTasks.Clear();
+            _ = m_BlueprintBeingLoaded.RemoveAll(b => b is null);
+            watch.Stop();
+            Log($"Threaded loaded roughly {m_BlueprintBeingLoaded.Count + m_BlueprintsToAdd.Count + m_LoadingSequentially.Value.Count} blueprints in {watch.ElapsedMilliseconds} milliseconds");
+            toLoad = null;
+            lock (this) {
+                m_OnFinishLoading(m_BlueprintBeingLoaded!);
+                foreach (var callback in m_OnFinishLoadingCallback) {
+                    callback(m_BlueprintBeingLoaded!);
+                }
+                m_OnFinishLoadingCallback.Clear();
+                new Action(ResetLoadingState).ScheduleForMainThread();
+            }
+        } catch (Exception ex) {
+            ResetLoadingState();
+            Critical(ex);
+            throw;
+        }
+    }
+    // External mods could register their own actions here
+    public Action<SimpleBlueprint>? OnAfterBPLoad = null;
+    public Action<string>? OnBeforeBPLoad = null;
+    private void HandleChunks(string[] allEntries, byte[]? bytes) {
+        try {
+            using Stream stream = bytes != null
+                ? new MemoryStream(bytes, false)
+                : new FileStream(ResourcesLibrary.BlueprintsCache.m_PackFile.Name, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.RandomAccess);
+            var seralizer = new ReflectionBasedSerializer(new PrimitiveSerializer(new BinaryReader(stream), UnityObjectConverter.AssetList));
+            var closeCountLocal = 0;
+            while (m_ChunkQueue.TryDequeue(out var blueprintChunk)) {
+                if (closeCountLocal > 100) {
+                    lock (m_BlueprintBeingLoaded) {
+                        m_EstimateLoaded += closeCountLocal;
+                    }
+                    closeCountLocal = 0;
+                }
+                for (var index = blueprintChunk.start; index < blueprintChunk.end; index++) {
+                    var guid = allEntries[index];
+                    try {
+                        object @lock = new();
+                        lock (@lock) {
+                            var startedLoading = GetStartedLoadingShard(guid);
+                            if (!startedLoading.TryAdd(guid, @lock)) {
+                                continue;
+                            }
+                            if (TryGetCachedBlueprint(ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints, guid, out var entry)) {
+                                if (entry.Blueprint != null) {
+                                    closeCountLocal++;
+                                    m_BlueprintBeingLoaded[index] = entry.Blueprint;
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                            if (/* BadBlueprints.Contains(guid) || */entry.Offset == 0U) {
+                                continue;
+                            }
+                            OnBeforeBPLoad?.Invoke(guid);
+                            _ = stream.Seek(entry.Offset, SeekOrigin.Begin);
+                            SimpleBlueprint? simpleBlueprint = null;
+                            seralizer.Blueprint(ref simpleBlueprint);
+                            if (simpleBlueprint == null) {
+                                closeCountLocal++;
+                                continue;
+                            }
+                            var obj = ResourcesLibrary.BlueprintsCache.m_resourceReplacementProvider?.OnResourceLoaded(simpleBlueprint, guid);
+                            simpleBlueprint = (obj as SimpleBlueprint) ?? simpleBlueprint;
+                            entry.Blueprint = simpleBlueprint;
+                            simpleBlueprint.OnEnable();
+                            m_BlueprintBeingLoaded[index] = simpleBlueprint;
+                            SetCachedBlueprint(ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints, guid, entry);
+                            closeCountLocal++;
+                            OnAfterBPLoad?.Invoke(simpleBlueprint);
+                        }
+                    } catch (Exception ex) {
+                        Warn($"Exception loading blueprint {guid}:\n{ex}");
+                        closeCountLocal++;
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Error($"Exception loading blueprints:\n{ex}");
+        }
+    }
+    private ConcurrentDictionary<string, object> GetStartedLoadingShard(string guid) {
+        var shards = m_StartedLoadingShards!;
+        var shardIndex = (int)((uint)guid.GetHashCode() % (uint)shards.Length);
+        return shards[shardIndex];
+    }
+    private void ResetLoadingState() {
+        IsLoading = false;
+        m_StartedLoadingShards = null;
+        m_WorkerTasks.Clear();
+        m_OnFinishLoading = null!;
+    }
+    // Lock only dictionary access; blueprint callbacks can wait for other loader threads.
+    private static bool TryGetCachedBlueprint(Dictionary<string, BlueprintsCache.BlueprintCacheEntry> cache, string guid, out BlueprintsCache.BlueprintCacheEntry entry) {
+        lock (cache) {
+            return cache.TryGetValue(guid, out entry);
+        }
+    }
+    private static void SetCachedBlueprint(Dictionary<string, BlueprintsCache.BlueprintCacheEntry> cache, string guid, BlueprintsCache.BlueprintCacheEntry entry) {
+        lock (cache) {
+            cache[guid] = entry;
+        }
+    }
+    private static bool RemoveCachedBlueprint(Dictionary<string, BlueprintsCache.BlueprintCacheEntry> cache, string guid) {
+        lock (cache) {
+            return cache.Remove(guid);
+        }
+    }
+    // Make the game's cache accesses use the same lock as the threaded loader.
+    private static IEnumerable<CodeInstruction> BlueprintsCache_ThreadSafeAccess(IEnumerable<CodeInstruction> instructions) {
+        foreach (var instruction in instructions) {
+            if (instruction.operand is MethodInfo method && method.DeclaringType == typeof(Dictionary<string, BlueprintsCache.BlueprintCacheEntry>)) {
+                var replacement = method.Name switch {
+                    nameof(Dictionary<,>.TryGetValue) => nameof(TryGetCachedBlueprint),
+                    "set_Item" => nameof(SetCachedBlueprint),
+                    nameof(Dictionary<,>.Remove) => nameof(RemoveCachedBlueprint),
+                    _ => null
+                };
+                if (replacement != null) {
+                    instruction.opcode = OpCodes.Call;
+                    instruction.operand = AccessTools.Method(typeof(BlueprintLoader), replacement);
+                }
+            }
+            yield return instruction;
+        }
+    }
+    private static void AddCachedBlueprintPatch(string guid, SimpleBlueprint bp) {
+        if (BPLoader.IsLoading || BPLoader.m_Blueprints != null) {
+            if (BPLoader.IsLoading) {
+                _ = BPLoader.GetStartedLoadingShard(guid).TryAdd(guid, BPLoader);
+            }
+            lock (BPLoader.m_BlueprintsToAdd) {
+                _ = BPLoader.m_BlueprintsToAdd.Add(bp);
+            }
+        }
+    }
+    private static void RemoveCachedBlueprintPatch(string guid) {
+        lock (BPLoader.m_BlueprintsToRemove) {
+            _ = BPLoader.m_BlueprintsToRemove.Add(guid);
+        }
+    }
+    private static readonly ThreadLocal<HashSet<string>> m_LoadingSequentially = new(() => []);
+    private static bool BlueprintsCache_LoadPrefix(string guid, ref SimpleBlueprint __result) {
+        // If threaded loader is not activated just load normally
+        if (!BPLoader.IsLoading) {
+            return true;
+        }
+        var startedLoading = BPLoader.GetStartedLoadingShard(guid);
+        if (startedLoading.TryAdd(guid, BPLoader)) {
+            // If the requested bp was not yet touched by the threaded loader, just load normally
+            _ = m_LoadingSequentially.Value.Add(guid);
+            return true;
+        }
+        // The requested bp was touched by the threaded loader, so lock on the object to wait for the loading to complete
+        lock (startedLoading[guid]) {
+            if (TryGetCachedBlueprint(ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints, guid, out var entry)) {
+                __result = entry.Blueprint;
+            } else {
+                __result = null!;
+            }
+        }
+        return false;
+    }
+    private static void BlueprintsCache_LoadPostfix(string guid, ref SimpleBlueprint __result) {
+        if (m_LoadingSequentially.Value.Remove(guid)) {
+            lock (BPLoader.m_BlueprintsToAdd) {
+                if (__result != null) {
+                    _ = BPLoader.m_BlueprintsToAdd.Add(__result);
                 }
             }
         }
     }
-    public class BlueprintLoader {
-        public static string GameVersion;
-        public delegate void LoadBlueprintsCallback(List<SimpleBlueprint> blueprints);
-        private List<SimpleBlueprint> blueprints;
-        private Dictionary<Type, List<SimpleBlueprint>> bpsByType = new();
-        private HashSet<SimpleBlueprint> bpsToAdd = new();
-        internal bool CanStart = false;
-        public float progress = 0;
-        private static BlueprintLoader loader;
-        public static BlueprintLoader Shared {
-            get {
-                if (GameVersion.IsNullOrEmpty()) {
-                    GameVersion = Kingmaker.GameInfo.GameVersion.GetVersion();
-                }
-                loader ??= new();
-                return loader;
-            }
+    private static void InitPatch() {
+        if (BPLoader.CanStart || ResourcesLibrary.BlueprintsCache.m_PackFile == null) {
+            // Game calls this again on save entry ._.
+            return;
         }
-        internal readonly HashSet<string> BadBlueprints = new() { "ce0842546b73aa34b8fcf40a970ede68", "2e3280bf21ec832418f51bee5136ec7a",
-            "b60252a8ae028ba498340199f48ead67", "fb379e61500421143b52c739823b4082", "5d2b9742ce82457a9ae7209dce770071" };
-        private void Load(LoadBlueprintsCallback callback, ISet<string> toLoad = null) {
-            lock (loader) {
-                if (IsLoading || (!CanStart && ResourcesLibrary.BlueprintsCache.m_PackFile == null) || blueprints != null) return;
-                loader.Init(callback, toLoad);
-            }
+        BPLoader.CanStart = true;
+        if (Settings.PreloadBlueprints || (Settings.UseBPIdCache && Settings.AutomaticallyBuildBPIdCache && BlueprintIdCache.NeedsCacheRebuilt)) {
+            _ = BPLoader.GetBlueprints();
         }
-        public bool IsLoading => loader.IsRunning;
-        public List<SimpleBlueprint> GetBlueprints() {
-            if (blueprints == null) {
-                lock (loader) {
-                    if (Shared.IsLoading) {
-                        return null;
-                    } else {
-                        Mod.Debug($"Calling BlueprintLoader.Load");
-                        Shared.Load((bps) => {
-                            lock (bpsToAdd) {
-                                bps.AddRange(bpsToAdd);
-                                bpsToAdd.Clear();
-                            }
-                            blueprints = bps;
-                            if (BlueprintIdCache.NeedsCacheRebuilt) BlueprintIdCache.RebuildCache(blueprints);
-                            bpsByType.Clear();
-                        }, toLoad);
-                        return null;
-                    }
-                }
-            }
-            lock (bpsToAdd) {
-                if (bpsToAdd.Count > 0) {
-                    blueprints.AddRange(bpsToAdd);
-                    bpsToAdd.Clear();
-                }
-            }
-            return blueprints;
+    }
+
+    private static bool OwlcatModificationBlueprintPatcher_ApplyPatchEntry(JObject jsonBlueprint, JObject patchEntry) {
+        JsonMergeSettings settings = new() {
+            MergeArrayHandling = OwlcatModificationBlueprintPatcher.ExtractMergeArraySettings(patchEntry),
+            MergeNullValueHandling = OwlcatModificationBlueprintPatcher.ExtractNullArraySettings(patchEntry)
+        };
+        jsonBlueprint.Merge(patchEntry, settings);
+        return false;
+    }
+    private static readonly ConcurrentDictionary<SimpleBlueprint, JObject> m_JsonBlueprintsCache = [];
+    [ThreadStatic]
+    private static StringBuilder? m_Builder;
+    private static bool OwlcatModificationBlueprintPatcher_GetJObject(SimpleBlueprint blueprint, ref JObject __result) {
+        if (m_JsonBlueprintsCache.TryGetValue(blueprint, out var jsonBlueprint)) {
+            __result = jsonBlueprint;
+            return false;
         }
-        public static IEnumerable<SimpleBlueprint> BlueprintsOfType(Type type) {
-            return (IEnumerable<SimpleBlueprint>)AccessTools.Method(typeof(BlueprintLoader), nameof(GetBlueprintsOfType)).MakeGenericMethod(type).Invoke(Shared, null);
+        var blueprintJsonWrapper = new BlueprintJsonWrapper(blueprint) {
+            AssetId = blueprint.AssetGuid
+        };
+        m_Builder ??= new(64);
+        using var stringWriter = new StringWriter(m_Builder);
+        Json.Serializer.Serialize(stringWriter, blueprintJsonWrapper);
+        var jobject = JObject.Parse(m_Builder.ToString());
+        m_JsonBlueprintsCache[blueprint] = jobject;
+        __result = jobject;
+        _ = m_Builder.Clear();
+        return false;
+    }
+    private static bool SharedStringConverter_ReadJson_Patch(ref object? __result, JsonReader reader) {
+        if (reader.TokenType == JsonToken.Null) {
+            __result = null;
+            return false;
         }
-        public IEnumerable<BPType> GetBlueprintsOfType<BPType>() where BPType : SimpleBlueprint {
-            if (blueprints == null) {
-                if (Main.Settings.toggleUseBPIdCache && !BlueprintIdCache.NeedsCacheRebuilt) {
-                    if (bpsByType.TryGetValue(typeof(BPType), out var bps)) {
-                        return bps.Cast<BPType>();
-                    } else if (BlueprintIdCache.Instance.IdsByType.TryGetValue(typeof(BPType), out var ids)) {
-                        if (!Shared.IsLoading) {
-                            Load(bps => {
-                                IEnumerable<BPType> toAdd;
-                                toAdd = bpsToAdd.OfType<BPType>() ?? new List<BPType>();
-                                bps.AddRange(toAdd);
-                                bpsByType[typeof(BPType)] = bps;
-                            }, ids);
-                        }
-                        return new List<BPType>();
-                    }
-                }
+        var text = (string)JObject.Load(reader)["stringkey"]!;
+        var sharedStringAsset = SharedStringAssetPool.Instance.Request();
+        sharedStringAsset.String = new LocalizedString {
+            Key = text
+        };
+        __result = sharedStringAsset;
+        return false;
+    }
+    private static readonly ThreadLocal<Dictionary<Type, List<FieldInfo>>> m_FieldsCache = new(() => [], false);
+    private static Dictionary<Type, List<FieldInfo>> FieldsCache() {
+        return m_FieldsCache.Value;
+    }
+    private static IEnumerable<CodeInstruction> BlueprintFieldsTraverser_GetUnitySerializedFields(IEnumerable<CodeInstruction> instructions) {
+        var f = AccessTools.Field(typeof(BlueprintFieldsTraverser), nameof(BlueprintFieldsTraverser.FieldsCache));
+        var m = AccessTools.Method(typeof(BlueprintLoader), nameof(BlueprintLoader.FieldsCache));
+        foreach (var inst in instructions) {
+            if (inst.LoadsField(f)) {
+                yield return new CodeInstruction(OpCodes.Call, m).WithLabels(inst.labels);
             } else {
-                return blueprints.OfType<BPType>();
-            }
-            return GetBlueprints()?.OfType<BPType>() ?? new List<BPType>();
-        }
-        public IEnumerable<BPType> GetBlueprintsByGuids<BPType>(IEnumerable<string> guids) where BPType : SimpleBlueprint {
-            foreach (var guid in guids) {
-                var bp = ResourcesLibrary.TryGetBlueprint(guid) as BPType;
-                if (bp != null) {
-                    yield return bp;
-                }
-            }
-        }
-        public bool IsRunning = false;
-        private LoadBlueprintsCallback _callback;
-        private List<Task> _workerTasks;
-        private ConcurrentQueue<IEnumerable<(string, int)>> _chunkQueue;
-        private List<SimpleBlueprint> _blueprints;
-        private List<ConcurrentDictionary<string, Object>> _startedLoadingShards = new();
-        private int closeCount;
-        private int total;
-        private ISet<string> toLoad;
-        public void Init(LoadBlueprintsCallback callback, ISet<string> toLoad) {
-            closeCount = 0;
-            _startedLoadingShards.Clear();
-            for (int i = 0; i < Main.Settings.BlueprintsLoaderNumShards; i++) {
-                _startedLoadingShards.Add(new());
-            }
-            _callback = callback;
-            _workerTasks = new();
-            this.toLoad = toLoad;
-            IsRunning = true;
-            Task.Run(Run);
-        }
-        public void Run() {
-            try {
-                var watch = Stopwatch.StartNew();
-                var bpCache = ResourcesLibrary.BlueprintsCache;
-                IEnumerable<string> allEntries;
-                var toc = bpCache.m_LoadedBlueprints;
-                if (toLoad == null) {
-                    allEntries = toc.OrderBy(e => e.Value.Offset).Select(e => e.Key);
-                } else {
-                    allEntries = toc.Where(item => toLoad.Contains(item.Key)).OrderBy(e => e.Value.Offset).Select(e => e.Key);
-                }
-                total = allEntries.Count();
-                Mod.Log($"Loading {total} Blueprints");
-                _blueprints = new(total);
-                _blueprints.AddRange(Enumerable.Repeat<SimpleBlueprint>(null, total));
-                var memStream = new MemoryStream();
-                lock (bpCache.m_Lock) {
-                    bpCache.m_PackFile.Position = 0;
-                    bpCache.m_PackFile.CopyTo(memStream);
-                }
-                var chunks = allEntries.Select((entry, index) => (entry, index)).Chunk(Main.Settings.BlueprintsLoaderChunkSize);
-                _chunkQueue = new(chunks);
-                var bytes = memStream.GetBuffer();
-                for (int i = 0; i < Main.Settings.BlueprintsLoaderNumThreads; i++) {
-                    var t = Task.Run(() => HandleChunks(bytes));
-                    _workerTasks.Add(t);
-                }
-                Task.Run(Progressor);
-                foreach (var task in _workerTasks) {
-                    task.Wait();
-                }
-                _blueprints.RemoveAll(b => b is null);
-                watch.Stop();
-                Mod.Log($"Threaded loaded roughly {_blueprints.Count + bpsToAdd.Count + BlueprintLoaderPatches.BlueprintsCache_Patches.IsLoading.Value.Count} blueprints in {watch.ElapsedMilliseconds} milliseconds");
-                toLoad = null;
-                lock (loader) {
-                    _callback(_blueprints);
-                    IsRunning = false;
-                }
-            } catch (Exception ex) {
-                Mod.Log($"$[Critical] BP Loader method threw! {ex}");
-                throw;
-            }
-        }
-        public void HandleChunks(byte[] bytes) {
-            try {
-                Stream stream = new MemoryStream(bytes);
-                stream.Position = 0;
-                var seralizer = new ReflectionBasedSerializer(new PrimitiveSerializer(new BinaryReader(stream), UnityObjectConverter.AssetList));
-                int closeCountLocal = 0;
-                while (_chunkQueue.TryDequeue(out var entries)) {
-                    if (closeCountLocal > 250) {
-                        lock (_blueprints) {
-                            closeCount += closeCountLocal;
-                        }
-                        closeCountLocal = 0;
-                    }
-                    foreach (var entryPairA in entries) {
-                        var guid = entryPairA.Item1;
-                        try {
-                            Object @lock = new();
-                            lock (@lock) {
-                                int shardIndex = Math.Abs(guid.GetHashCode()) % Main.Settings.BlueprintsLoaderNumShards;
-                                var startedLoading = _startedLoadingShards[shardIndex];
-                                if (!startedLoading.TryAdd(guid, @lock)) continue;
-                                if (ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints.TryGetValue(guid, out var entry)) {
-                                    if (entry.Blueprint != null) {
-                                        closeCountLocal++;
-                                        _blueprints[entryPairA.Item2] = entry.Blueprint;
-                                        continue;
-                                    }
-                                } else {
-                                    continue;
-                                }
-                                if (Shared.BadBlueprints.Contains(guid.ToString()) || entry.Offset == 0U) continue;
-                                OnBeforeBPLoad(guid);
-                                stream.Seek(entry.Offset, SeekOrigin.Begin);
-                                SimpleBlueprint simpleBlueprint = null;
-                                seralizer.Blueprint(ref simpleBlueprint);
-                                if (simpleBlueprint == null) {
-                                    closeCountLocal++;
-                                    continue;
-                                }
-                                object obj = ResourcesLibrary.BlueprintsCache.m_resourceReplacementProvider?.OnResourceLoaded(simpleBlueprint, guid) ?? null;
-                                if (obj != null) {
-                                    simpleBlueprint = (obj as SimpleBlueprint) ?? simpleBlueprint;
-                                }
-                                entry.Blueprint = simpleBlueprint;
-                                simpleBlueprint.OnEnable();
-                                _blueprints[entryPairA.Item2] = simpleBlueprint;
-                                ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints[guid] = entry;
-                                closeCountLocal++;
-                                OnAfterBPLoad(guid);
-                            }
-                        } catch (Exception ex) {
-                            Mod.Warn($"Exception loading blueprint {guid}:\n{ex}");
-                            closeCountLocal++;
-                        }
-                    }
-                }
-            } catch (Exception ex) {
-                Mod.Error($"Exception loading blueprints:\n{ex}");
-            }
-        }
-        // These methods exist to allow external mods some interfacing since the bp load bypasses the regular BlueprintsCache.Load.
-        // Not using delegate since those would have problems with reloading during runtime.
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        public static void OnBeforeBPLoad(string bp) {
-
-        }
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        public static void OnAfterBPLoad(string bp) {
-
-        }
-        public void Progressor() {
-            while (loader.IsRunning) {
-                progress = closeCount / (float)total;
-                progress = Math.Min(Math.Max(progress, 0), 1);
-                Thread.Sleep(200);
-            }
-        }
-        [HarmonyPatch]
-        internal static class BlueprintLoaderPatches {
-            [HarmonyPatch(typeof(SharedStringConverter), nameof(SharedStringConverter.ReadJson)), HarmonyPrefix]
-            internal static bool SharedStringConverter_ReadJson_Patch(ref object __result, Newtonsoft.Json.JsonReader reader) {
-                if (reader.TokenType == JsonToken.Null) {
-                    __result = null;
-                    return false;
-                }
-                string text = (string)JObject.Load(reader)["stringkey"];
-                SharedStringAsset sharedStringAsset = SharedStringAssetPool.Instance.Request();
-                sharedStringAsset.String = new LocalizedString {
-                    Key = text
-                };
-                __result = sharedStringAsset;
-                return false;
-            }
-            [HarmonyPatch(typeof(BlueprintsCache))]
-            internal static class BlueprintsCache_Patches {
-                [HarmonyPatch(nameof(BlueprintsCache.AddCachedBlueprint)), HarmonyPostfix]
-                internal static void AddCachedBlueprint(string guid, SimpleBlueprint bp) {
-                    if (Shared.IsLoading || Shared.blueprints != null) {
-                        lock (Shared.bpsToAdd) {
-                            Shared.bpsToAdd.Add(bp);
-                        }
-                    }
-                    if (Shared.IsRunning) {
-                        int shardIndex = Math.Abs(guid.GetHashCode()) % Main.Settings.BlueprintsLoaderNumShards;
-                        Shared._startedLoadingShards[shardIndex].TryAdd(guid, Shared);
-                    }
-                }
-                [HarmonyPatch(nameof(BlueprintsCache.RemoveCachedBlueprint)), HarmonyPostfix]
-                internal static void RemoveCachedBlueprint(string guid) {
-                    lock (Shared.bpsToAdd) {
-                        Shared.bpsToAdd.RemoveWhere(bp => bp.AssetGuid == guid);
-                    }
-                }
-                internal static ThreadLocal<HashSet<string>> IsLoading = new(() => []);
-                [HarmonyPatch(nameof(BlueprintsCache.Load)), HarmonyPrefix]
-                public static bool Pre_Load(string guid, ref SimpleBlueprint __result) {
-                    if (!Shared.IsRunning) return true;
-                    int shardIndex = Math.Abs(guid.GetHashCode()) % Main.Settings.BlueprintsLoaderNumShards;
-                    var startedLoading = Shared._startedLoadingShards[shardIndex];
-                    if (startedLoading.TryAdd(guid, Shared)) {
-                        IsLoading.Value.Add(guid);
-                        return true;
-                    }
-                    lock (startedLoading[guid]) {
-                        if (ResourcesLibrary.BlueprintsCache.m_LoadedBlueprints.TryGetValue(guid, out var entry)) {
-                            __result = entry.Blueprint;
-                        } else {
-                            __result = null;
-                        }
-                    }
-                    return false;
-                }
-                [HarmonyPatch(nameof(BlueprintsCache.Load)), HarmonyPostfix]
-                public static void Post_Load(string guid, ref SimpleBlueprint __result) {
-                    if (IsLoading.Value.Remove(guid)) {
-                        lock (Shared.bpsToAdd) {
-                            if (__result != null) Shared.bpsToAdd.Add(__result);
-                        }
-                    }
-                }
-            }
-            [HarmonyPatch(typeof(BlueprintsCache), nameof(BlueprintsCache.Init)), HarmonyFinalizer]
-            internal static void BlueprintsCache_Init_Patch() {
-                Shared.CanStart = true;
-                if (Main.Settings.togglePreloadBlueprints || (Main.Settings.toggleUseBPIdCache && Main.Settings.toggleAutomaticallyBuildBPIdCache && BlueprintIdCache.NeedsCacheRebuilt)) Shared.GetBlueprints();
-            }
-            [HarmonyPatch(typeof(OwlcatModificationBlueprintPatcher), nameof(OwlcatModificationBlueprintPatcher.ApplyPatchEntry)), HarmonyPrefix]
-            private static bool OwlcatModificationBlueprintPatcher_ApplyPatchEntry(JObject jsonBlueprint, JObject patchEntry) {
-                JsonMergeSettings settings = new() {
-                    MergeArrayHandling = OwlcatModificationBlueprintPatcher.ExtractMergeArraySettings(patchEntry),
-                    MergeNullValueHandling = OwlcatModificationBlueprintPatcher.ExtractNullArraySettings(patchEntry)
-                };
-                jsonBlueprint.Merge(patchEntry, settings);
-                return false;
-            }
-            private static readonly ConcurrentDictionary<SimpleBlueprint, JObject> m_JsonBlueprintsCache = [];
-            [ThreadStatic]
-            private static StringBuilder? m_Builder;
-            [HarmonyPatch(typeof(OwlcatModificationBlueprintPatcher), nameof(OwlcatModificationBlueprintPatcher.GetJObject)), HarmonyPrefix]
-            private static bool OwlcatModificationBlueprintPatcher_GetJObject(SimpleBlueprint blueprint, ref JObject __result) {
-                if (m_JsonBlueprintsCache.TryGetValue(blueprint, out JObject jsonBlueprint)) {
-                    __result = jsonBlueprint;
-                    return false;
-                }
-                var blueprintJsonWrapper = new BlueprintJsonWrapper(blueprint) {
-                    AssetId = blueprint.AssetGuid.ToString()
-                };
-                m_Builder ??= new(64);
-                using var stringWriter = new StringWriter(m_Builder);
-                Json.Serializer.Serialize(stringWriter, blueprintJsonWrapper);
-                var jobject = JObject.Parse(m_Builder.ToString());
-                m_JsonBlueprintsCache[blueprint] = jobject;
-                __result = jobject;
-                m_Builder.Clear();
-                return false;
+                yield return inst;
             }
         }
     }

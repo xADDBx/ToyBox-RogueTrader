@@ -1,9 +1,9 @@
-﻿{
+{
   "Id": "0ToyBox0",
-  "DisplayName": "ToyBox for RogueTrader",
+  "DisplayName": "ToyBox",
   "Author": "Narria, ADDB",
-  "Version": "1.7.34",
-  "ManagerVersion": "0.23.0",
+  "Version": "2.0.23",
+  "ManagerVersion": "0.25.0",
   "Requirements": [],
   "AssemblyName": "ToyBox.dll",
   "EntryMethod": "ToyBox.Main.Load",

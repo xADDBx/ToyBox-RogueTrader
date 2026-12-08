@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Changelog.md" />
+    <File Path="Credits.md" />
+    <File Path="ReadMe.md" />
+    <File Path="ToyBox/ModDetails/Incompatibilities.json" />
+    <File Path="ToyBox/ModDetails/Info.json" />
+    <File Path="ToyBox/ModDetails/Repository.json" />
+  </Folder>
+  <Project Path="ToyBox/ToyBox.csproj" />
+</Solution>

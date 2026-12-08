@@ -1,202 +1,245 @@
-﻿using Kingmaker.Blueprints;
-using Kingmaker;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Kingmaker.Modding;
+﻿using Kingmaker.AI.Blueprints;
+using Kingmaker.AreaLogic.Cutscenes;
 using Kingmaker.AreaLogic.Etudes;
+using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Area;
-using Kingmaker.Blueprints.Items.Ecnchantments;
-using Kingmaker.UnitLogic.Buffs.Blueprints;
-using Kingmaker.UnitLogic.Abilities.Blueprints;
-using Kingmaker.AI.Blueprints;
-using System.IO;
-using System.Runtime.Serialization;
 using Kingmaker.Blueprints.Facts;
-using Kingmaker.GameInfo;
-using Kingmaker.Globalmap.Blueprints.SystemMap;
-using Kingmaker.Globalmap.Blueprints.Colonization;
-using Kingmaker.Globalmap.Blueprints;
-using Kingmaker.Visual.Sound;
 using Kingmaker.Blueprints.Items;
-using Kingmaker.Blueprints.Items.Weapons;
 using Kingmaker.Blueprints.Items.Armors;
+using Kingmaker.Blueprints.Items.Ecnchantments;
 using Kingmaker.Blueprints.Items.Equipment;
+using Kingmaker.Blueprints.Items.Weapons;
+using Kingmaker.Blueprints.Quests;
+using Kingmaker.DialogSystem.Blueprints;
+using Kingmaker.GameInfo;
+using Kingmaker.Globalmap.Blueprints;
+using Kingmaker.Globalmap.Blueprints.Colonization;
+using Kingmaker.Globalmap.Blueprints.SectorMap;
+using Kingmaker.Globalmap.Blueprints.SystemMap;
+using Kingmaker.Modding;
+using Kingmaker.UnitLogic.Abilities.Blueprints;
+using Kingmaker.UnitLogic.Buffs.Blueprints;
+using Kingmaker.UnitLogic.Mechanics.Blueprints;
+using Kingmaker.UnitLogic.Progression.Features;
+using Kingmaker.UnitLogic.Progression.Paths;
+using Kingmaker.Visual.Sound;
+using System.Runtime.Serialization;
+using System.Text;
 
-namespace ToyBox.classes.Infrastructure.Blueprints {
-    public class BlueprintIdCache {
-        public string CachedGameVersion = "";
-        public HashSet<(string, string)> UmmList = new();
-        public HashSet<(string, string)> OmmList = new();
-        public Dictionary<Type, HashSet<string>> IdsByType = new();
+namespace ToyBox.Infrastructure.Blueprints;
 
-        public static HashSet<Type> CachedIdTypes = new() {
-                typeof(BlueprintItem), typeof(BlueprintItemWeapon), typeof(BlueprintItemArmor),
-                typeof(BlueprintEtude), typeof(BlueprintArea), typeof(BlueprintItemEnchantment),
-                typeof(BlueprintBuff), typeof(BlueprintPortrait), typeof(BlueprintSpellbook), 
-                typeof(BlueprintAbility), typeof(BlueprintAreaEnterPoint), typeof(BlueprintUnit),
-                typeof(BlueprintBrain), typeof(BlueprintFeature), typeof(BlueprintUnitFact),
-                typeof(BlueprintPlanet), typeof(BlueprintColony), typeof(BlueprintStarSystemMap),
-                typeof(BlueprintColonyTrait), typeof(BlueprintResource), typeof(BlueprintColonyEventResult),
-                typeof(BlueprintUnitAsksList), typeof(BlueprintAbilityFXSettings), typeof(BlueprintAreaPreset),
-                typeof(BlueprintItemMechadendrite)
-        };
-
-        private static BlueprintIdCache _instance;
-        public static BlueprintIdCache Instance {
-            get {
-                if (_instance == null) {
-                    Load();
+public class BlueprintIdCache {
+    public static BlueprintIdCache Instance {
+        get {
+            if (field == null) {
+                field = Load();
+                if (field == null) {
+                    field = new();
+                    field.Save();
                 }
-                return _instance;
             }
+            return field;
         }
+        private set;
+    }
 
-        private static bool? _needsCacheRebuilt = null;
-        public static bool NeedsCacheRebuilt {
-            get {
-                if (_needsCacheRebuilt.HasValue) return _needsCacheRebuilt.Value && !isRebuilding;
+    public string CachedGameVersion = "";
+    public HashSet<(string, string)> UmmList = [];
+    public HashSet<(string, string)> OmmList = [];
+    public Dictionary<Type, HashSet<string>> IdsByType = [];
+    public static HashSet<Type> CachedIdTypes = [
+                typeof(BlueprintItem), typeof(BlueprintItemWeapon), typeof(BlueprintItemArmor), typeof(BlueprintAbility),
+                typeof(BlueprintEtude), typeof(BlueprintArea), typeof(BlueprintItemEnchantment), typeof(BlueprintAnswer),
+                typeof(BlueprintBuff), typeof(BlueprintPortrait), typeof(BlueprintAbility), typeof(BlueprintAreaEnterPoint),
+                typeof(BlueprintUnit), typeof(BlueprintBrain), typeof(BlueprintUnitFact), typeof(BlueprintFeature),
+                typeof(BlueprintAreaPreset), typeof(Cutscene), typeof(BlueprintUnitAsksList), typeof(BlueprintCareerPath),
+                typeof(BlueprintColony), typeof(BlueprintPlanet), typeof(BlueprintSectorMapPointStarSystem), typeof(BlueprintStarSystemMap),
+                typeof(BlueprintUnlockableFlag), typeof(BlueprintQuest), typeof(BlueprintQuestObjective), typeof(BlueprintAbilityResource),
+                typeof(BlueprintMechanicEntityFact), typeof(BlueprintItemMechadendrite), typeof(BlueprintAbilityFXSettings), typeof(BlueprintResource),
+                typeof(BlueprintColonyTrait), typeof (BlueprintColonyEventResult)
+        ];
 
-                bool gameVersionChanged = GameVersion.GetVersion() != Instance.CachedGameVersion;
-
-                var ummSet = Instance.UmmList.ToHashSet();
-                bool ummModsChanged = !(ummSet.Count == UnityModManagerNet.UnityModManager.ModEntries.Count);
-                if (!ummModsChanged) {
-                    foreach (var modEntry in UnityModManagerNet.UnityModManager.ModEntries) {
-                        if (!ummSet.Contains(new(modEntry.Info.Id, modEntry.Info.Version))) {
-                            ummModsChanged = true;
-                            break;
-                        }
-                    }
-                }
-
-                var ommSet = Instance.OmmList.ToHashSet();
-                bool ommModsChanged = !(ommSet.Count == OwlcatModificationsManager.s_Instance.AppliedModifications.Count());
-                if (!ommModsChanged) {
-                    foreach (var modEntry in OwlcatModificationsManager.s_Instance.AppliedModifications) {
-                        if (!ommSet.Contains(new(modEntry.Manifest.UniqueName, modEntry.Manifest.Version))) {
-                            ommModsChanged = true;
-                            break;
-                        }
-                    }
-                }
-                ModKit.Mod.Log($"Test for BPId Cache constincy: Game Version Changed: {gameVersionChanged}; UMM Mod Changed: {ummModsChanged}; OMM Mod Changed: {ommModsChanged}");
-                _needsCacheRebuilt = gameVersionChanged || ummModsChanged || ommModsChanged;
-                return _needsCacheRebuilt.Value && !isRebuilding;
+    private static bool? m_NeedsCacheRebuilt = null;
+    public static bool NeedsCacheRebuilt {
+        get {
+            if (m_NeedsCacheRebuilt.HasValue) {
+                return m_NeedsCacheRebuilt.Value && !IsRebuilding;
             }
-        }
 
-        public static bool isRebuilding = false;
-        internal static void RebuildCache(List<SimpleBlueprint> blueprints) {
-            if (!Main.Settings.toggleUseBPIdCache) return;
-            ModKit.Mod.Log("Starting to build BPId Cache");
-            isRebuilding = true;
-            try {
-                // Header
-                Instance.CachedGameVersion = BlueprintLoader.GameVersion;
+            if (string.IsNullOrWhiteSpace(Instance.CachedGameVersion)) {
+                return true;
+            }
 
-                Instance.UmmList.Clear();
+            foreach (var type in CachedIdTypes) {
+                if (!Instance.IdsByType.TryGetValue(type, out var ids)) {
+                    Error($"BPId Cache does not contain type {type}!");
+                    return true;
+                }
+                if (ids.Count == 0) {
+                    Error($"BPId Cache has no blueprints for type {type}!");
+                    return true;
+                }
+            }
+
+            var gameVersionChanged = GameVersion.GetVersion() != Instance.CachedGameVersion;
+
+            var ummSet = Instance.UmmList.ToHashSet();
+            var ummModsChanged = !(ummSet.Count == UnityModManagerNet.UnityModManager.ModEntries.Count);
+            if (!ummModsChanged) {
                 foreach (var modEntry in UnityModManagerNet.UnityModManager.ModEntries) {
-                    Instance.UmmList.Add(new(modEntry.Info.Id, modEntry.Info.Version));
+                    if (!ummSet.Contains(new(modEntry.Info.Id, modEntry.Info.Version))) {
+                        ummModsChanged = true;
+                        break;
+                    }
                 }
+            }
 
-                Instance.OmmList.Clear();
+            var ommSet = Instance.OmmList.ToHashSet();
+            var ommModsChanged = !(ommSet.Count == OwlcatModificationsManager.s_Instance.AppliedModifications.Length);
+            if (!ommModsChanged) {
                 foreach (var modEntry in OwlcatModificationsManager.s_Instance.AppliedModifications) {
-                    Instance.OmmList.Add(new(modEntry.Manifest.UniqueName, modEntry.Manifest.Version));
-                }
-
-                //Ids
-                Instance.IdsByType.Clear();
-                foreach (var type in CachedIdTypes) {
-                    HashSet<string> idsForType = new();
-                    foreach (var bp in blueprints) {
-                        if (type.IsInstanceOfType(bp)) {
-                            idsForType.Add(bp.AssetGuid);
-                        }
+                    if (!ommSet.Contains(new(modEntry.Manifest.UniqueName, modEntry.Manifest.Version))) {
+                        ommModsChanged = true;
+                        break;
                     }
+                }
+            }
+            Log($"Test for BPId Cache constincy: Game Version Changed: {gameVersionChanged}; UMM Mod Changed: {ummModsChanged}; OMM Mod Changed: {ommModsChanged}");
+            m_NeedsCacheRebuilt = gameVersionChanged || ummModsChanged || ommModsChanged;
+            return m_NeedsCacheRebuilt.Value && !IsRebuilding;
+        }
+    }
+
+    public static bool IsRebuilding = false;
+    internal static void RebuildCache(List<SimpleBlueprint> blueprints) {
+        if (!Settings.UseBPIdCache) {
+            return;
+        }
+        Log("Starting to build BPId Cache");
+        IsRebuilding = true;
+        try {
+            // Header
+            Instance.CachedGameVersion = GameVersion.GetVersion();
+
+            Instance.UmmList.Clear();
+            foreach (var modEntry in UnityModManagerNet.UnityModManager.ModEntries) {
+                _ = Instance.UmmList.Add(new(modEntry.Info.Id, modEntry.Info.Version));
+            }
+
+            Instance.OmmList.Clear();
+            foreach (var modEntry in OwlcatModificationsManager.s_Instance.AppliedModifications) {
+                _ = Instance.OmmList.Add(new(modEntry.Manifest.UniqueName, modEntry.Manifest.Version));
+            }
+
+            //Ids
+            Instance.IdsByType.Clear();
+            foreach (var type in CachedIdTypes) {
+                HashSet<string> idsForType = [];
+                foreach (var bp in blueprints) {
+                    if (type.IsInstanceOfType(bp)) {
+                        _ = idsForType.Add(bp.AssetGuid);
+                    }
+                }
+                if (idsForType.Count > 0) {
                     Instance.IdsByType[type] = idsForType;
+                } else {
+                    Warn($"BPId Cache Rebuild found no ids for type {type}");
                 }
-
-                Instance.Save();
-            } catch (Exception ex) {
-                ModKit.Mod.Error(ex.ToString());
             }
-            _needsCacheRebuilt = false;
-            isRebuilding = false;
-            ModKit.Mod.Log("Finished rebuilding BPId Cache");
+
+            Instance.Save();
+        } catch (Exception ex) {
+            Error(ex.ToString());
         }
-        internal void Save() {
-            using var stream = new FileStream(EnsureFilePath(), FileMode.Create, FileAccess.Write);
-            using var writer = new BinaryWriter(stream, Encoding.UTF8);
+        m_NeedsCacheRebuilt = false;
+        IsRebuilding = false;
+        Log("Finished rebuilding BPId Cache");
+    }
+    internal void Save() {
+        using var stream = new FileStream(EnsureFilePath(), FileMode.Create, FileAccess.Write);
+        using var writer = new BinaryWriter(stream, Encoding.UTF8);
 
-            writer.Write(CachedGameVersion);
+        writer.Write(CachedGameVersion);
 
-            writer.Write(UmmList.Count);
-            foreach (var (item1, item2) in UmmList) {
-                writer.Write(item1);
-                writer.Write(item2);
-            }
+        writer.Write(UmmList.Count);
+        foreach (var (item1, item2) in UmmList) {
+            writer.Write(item1);
+            writer.Write(item2);
+        }
 
-            writer.Write(OmmList.Count);
-            foreach (var (item1, item2) in OmmList) {
-                writer.Write(item1);
-                writer.Write(item2);
-            }
+        writer.Write(OmmList.Count);
+        foreach (var (item1, item2) in OmmList) {
+            writer.Write(item1);
+            writer.Write(item2);
+        }
 
-            writer.Write(IdsByType.Count);
-            foreach (var kvp in IdsByType) {
-                writer.Write(kvp.Key.AssemblyQualifiedName);
-                writer.Write(kvp.Value.Count);
-                foreach (var guid in kvp.Value) {
-                    writer.Write(guid.ToString());
-                }
+        writer.Write(IdsByType.Count);
+        foreach (var kvp in IdsByType) {
+            writer.Write(kvp.Key.AssemblyQualifiedName);
+            writer.Write(kvp.Value.Count);
+            foreach (var guid in kvp.Value) {
+                writer.Write(guid);
             }
         }
-        private static void Load() {
-            try {
-                using var stream = new FileStream(EnsureFilePath(), FileMode.Open, FileAccess.Read);
-                using var reader = new BinaryReader(stream, Encoding.UTF8);
+    }
+    internal static void Delete() {
+        var path = EnsureFilePath();
+        if (File.Exists(path)) {
+            File.Delete(path);
+            Debug($"Manually deleted BPId Cache at: {path}");
+        }
+        Instance = null!;
+    }
+    private static BlueprintIdCache? Load() {
+        try {
+            Trace("Started loading BPId Cache");
+            using var stream = new FileStream(EnsureFilePath(), FileMode.Open, FileAccess.Read);
+            using var reader = new BinaryReader(stream, Encoding.UTF8);
 
-                BlueprintIdCache result = new();
-                result.CachedGameVersion = reader.ReadString();
+            BlueprintIdCache result = new() {
+                CachedGameVersion = reader.ReadString()
+            };
 
-                int ummCount = reader.ReadInt32();
-                for (int i = 0; i < ummCount; i++) {
-                    result.UmmList.Add((reader.ReadString(), reader.ReadString()));
+            var ummCount = reader.ReadInt32();
+            for (var i = 0; i < ummCount; i++) {
+                _ = result.UmmList.Add((reader.ReadString(), reader.ReadString()));
+            }
+
+            var ommCount = reader.ReadInt32();
+            for (var i = 0; i < ommCount; i++) {
+                _ = result.OmmList.Add((reader.ReadString(), reader.ReadString()));
+            }
+
+            var dictCount = reader.ReadInt32();
+            for (var i = 0; i < dictCount; i++) {
+
+                var typeName = reader.ReadString();
+                var type = Type.GetType(typeName) ?? throw new SerializationException($"BPId Cache references {typeName}, but the type couldn't be found not found.");
+                var listCount = reader.ReadInt32();
+                var guidList = new HashSet<string>();
+                for (var j = 0; j < listCount; j++) {
+                    _ = guidList.Add(reader.ReadString());
                 }
-
-                int ommCount = reader.ReadInt32();
-                for (int i = 0; i < ommCount; i++) {
-                    result.OmmList.Add((reader.ReadString(), reader.ReadString()));
-                }
-
-                int dictCount = reader.ReadInt32();
-                for (int i = 0; i < dictCount; i++) {
-
-                    string typeName = reader.ReadString();
-                    Type type = Type.GetType(typeName);
-                    if (type == null) ModKit.Mod.Error(new SerializationException($"Type {typeName} not found.").ToString());
-
-                    int listCount = reader.ReadInt32();
-                    var guidList = new HashSet<string>();
-                    for (int j = 0; j < listCount; j++) {
-                        guidList.Add(reader.ReadString());
-                    }
+                if (guidList.Count > 0) {
                     result.IdsByType[type] = guidList;
+                } else {
+                    Warn($"BPId Cache Load found no ids for type {type}");
                 }
-                _instance = result;
-            } catch (FileNotFoundException) {
-                _instance = new();
-                _instance.Save();
             }
+            Trace("Finished loading BPId Cache");
+            return result;
+        } catch (FileNotFoundException) {
+            Debug("No BPId Cache found, creating new.");
+            return null;
+        } catch (SerializationException ex) {
+            Error(ex);
+            return null;
         }
+    }
 
-        private static string EnsureFilePath() {
-            var userConfigFolder = Path.Combine(Main.ModEntry.Path, "UserSettings");
-            Directory.CreateDirectory(userConfigFolder);
-            return Path.Combine(userConfigFolder, "BlueprintIdCache.bin");
-        }
+    private static string EnsureFilePath() {
+        var userConfigFolder = Path.Combine(Main.ModEntry.Path, "Settings");
+        _ = Directory.CreateDirectory(userConfigFolder);
+        return Path.Combine(userConfigFolder, "BlueprintIdCache.bin");
     }
 }

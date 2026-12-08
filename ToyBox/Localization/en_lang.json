@@ -1,0 +1,3766 @@
+{
+  "ToyBox_Features_Achievements_AchievementsFeatureTab_Name": {
+    "Original": "Achievements",
+    "Translated": null
+  },
+  "ToyBox_Features_Achievements_BrowseAchievementsFeature_Name": {
+    "Original": "Browse Achievements",
+    "Translated": null
+  },
+  "ToyBox_Features_Achievements_BrowseAchievementsFeature_Description": {
+    "Original": "Once a save is loaded, this allows looking through a list of achievements, supporting inspecting and unlocking them.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_BagOfTricksText": {
+    "Original": "Bag of Tricks",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_QualityOfLifeText": {
+    "Original": "Quality of Life",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_CheatsText": {
+    "Original": "Cheats",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_CombatLocalizedText": {
+    "Original": "Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_TeleportLocalizedText": {
+    "Original": "Teleport",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_CommonLocalizedText": {
+    "Original": "Common",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_PreviewLocalizedText": {
+    "Original": "Preview",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_DialogLocalizedText": {
+    "Original": "Dialog",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_RTFactionReputationLocalizedText": {
+    "Original": "RT Faction Reputation",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_RTResourcesLocalizedText": {
+    "Original": "RT Resources",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_RTTweaksLocalizedText": {
+    "Original": "RT Tweaks",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_CameraLocalizedText": {
+    "Original": "Camera",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_ExperienceMultipliersLocalizedText": {
+    "Original": "Experience Multipliers",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_OtherMultipliersLocalizedText": {
+    "Original": "Other Multipliers",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_DiceRollsLocalizedText": {
+    "Original": "Dice Rolls",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_BagOfTricksFeatureTab_m_EnemyStatModifierLocalizedText": {
+    "Original": "Enemy Stat Modifier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowMouse3DraggingToAimCameraFeature_Name": {
+    "Original": "Enable Mouse3 Dragging To Aim The Camera",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowMouse3DraggingToAimCameraFeature_Description": {
+    "Original": "Allows orbiting the camera while holding down Mouse Wheel.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowRotateOnAllMapsAndCutscenesFeature_Name": {
+    "Original": "Enable Rotate on all maps and cutscenes",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowRotateOnAllMapsAndCutscenesFeature_Description": {
+    "Original": "Note: For cutscenes and some situations the rotation keys are disabled so you have to hold down Mouse3 to drag in order to get rotation",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowZoomOnAllMapsAndCutscenesFeature_Name": {
+    "Original": "Enable Zoom on all maps and cutscenes",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_AllowZoomOnAllMapsAndCutscenesFeature_Description": {
+    "Original": "Makes CameraController always allow zoom and ignore ZoomLock.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_CameraElevationOffsetFeature_Name": {
+    "Original": "Modify Camera Elevation Offset",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_CameraElevationOffsetFeature_Description": {
+    "Original": "Adds a flat modifier to the height of the camera above the ground.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_DragCameraElevationFeature_Name": {
+    "Original": "Press CTRL while rotating camera to change height",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_DragCameraElevationFeature_Description": {
+    "Original": "CTRL + Mouse3 to adjust camera height",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_FOVMultiplierFeature_Name": {
+    "Original": "Field Of View",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_FOVMultiplierFeature_Description": {
+    "Original": "Changes the min/max FoV (you can scroll further in and out)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_FreeCamFeature_Name": {
+    "Original": "Free Camera",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_FreeCamFeature_Description": {
+    "Original": "Makes the game no longer force the camera to ground.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_ResetCameraAimToDefaultFeature_Name": {
+    "Original": "Fix Camera",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Camera_ResetCameraAimToDefaultFeature_Description": {
+    "Original": "Resets the camera perspective to what it was before orbiting it.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_CompleteUnlimitedActionsPerTurnFeature_Name": {
+    "Original": "Don't use any AP",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_CompleteUnlimitedActionsPerTurnFeature_Description": {
+    "Original": "This allows doing Infinite Actions per turn.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_EquipmentChangeDuringCombatFeature_Name": {
+    "Original": "Equipment Change during Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_EquipmentChangeDuringCombatFeature_Description": {
+    "Original": "Allows changing your equipment while in combat.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_FreeAbilitiesFeature_Name": {
+    "Original": "Free Abilities",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_FreeAbilitiesFeature_Description": {
+    "Original": "Makes abilities have no cost.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_HighlightHiddenObjectsFeature_Name": {
+    "Original": "Highlight Hidden Objects",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_HighlightHiddenObjectsFeature_Description": {
+    "Original": "Highlights objects even if they would normally be hidden by an Awareness check or otherwise. Optionally also highlight objects in Fog Of War and hidden traps.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_HighlightHiddenObjectsFeature_AlsoHighlightHiddenTrapsText": {
+    "Original": "Also Highlight Hidden Traps",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_HighlightHiddenObjectsFeature_AlsoHighlightInFogOfWarText": {
+    "Original": "Also Highlight in Fog of War",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreAllAbilityRequirementsFeature_Name": {
+    "Original": "Ignore all Target Requirements for Abilities",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreAllAbilityRequirementsFeature_Description": {
+    "Original": "Always allows using abilities regardless of target restrictions like Line of Sight, Friendly Fire or something else.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreAoeOverlapAbilityRequirementFeature_Name": {
+    "Original": "Ignore Ability Requirements - AoE Overlap",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreAoeOverlapAbilityRequirementFeature_Description": {
+    "Original": "",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreEquipmentRestrictionsFeature_Name": {
+    "Original": "Ignore Equipment Restrictions",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreEquipmentRestrictionsFeature_Description": {
+    "Original": "Allows equipping items regardless of class, stat, etc. requirements.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreLineOfSightAbilityRequirementFeature_Name": {
+    "Original": "Ignore Ability Requirements - Line of Sight",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreLineOfSightAbilityRequirementFeature_Description": {
+    "Original": "",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Name": {
+    "Original": "Ignore Ability Requirements - Too Close",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Description": {
+    "Original": "",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooFarAbilityRequirementFeature_Name": {
+    "Original": "Ignore Ability Requirements - Too Far",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooFarAbilityRequirementFeature_Description": {
+    "Original": "",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_InfiniteChargesOnItemsFeature_Name": {
+    "Original": "Infinite Charges on Items",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_InfiniteChargesOnItemsFeature_Description": {
+    "Original": "Prevents charges on usable items from being spent.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_InstantRestAfterCombatFeature_Name": {
+    "Original": "Instant Rest after Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_InstantRestAfterCombatFeature_Description": {
+    "Original": "Restores Item charges and rests Units once the party leaves combat.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_NoAbilityCooldownsFeature_Name": {
+    "Original": "No Ability Cooldowns",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_NoAbilityCooldownsFeature_Description": {
+    "Original": "Makes abilities have no cooldown.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_PartialUnlimitedActionsPerTurnFeature_Name": {
+    "Original": "Don't use AP (Partial)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_PartialUnlimitedActionsPerTurnFeature_Description": {
+    "Original": "Don't use any AP except for except for abilities which would consume all your AP at once.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_PreventTrapsFromTriggeringFeature_Name": {
+    "Original": "Prevent Traps from Triggering",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_PreventTrapsFromTriggeringFeature_Description": {
+    "Original": "Entering a trap zone while having traps disabled will prevent that trap from triggering even if you deactivate this option in the future.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_RestoreSpellsAndSkillsAfterCombatFeature_Name": {
+    "Original": "Restore Spells and Skills after Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_RestoreSpellsAndSkillsAfterCombatFeature_Description": {
+    "Original": "Restores all ability resources once the party leaves combat.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_UnlimitedStackingOfModifiersFeature_Name": {
+    "Original": "Unlimited Stacking of Modifiers",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_UnlimitedStackingOfModifiersFeature_Description": {
+    "Original": "Makes modifiers like Stats or Damage stack for party members even if they shouldn't.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_ImmortalityBuffFeature_Name": {
+    "Original": "Make Immortal",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_ImmortalityBuffFeature_Description": {
+    "Original": "Applies a buff to the selected units which makes them immortal.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_KillAllEnemiesFeature_Name": {
+    "Original": "Kill All Enemies",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_KillAllEnemiesFeature_Description": {
+    "Original": "Kills all enemies that are currently in combat with you.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_LobotomizeEnemiesFeature_Name": {
+    "Original": "Lobotomize Enemies",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_LobotomizeEnemiesFeature_Description": {
+    "Original": "Makes enemies unable to act, move and perform attack of opportunities.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_MurderHoboFeature_Name": {
+    "Original": "Murder Hobo",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_MurderHoboFeature_Description": {
+    "Original": "When enabled, enemies will be killed when they join combat.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RemoveBuffsFeature_Name": {
+    "Original": "Remove Buffs",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RemoveBuffsFeature_Description": {
+    "Original": "Removes all non-hidden and non-persistent buffs from all party members and pets.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RestAllFeature_Name": {
+    "Original": "Rest All",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RestAllFeature_Description": {
+    "Original": "Revives and heals all characters + restores action points, ability cooldowns and item charges.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RestSelectedFeature_Name": {
+    "Original": "Rest Selected",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Combat_RestSelectedFeature_Description": {
+    "Original": "Revives and heals the selected characters + restores action points and ability cooldowns.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ChangePartyFeature_Name": {
+    "Original": "Change Party",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ChangePartyFeature_Description": {
+    "Original": "Opens the party member selection screen.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ChangeWeatherFeature_Name": {
+    "Original": "Change Weather",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ChangeWeatherFeature_Description": {
+    "Original": "Sets the time until next weather change to 0.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_GiveAllItemsFeature_Name": {
+    "Original": "Give All Items",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_GiveAllItemsFeature_Description": {
+    "Original": "Adds 1 of each BlueprintItem to the player inventory.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_GoToGlobalMapFeature_Name": {
+    "Original": "Go To Global Map",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_GoToGlobalMapFeature_Description": {
+    "Original": "Tries to load the sector map area. Don't use in prologue.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
+    "Original": "Open Trade Window",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Description": {
+    "Original": "Opens the faction reputation trade window (when available).",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_RerollPerceptionFeature_Name": {
+    "Original": "Reroll Perception",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_RerollPerceptionFeature_Description": {
+    "Original": "Resets the saved results of awareness rolls on map objects.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ResetInteractablesFeature_Name": {
+    "Original": "Reset Interactables",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_ResetInteractablesFeature_Description": {
+    "Original": "Re-enables skill checks on interactable objects in the area.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_ExCompanionDialogFeature_Name": {
+    "Original": "Include Ex-Companions In Remote Companion Dialog",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_ExCompanionDialogFeature_Description": {
+    "Original": "This makes Remote Companion Dialog also include companions who left the party.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_IgnoreDialogRestrictionsEverythingFeature_Name": {
+    "Original": "Ignore Dialog Restrictions (Everything, Experimental)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_IgnoreDialogRestrictionsEverythingFeature_Description": {
+    "Original": "Answers that were restricted will be made available.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_IgnoreDialogRestrictionsSoulMarkFeature_Name": {
+    "Original": "Ignore Dialog Restrictions (SoulMark)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_IgnoreDialogRestrictionsSoulMarkFeature_Description": {
+    "Original": "Answers that were restricted based on your conviction/soul marks will be made available.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_JealousyBegoneFeature_Name": {
+    "Original": "Jealousy Begone!",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_JealousyBegoneFeature_Description": {
+    "Original": "Allow multiple romances at the same time",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_LoveIsFreeFeature_Name": {
+    "Original": "Love Is Free",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_LoveIsFreeFeature_Description": {
+    "Original": "Allow any gender for any Romance.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_OverrideStoryOccupationFeature_Name": {
+    "Original": "Override Story Occupation",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_OverrideStoryOccupationFeature_Description": {
+    "Original": "Make the game recognize you as e.g. having the Sanctioned Psyker instead of whatever you actually picked.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_OverrideStoryOccupationFeature_m_RemoveLocalizedText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_OverrideStoryOccupationFeature_m_AddLocalizedText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_RemoteCompanionDialogFeature_Name": {
+    "Original": "Expand Dialog To Include Remote Companions",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Dialog_RemoteCompanionDialogFeature_Description": {
+    "Original": "Allow remote companions to make comments on dialog you are having.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_Name": {
+    "Original": "Dice Roll Overrides",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_Description": {
+    "Original": "Allows changing the results of various dice rolls across the game.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_AdvantageMeansDoingTwoRollsAndTaLocalizedText": {
+    "Original": "Advantage means doing two rolls and taking the better result; which for Initiative and Damage rolls means the higher number and for Skill Checks the lower number.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_AllAttacksHitLocalizedText": {
+    "Original": "All Attacks Hit",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_AllAttacksCritLocalizedText": {
+    "Original": "All Attacks Crit",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_RollWithAdvantageLocalizedText": {
+    "Original": "Roll with Advantage",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_RollWithDisadvantageLocalizedText": {
+    "Original": "Roll with Disadvantage",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Take100LocalizedText": {
+    "Original": "Take 100",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Take50LocalizedText": {
+    "Original": "Take 50",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Take1LocalizedText": {
+    "Original": "Take 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_NeverRoll100LocalizedText": {
+    "Original": "Never Roll 100",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_NeverRoll1LocalizedText": {
+    "Original": "Never Roll 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_OutOfCombat_Take50LocalizedText": {
+    "Original": "Out of Combat: Take 50",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_OutOfCombat_Take25LocalizedText": {
+    "Original": "Out of Combat: Take 25",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_OutOfCombat_Take1LocalizedText": {
+    "Original": "Out of Combat: Take 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Initiative__HigherIsBetterLocalizedText": {
+    "Original": "Initiative -> Higher is better",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Initiative_AlwaysRoll10LocalizedText": {
+    "Original": "Initiative: Always Roll 10",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Initiative_AlwaysRoll5LocalizedText": {
+    "Original": "Initiative: Always Roll 5",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Initiative_AlwaysRoll1LocalizedText": {
+    "Original": "Initiative: Always Roll 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_SkillChecks__LowerIsBetterLocalizedText": {
+    "Original": "Skill Checks -> Lower is better",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_SkillChecks_Take50LocalizedText": {
+    "Original": "Skill Checks: Take 50",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_SkillChecks_Take25LocalizedText": {
+    "Original": "Skill Checks: Take 25",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_SkillChecks_Take1LocalizedText": {
+    "Original": "Skill Checks: Take 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_Damage__HigherIsBetterLocalizedText": {
+    "Original": "Damage -> Higher is better",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_DamageRolls_Take50LocalizedText": {
+    "Original": "Damage Rolls: Take 50",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_DamageRolls_Take25LocalizedText": {
+    "Original": "Damage Rolls: Take 25",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_DamageRolls_Take1LocalizedText": {
+    "Original": "Damage Rolls: Take 1",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_AttackRolls__LowerIsBetterLocalizedText": {
+    "Original": "Attack Rolls -> Lower is better",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_CoverInterception_UsesASeparateRoLocalizedText": {
+    "Original": "Controls whether attacks made by the selected units are redirected to cover instead of their target.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_CoverNeverInterceptsLocalizedText": {
+    "Original": "Cover: Never Redirect",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_DiceRolls_DiceRollsOverridesFeature_m_CoverAlwaysInterceptsLocalizedText": {
+    "Original": "Cover: Always Redirect",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_EnemyStatModifier_EnemyFlatStatModifierFeature_Name": {
+    "Original": "Flat Enemy Stat Modifier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_EnemyStatModifier_EnemyFlatStatModifierFeature_Description": {
+    "Original": "Allows adding flat stat boosts to enemies, e.g. Enemy Health +20.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_EnemyStatModifier_EnemyStatMultiplierFeature_Name": {
+    "Original": "Enemy Stat Multiplier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_EnemyStatModifier_EnemyStatMultiplierFeature_Description": {
+    "Original": "Allows adding stat multipliers, e.g. Enemy Health x3.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_Name": {
+    "Original": "Experience Multipliers",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_Description": {
+    "Original": "Provides a general experience multiplier and possible overrides for specific kinds of experience sources.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_AllExperienceLocalizedText": {
+    "Original": "All Experience",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_OverrideForCombatLocalizedText": {
+    "Original": "Override for Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_OverrideForQuestsLocalizedText": {
+    "Original": "Override for Quests",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_OverrideForSkillChecksLocalizedText": {
+    "Original": "Override for Skill Checks",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_OverrideForChallengesLocalizedText": {
+    "Original": "Override for Challenges",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_ExperienceMultipliers_ExperienceMultiplierFeature_m_OverrideForSpaceCombatLocalizedText": {
+    "Original": "Override for Space Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_BuffDurationMultiplierFeature_m_ManageExceptionsToBuffDurationMuLocalizedText": {
+    "Original": "Manage Exceptions to Buff Duration Multiplier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_BuffDurationMultiplierFeature_Name": {
+    "Original": "Buff Duration Multiplier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_BuffDurationMultiplierFeature_Description": {
+    "Original": "Multiplies the duration of buffs assuming they are not excluded and not casted by an enemy.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_BuffDurationMultiplierFeature_m_StopExcludingLocalizedText": {
+    "Original": "Stop Excluding",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_BuffDurationMultiplierFeature_m_ExcludeLocalizedText": {
+    "Original": "Exclude",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MaxWalkDistanceFeature_Name": {
+    "Original": "Max Walk distance",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MaxWalkDistanceFeature_Description": {
+    "Original": "Adjusts how far of your character you can click and still cause your character to walk instead of run.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MinSprintDistanceFeature_Name": {
+    "Original": "Min Sprint distance",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MinSprintDistanceFeature_Description": {
+    "Original": "Adjusts how far of your character you have to click and still cause your character to spring. If this area overlaps with walk distance then this has priority.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MovementSpeedMultiplierFeature_Name": {
+    "Original": "Movement Speed",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_MovementSpeedMultiplierFeature_Description": {
+    "Original": "Adjusts the movement speed of your party in area maps.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_VisionRangeFeature_Name": {
+    "Original": "Vision Range Multiplier",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_OtherMultipliers_VisionRangeFeature_Description": {
+    "Original": "Multiplies the fog of war reveal range of party members, pets, and player ships.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_RunActionHolderLocalizedText": {
+    "Original": "RunActionHolder",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_ConditionsHolderLocalizedText": {
+    "Original": "Conditions Holder",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_ShowCheck__0_DC__1__LocalizedText": {
+    "Original": "Show Check ({0} DC: {1})",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_ShowConditionsLocalizedText": {
+    "Original": "Show Conditions",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_SelectConditionsLocalizedText": {
+    "Original": "Select Conditions",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_EmptyActionLocalizedText": {
+    "Original": "Empty Action",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_SoulMarkShift_0_By_1__DescriptioLocalizedText": {
+    "Original": "SoulMarkShift {0} by {1} - Description: {2}",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_SoulMarkRequiredLocalizedText": {
+    "Original": "SoulMarkRequired",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_DialogPreviewUtilities_m_SoulMarkShiftLocalizedText": {
+    "Original": "SoulMarkShift",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_PreviewDialogConditionsFeature_Name": {
+    "Original": "Dialog Conditions",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_PreviewDialogConditionsFeature_Description": {
+    "Original": "Shows conditions of answers in dialog.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_PreviewDialogResultsFeature_Name": {
+    "Original": "Dialog Results",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Preview_PreviewDialogResultsFeature_Description": {
+    "Original": "Shows results of cues and answers in dialog.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_AutoLoadLastSaveOnLaunchFeature_Name": {
+    "Original": "Auto load Last Save on launch",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_AutoLoadLastSaveOnLaunchFeature_Description": {
+    "Original": "Hold down shift during launch to bypass.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_ClickToTransferEntireStackFeature_Name": {
+    "Original": "Click to Transfer Entire Stack",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_ClickToTransferEntireStackFeature_Description": {
+    "Original": "Enabling this will let you do KEYBIND + Click an item to shift its entire stack.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_DisableEndTurnKeybindFeature_Name": {
+    "Original": "Disable End Turn Hotkey",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_DisableEndTurnKeybindFeature_Description": {
+    "Original": "Disables the base game end turn hotkey.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_EnableAchievementsFeature_AllowAchievementsWhileUsingModsT": {
+    "Original": "Allow Achievements While Using Mods",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_EnableAchievementsFeature_ThisIsIntendedForYouToBeAbleToEn": {
+    "Original": "This is intended for you to be able to enjoy the game while using mods that enhance your quality of life.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_FixIncorrectMainCharacterFeature_Name": {
+    "Original": "Fix Incorrect Main Character",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_FixIncorrectMainCharacterFeature_Description": {
+    "Original": "Certain situations might cause the game to incorrectly assume someone else is the main character. This tries to restore the original main character.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_GameAlternateTimeScaleFeature_Name": {
+    "Original": "Alternate Game Time Scale",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_GameAlternateTimeScaleFeature_Description": {
+    "Original": "Optional alternate time scale which can be swapped to via hotkey.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_GameTimeScaleFeature_Name": {
+    "Original": "Game Time Scale",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_GameTimeScaleFeature_Description": {
+    "Original": "Speeds up or slows down the entire game (movement, animation, everything)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_LoadingWithBlueprintErrorsFeature_Name": {
+    "Original": "Enable Loading with Blueprint Errors",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_LoadingWithBlueprintErrorsFeature_Description": {
+    "Original": "This feature allows loading saves even with missing blueprint mods, which can be dangerous. This can potentially allow you to recover a save, though you'll have to respec at minimum.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_ObjectHighlightToggleFeature_Name": {
+    "Original": "Object Highlight Toggle Mode",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_ObjectHighlightToggleFeature_Description": {
+    "Original": "Turns the object highlight key into a toggle (press to switch) outside of combat.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Name": {
+    "Original": "Refill Belt Consumables",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Description": {
+    "Original": "Automatically refill consumables in belt slots if there are some in your inventory.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_SkipSplashScreenFeature_Name": {
+    "Original": "Skip Splash Screen",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_SkipSplashScreenFeature_Description": {
+    "Original": "This skips the splash screen that appears when the game starts. Helpful if you need to frequently restart the game.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_CustomizeLocalizedText": {
+    "Original": "Open Customize UI",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_PsychicPhenomenaLocalizedText": {
+    "Original": "Psychic Phenomena",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_MinorPerilsLocalizedText": {
+    "Original": "Minor Perils",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_MajorPerilsLocalizedText": {
+    "Original": "Major Perils",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_Name": {
+    "Original": "Customize Psychic Phenomena / Perils of the Warp",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_Description": {
+    "Original": "Allows disabling specific psychic phenomenas or perils of the warp.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_RefreshAvailablePhenomenas_PerilLocalizedText": {
+    "Original": "Refresh Available Phenomenas/Perils (for mod compat)",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_StopExcludingLocalizedText": {
+    "Original": "Stop Excluding",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_CustomizePsychicPhenomenaFeature_m_ExcludeLocalizedText": {
+    "Original": "Exclude",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_DisableRandomWarpEncounterFeature_Name": {
+    "Original": "Disable Random Encounters in Warp",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_DisableRandomWarpEncounterFeature_Description": {
+    "Original": "Prevents random encounters in warp. Note that this also disables positive and flavor events!",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_Name": {
+    "Original": "Modify Faction Reputation",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_Description": {
+    "Original": "Allows you to modify the reputation at the various in-game factions.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_CurrentReputationLocalizedText": {
+    "Original": "Current Reputation",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_LevelLocalizedText": {
+    "Original": "Level",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_ExperienceLocalizedText": {
+    "Original": "Experience",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_AdjustReputationByTheFollowingAmLocalizedText": {
+    "Original": "Adjust Reputation by the following amount",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_AddLocalizedText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyFactionReputationFeature_m_RemoveLocalizedText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_Name": {
+    "Original": "Modify RT Resources",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_Description": {
+    "Original": "Allows modifying Scrap, Profit Factor, Navigators Insight and possibly current Veil Thickness.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_CurrentNavigatorInsightLocalizedText": {
+    "Original": "Current Navigator Insight",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_AdjustNavigatorInsightByTheFolloLocalizedText": {
+    "Original": "Adjust Navigator Insight by the following amount",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_AddLocalizedText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_RemoveLocalizedText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_CurrentScrapLocalizedText": {
+    "Original": "Current Scrap",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_AdjustScrapByTheFollowingAmountLocalizedText": {
+    "Original": "Adjust Scrap by the following amount",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_CurrentProfitFactorLocalizedText": {
+    "Original": "Current Profit Factor",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_AdjustProfitFactorByTheFollowingLocalizedText": {
+    "Original": "Adjust Profit Factor by the following amount",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_CurrentVeilThicknessLocalizedText": {
+    "Original": "Current Veil Thickness",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_SetVeilThicknessToTheFollowingAmLocalizedText": {
+    "Original": "Set Veil Thickness to the following amount",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_ModifyResourcesFeature_m_SetLocalizedText": {
+    "Original": "Set",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_PreventPsychicPhenomenaFeature_Name": {
+    "Original": "Prevent Psychic Phenomena",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_PreventPsychicPhenomenaFeature_Description": {
+    "Original": "Prevents Psyker Abilities from causing any kind of psychic phenomena. This includes e.g. the Dark Prayer ability and Chaos Sword.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_PreventVeilThicknessFromChangingFeature_Name": {
+    "Original": "Prevent Veil Thickness from Changing",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_RTSpecific_PreventVeilThicknessFromChangingFeature_Description": {
+    "Original": "Forces the current veil thickness to 0.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportMainToCursorFeature_Name": {
+    "Original": "Teleport Main Character To Cursor",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportMainToCursorFeature_Description": {
+    "Original": "Teleports your main character unit to the position your mouse points at.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportPartyToCursorFeature_Name": {
+    "Original": "Teleport Party Characters To Cursor",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportPartyToCursorFeature_Description": {
+    "Original": "Teleports all party units and pets to the position your mouse points at.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportPartyToYouFeature_Name": {
+    "Original": "Teleport Party To You",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportPartyToYouFeature_Description": {
+    "Original": "Teleports your party members and pets to the main character unit.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportSelectedToCursorFeature_Name": {
+    "Original": "Teleport Selected Characters To Cursor",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Teleport_TeleportSelectedToCursorFeature_Description": {
+    "Original": "Teleports the selected units to the position your mouse points at.",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColoniesFeatureTab_Name": {
+    "Original": "Colonies",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_Name": {
+    "Original": "Colony Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_Description": {
+    "Original": "View and edit your colonies: their stats, traits, ongoing events and projects, and the shared resource pool.",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_NoColoniesText": {
+    "Original": "You have not founded any colonies yet.",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_ColoniesText": {
+    "Original": "Colonies",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_OngoingEventsText": {
+    "Original": "Ongoing Events",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_OngoingProjectsText": {
+    "Original": "Ongoing Projects",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_FinishText": {
+    "Original": "Finish",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_ContentmentText": {
+    "Original": "Contentment",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_EfficiencyText": {
+    "Original": "Efficiency",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_SecurityText": {
+    "Original": "Security",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_ChangeStatText": {
+    "Original": "Change Colony Stat",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_AdjustByText": {
+    "Original": "Adjust the selected stat by this amount",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_AddText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_RemoveText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_TraitsText": {
+    "Original": "Colony Traits",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_ShowGuidsText": {
+    "Original": "Show GUIDs",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_InspectText": {
+    "Original": "Inspect",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_EditResourcesText": {
+    "Original": "Edit Resources",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_ResourceAdjustText": {
+    "Original": "Adjust resource amount by",
+    "Translated": null
+  },
+  "ToyBox_Features_Colonies_ColonyEditorFeature_m_CurrentAmountText": {
+    "Original": "Current",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogAndNpcFeatureTab_Name": {
+    "Original": "Dialog & NPCs",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_Name": {
+    "Original": "Dialog Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_Description": {
+    "Original": "Shows the structure of the currently active dialog (cues, answers, conditions and results).",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_NoActiveDialogText": {
+    "Original": "No Active Dialog",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_CurrentText": {
+    "Original": "Current",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_AnswerText": {
+    "Original": "Answer",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_SelectionText": {
+    "Original": "Selection",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_CueText": {
+    "Original": "Cue",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_NextText": {
+    "Original": "Next",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_CondText": {
+    "Original": "Cond",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_DialogEditorFeature_m_RepeatText": {
+    "Original": "[Repeat]",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InspectDialogControllerFeature_Name": {
+    "Original": "Inspect Dialog Controller",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InspectDialogControllerFeature_Description": {
+    "Original": "Allows inspecting the current Dialog Controller to e.g. debug issues.",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_Name": {
+    "Original": "Interesting NPCs in the local area",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_Description": {
+    "Original": "Shows a list of NPCs that may have quest objectives or other interesting interactions. (Warning: Spoilers)",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ShowInactiveConditionsText": {
+    "Original": "Show Inactive Conditions",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ShowOtherVersionsText": {
+    "Original": "Show other versions of NPCs",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_RefreshText": {
+    "Original": "Refresh",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_InterestingnessCoefficientText": {
+    "Original": "Interestingness Coefficient",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_UnitText": {
+    "Original": "Unit",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_DialogText": {
+    "Original": "Dialog",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ConditionsText": {
+    "Original": "Conditions",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ElementsText": {
+    "Original": "Elements",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ConditionalText": {
+    "Original": "Conditional",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_QuestStatusText": {
+    "Original": "Quest Status",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ObjectiveStatusText": {
+    "Original": "Objective Status",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_EtudeStatusText": {
+    "Original": "Etude Status",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_StatusText": {
+    "Original": "Status",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_ConditionText": {
+    "Original": "Condition",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_SourceText": {
+    "Original": "Source",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_CaptionText": {
+    "Original": "Caption",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_TrueText": {
+    "Original": "True",
+    "Translated": null
+  },
+  "ToyBox_Features_DialogAndNpc_InterestingNpcsFeature_m_FalseText": {
+    "Original": "False",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeatureTab_Name": {
+    "Original": "Etudes",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_LegacyEtudesEditorFeature_Name": {
+    "Original": "Etudes Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_LegacyEtudesEditorFeature_Description": {
+    "Original": "Allows inspecting the games Etudes/Flags/Elements in a tree view.",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_LegacyEtudesEditorFeature_m_ThisFeatureIsAtTheMomentMostlyCoLocalizedText": {
+    "Original": "This feature is at the moment mostly copied from previous ToyBox, so there might be issues. It also does not yet support localization. The UI will get a complete rewrite eventually.",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudeRecord_m_ChainedEtude_0___1__HasDifferentLocalizedText": {
+    "Original": "Chained etude {0} ({1}) has different parent: {2} than {3} parent: {4}",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudeRecord_m_LinkedToChild_0___1__WithDiffereLocalizedText": {
+    "Original": "Linked to child {0} ({1}) with different parent: {2} than {3} parent {4}",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudeRecord_m_NoneLocalizedText": {
+    "Original": "None",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_Name": {
+    "Original": "Etudes Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_Description": {
+    "Original": "Browse the game's Etudes in a tree view, with state and relationship details.",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_EvaluationFailedText": {
+    "Original": "Evaluation failed",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_LoadingText": {
+    "Original": "Loading Etudes...",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_RootText": {
+    "Original": "Root",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_RootNotFoundText": {
+    "Original": "Root etude not found in current snapshot:",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_SearchTextLabel": {
+    "Original": "Search",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_FlagsOnlyText": {
+    "Original": "Flags Only",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_ShowGuidsText": {
+    "Original": "Show GUIDs",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_ShowCommentsText": {
+    "Original": "Show Comments",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_RefreshText": {
+    "Original": "Refresh",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_AreaFilterText": {
+    "Original": "Area Filter",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_NoEtudesText": {
+    "Original": "No Etudes",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_CompletesParentText": {
+    "Original": "Completes Parent",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_InspectText": {
+    "Original": "Inspect",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_ElementsText": {
+    "Original": "Elements",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_ConflictsText": {
+    "Original": "Conflicts",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesFeature_m_EncounteredErrorWhileBuildingEtuLocalizedText": {
+    "Original": "Encountered error while building Etudes Tree!",
+    "Translated": null
+  },
+  "ToyBox_Features_Etudes_EtudesEditorFeature_m_AllLocalizedText": {
+    "Original": "All",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchFeature_FeatureSearchNotImplementedForTh": {
+    "Original": "Feature search not implemented for this feature!",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchFeature_ShowGUIText": {
+    "Original": "Show GUI",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchFeature_Name": {
+    "Original": "Default Name",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchFeature_Description": {
+    "Original": "Default Description",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchFeature_m_FilterForUntestedFeaturesLocalizedText": {
+    "Original": "Filter for untested features",
+    "Translated": null
+  },
+  "ToyBox_Features_FeatureSearch_FeatureSearchTab_Name": {
+    "Original": "Feature Search",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Name": {
+    "Original": "Ignore Archetypes Prerequisites",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Description": {
+    "Original": "Slightly Buggy UI. This allows picking any one career per stage regardless of prerequisites. Warning: Picking e.g. Exemplar as second archetype will cause issues because you won't have a second archetype ability to upgrade.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreClassLevelsPrerequisitesFeature_Name": {
+    "Original": "Ignore Class Level Prerequisites",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreClassLevelsPrerequisitesFeature_Description": {
+    "Original": "Automatically succeeds level-dependent prerequisite checks, both those asking for a minimum level and those asking for a feature maximum level.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreStatPrerequisitesFeature_Name": {
+    "Original": "Ignore Stat Prerequisites",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreStatPrerequisitesFeature_Description": {
+    "Original": "Automatically succeeds stat-dependent prerequisite checks, both those asking for a minimum value and those asking for a feature maximum value.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreTalentPrerequisitesFeature_Name": {
+    "Original": "Ignore Talent Prerequisites",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_IgnoreTalentPrerequisitesFeature_Description": {
+    "Original": "Automatically succeeds fact-dependent prerequisite checks, both those asking for a feature to be present and those asking for a feature to not be present.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_LevelUpFeatureTab_Name": {
+    "Original": "Level Up",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_Name": {
+    "Original": "Respec From Level X",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_Description": {
+    "Original": "Allows changing the base respec level for units (including companions). Setting this to level 35 allows repicking the third archetype. Level 15 allows changing both the second and third arche type. Level 0 allows changing all three archetypes.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_TryToKeepThisFeatureActivatedAftLocalizedText": {
+    "Original": "Try to keep this feature activated after using it (Click for Explanation)",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_IfAUnitIsRespeccedWhileThisFeatuLocalizedText": {
+    "Original": "If a unit is respecced while this feature is enabled and the feature (or ToyBox) is later disabled, minor level-up UI glitches may occur. During level-up the game uses a base (original) copy of the unit. ToyBox must respec that copy when it's created (which only happens while the feature is active). If this is not done, there can be slight issues like the game thinking you have a feature despite not having it (because the base/original unit was supposed to have that feature, making the new copy having it too). This is not a hard dependency as any issues can be fixed by respeccing the unit after disabling this feature/ToyBox.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_NoneLocalizedText": {
+    "Original": "None",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_CurrentRespecLevelOverrideLocalizedText": {
+    "Original": "Current Respec Level Override",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_RespecFromLevel0LocalizedText": {
+    "Original": "Respec from Level 0",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_RespecFromLevel15LocalizedText": {
+    "Original": "Respec from Level 15",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_RespecFromLevel35LocalizedText": {
+    "Original": "Respec from Level 35",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_RespecFromCustomLevelLocalizedText": {
+    "Original": "Respec from Custom Level",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_RespecFromLevelXFeature_m_ApplyCustomLevelLocalizedText": {
+    "Original": "Apply Custom Level",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Name": {
+    "Original": "Talent Selection Multiplier",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Description": {
+    "Original": "Multiplies career talent selections (1 = normal). Learned talents remain after disabling, but extra choices are no longer shown in the career progression after reopening the character screen. Don't change this setting mid-levelup.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootAoEFeature_Name": {
+    "Original": "AoE Loot",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootAoEFeature_Description": {
+    "Original": "Opens a loot window containing all the loot within a configurable range (default 15m).",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootAoERangeFeature_Name": {
+    "Original": "AoE Loot Range",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootAoERangeFeature_Description": {
+    "Original": "Modifies the range (in m) in which the AoE Loot collects the loot.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_Name": {
+    "Original": "Loot Checklist",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_Description": {
+    "Original": "Displays a list of all the loot left on the map.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_SearchLocalizedText": {
+    "Original": "Search",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_ContainersLocalizedText": {
+    "Original": "Containers",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_UnitsLocalizedText": {
+    "Original": "Units",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_SourceIsUnknownLocalizedText": {
+    "Original": "Unknown",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_SourceIsGroundLocalizedText": {
+    "Original": "Ground",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_NoLootAvailable_LocalizedText": {
+    "Original": "No Loot Available.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistFeature_m_NotInAnyArea_LocalizedText": {
+    "Original": "Not in any area!",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistShowHiddenLootSetting_Name": {
+    "Original": "Show Hidden Loot in Checklist",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootChecklistShowHiddenLootSetting_Description": {
+    "Original": "Also includes containers that are still hidden in the list.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootFeatureTab_Name": {
+    "Original": "Loot",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootFeatureTab_m_LootLocalizedText": {
+    "Original": "Loot",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_LootFeatureTab_m_ChecklistLocalizedText": {
+    "Original": "Checklist",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_MassLootShowHiddenItemsSetting_Name": {
+    "Original": "Show Hidden Items",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_MassLootShowHiddenItemsSetting_Description": {
+    "Original": "Shows items that are hidden or were not viewed. This might include quest items that the game might not intend for you to loot yet.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_MassLootShowLivingNPCItemsSetting_Name": {
+    "Original": "Steal from living NPCs",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_MassLootShowLivingNPCItemsSetting_Description": {
+    "Original": "Includes items from living NPCs. This might include items you are not supposed to get.",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_OpenMassLootAction_Name": {
+    "Original": "Open Mass Loot Window",
+    "Translated": null
+  },
+  "ToyBox_Features_Loot_OpenMassLootAction_Description": {
+    "Original": "Lets you open up the area's mass loot screen to grab goodies whenever you want. Normally shown only when you exit the area. Only opens if there is actually any loot available.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_AddUnitToPartyAction_Name": {
+    "Original": "Add Unit to Party",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_AddUnitToPartyAction_Description": {
+    "Original": "Adds the specified unit or pet to the current party and teleports it to you if necessary.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_AddUnitToPartyAction_m_UnitIsAlreadyPartOfPartyLocalizedText": {
+    "Original": "Unit is already part of the active party or not recruited",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_AddUnitToPartyAction_m_AddLocalizedText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_KillUnitAction_Name": {
+    "Original": "Kill Unit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_KillUnitAction_Description": {
+    "Original": "Kills the specified unit by marking it for death.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_KillUnitAction_m_WhatHappenedHereLocalizedText": {
+    "Original": "Something went wrong. You should not be able to see this.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_KillUnitAction_m_KillLocalizedText": {
+    "Original": "Kill",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RecruitUnitAction_Name": {
+    "Original": "Recruit Unit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RecruitUnitAction_Description": {
+    "Original": "Recruits the specified unit and teleports it to you if possible.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RecruitUnitAction_m_UnitIsAlreadyRecruitedLocalizedText": {
+    "Original": "Unit is already recruited",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RecruitUnitAction_m_RecruitLocalizedText": {
+    "Original": "Recruit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RemoveUnitFromPartyAction_Name": {
+    "Original": "Remove Unit from Party",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RemoveUnitFromPartyAction_Description": {
+    "Original": "Removes the specified unit or pet from the current party.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RemoveUnitFromPartyAction_m_UnitIsNotPartOfPartyLocalizedText": {
+    "Original": "Unit is not part of the active Party",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RemoveUnitFromPartyAction_m_RemoveLocalizedText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RespecUnitAction_Name": {
+    "Original": "Respec Unit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RespecUnitAction_Description": {
+    "Original": "Respecs the specified unit and closes the mod UI.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RespecUnitAction_m_Can_tRespecUnitLocalizedText": {
+    "Original": "Can't respec unit. This is either because unit is dead, a pet or below it's original level limit (e.g. the recruit level for companions).",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_RespecUnitAction_m_RespecLocalizedText": {
+    "Original": "Respec",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_UnrecruitUnitAction_Name": {
+    "Original": "Unrecruit Unit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_UnrecruitUnitAction_Description": {
+    "Original": "Unrecruits the specified companion.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_UnrecruitUnitAction_m_UnitIsNotRecruitedLocalizedText": {
+    "Original": "Unit is not recruited",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Actions_UnrecruitUnitAction_m_UnrecruitLocalizedText": {
+    "Original": "Unrecruit",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyCharacterLevelFeature_Name": {
+    "Original": "Modify Character Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyCharacterLevelFeature_Description": {
+    "Original": "Allows changing the character level of a unit without changing its experience. Use Increase Unit Level instead to properly adjust experience. This gets reset on save reload.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyCharacterLevelFeature_m_CharacterLevelLocalizedText": {
+    "Original": "Character Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyExperienceFeature_Name": {
+    "Original": "Modify Unit Experience",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyExperienceFeature_Description": {
+    "Original": "Allows changing the amount of experience points a unit has.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyExperienceFeature_m_ExperienceLocalizedText": {
+    "Original": "Experience",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyExperienceFeature_m_AdjustBasedOnLevelLocalizedText": {
+    "Original": "Adjust based on Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ModifyExperienceFeature_m_ThisSetsYourExperienceToMatchTheLocalizedText": {
+    "Original": "This sets your experience to match the current value of character level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ShowCareersFeature_Name": {
+    "Original": "Show Careers",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ShowCareersFeature_Description": {
+    "Original": "Lists the careers of a unit and their current level.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ShowCareersFeature_m_LevelLocalizedText": {
+    "Original": "Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Careers_ShowCareersFeature_m_CareersLocalizedText": {
+    "Original": "Careers",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_IncreaseUnitLevelFeature_Name": {
+    "Original": "Increase Unit Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_IncreaseUnitLevelFeature_Description": {
+    "Original": "Allows granting enough experience to increase level by 1.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_IncreaseUnitLevelFeature_Maximum_Abbreviated": {
+    "Original": "max",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_IncreaseUnitLevelFeature_Level_Abbreviated": {
+    "Original": "Lvl.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseAbilitiesFeature_Name": {
+    "Original": "Browse Unit Abilities",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseAbilitiesFeature_Description": {
+    "Original": "Displays a Browser containing all the abilities of the unit in question and optionally allows removing them or adding new ones.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseBuffsFeature_Name": {
+    "Original": "Browse Unit Buffs",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseBuffsFeature_Description": {
+    "Original": "Displays a Browser containing all the buffs of the unit in question and optionally allows removing them or adding new ones.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseFeatsFeature_Name": {
+    "Original": "Browse Unit Features",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseFeatsFeature_Description": {
+    "Original": "Displays a Browser containing all the features of the unit in question and optionally allows removing them or adding new ones.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseMechadendritesFeature_Name": {
+    "Original": "Browse Unit Mechadendrites",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyBrowseMechadendritesFeature_Description": {
+    "Original": "Displays a Browser containing all the mechadendrites of the unit in question and optionally allows removing them or adding new ones.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyFeatureTab_PartyLevelText": {
+    "Original": "Party Level",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyFeatureTab_InspectParty_forDebugging__Text": {
+    "Original": "Inspect Party (for debugging)",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_PartyFeatureTab_Name": {
+    "Original": "Party",
+    "Translated": null
+  },
+  "ToyBox_Classes_Features_PartyTab_RenameUnitFeature_Name": {
+    "Original": "Rename Unit",
+    "Translated": null
+  },
+  "ToyBox_Classes_Features_PartyTab_RenameUnitFeature_Description": {
+    "Original": "Allows renaming the specified BaseUnitEntity",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_ChangeGenderFeature_Name": {
+    "Original": "Change Gender",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_ChangeGenderFeature_Description": {
+    "Original": "Toggles the characters gender between male and female.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_Name": {
+    "Original": "Change Unit Portrait",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_Description": {
+    "Original": "Allows changing the portrait of a unit to a custom portrait or another blueprint (built-in) portrait. You need to manually update the UI (change area/reload game) to make this change visible on the top bar.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_CurrentCustomPortraitLocalizedText": {
+    "Original": "Current Custom Portrait",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_CurrentBlueprintPortraitLocalizedText": {
+    "Original": "Current Blueprint Portrait",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_SavePortraitAsPngLocalizedText": {
+    "Original": "Save portrait as png",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_ShowCustomPortraitPickerLocalizedText": {
+    "Original": "Show Custom Portrait Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_ShowBlueprintPortraitPickerLocalizedText": {
+    "Original": "Show Blueprint Portrait Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_NameOfTheNewCustomPortrait_LocalizedText": {
+    "Original": "Name of the new Custom Portrait:",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_UnknownID_LocalizedText": {
+    "Original": "Unknown Custom Portrait ID!",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_ChangePortraitLocalizedText": {
+    "Original": "Change Portrait",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_PortraitEditorFeature_m_NameOfTheNewBlueprintportrait_LocalizedText": {
+    "Original": "Name of the new Blueprintportrait:",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_Name": {
+    "Original": "Enable Skeleton / Bone Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_Description": {
+    "Original": "If this is disabled, none of the previously set bone overrides will take effect. Lets you resize and offset individual bones (body parts) and equipment attach points per character.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_GlobalOffsetsText": {
+    "Original": "Body parts global offsets",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_GlobalScalesText": {
+    "Original": "Body parts global scales",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_LocalSizesText": {
+    "Original": "Body parts local sizes",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_EquipmentOffsetsText": {
+    "Original": "Equipment elements offsets",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_EquipmentSizesText": {
+    "Original": "Equipment elements sizes",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideSkeletonFeature_m_NoAvatarText": {
+    "Original": "This unit has no editable character avatar / skeleton.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_Name": {
+    "Original": "Browse Voices",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_Description": {
+    "Original": "Allows browsing and changing the different voices on a unit.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_m_ShowBlueprintVoicePickerLocalizedText": {
+    "Original": "Show Blueprint Voice Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_m_ChangingTheVoiceOfANon_customChaLocalizedText": {
+    "Original": "Changing the voice of a non-custom character is not tested.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_m_UsingANon_defaultVoiceToACustomCLocalizedText": {
+    "Original": "Using a non-default voice on a custom character is not tested.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitBrowseVoicesFeature_m_TheButton_1_WillPlayTryToPlayARaLocalizedText": {
+    "Original": "The button \"{0}\" will play try to play a random PartyMemberUnconscious sound.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitDisableVoiceoverAndBarksFeature_Name": {
+    "Original": "Disable Voiceover and Barks for Character",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitDisableVoiceoverAndBarksFeature_Description": {
+    "Original": "Prevents this character from talking with his voice.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifySoulMarksFeature_Name": {
+    "Original": "Modify Soul Marks",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifySoulMarksFeature_Description": {
+    "Original": "Allows modifying the alignment of the character.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifySoulMarksFeature_m_UnitsOtherThanTheMainCharacterDoLocalizedText": {
+    "Original": "Units other than the main character don't really have an alignment. Assign the milestone features like SoulMarkCorruption2_Feature, though they might not work on other units.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifySoulMarksFeature_m_SoulMarksLocalizedText": {
+    "Original": "Soul Marks",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifyStatsFeature_Name": {
+    "Original": "Modify Unit Stats",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifyStatsFeature_Description": {
+    "Original": "Allows modifying the various stats of a unit.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifyStatsFeature_m_TryToKeepThisFeatureActivatedAftLocalizedText": {
+    "Original": "Try to keep this feature activated after using it (Click for Explanation)",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifyStatsFeature_m_OverridenByLocalizedText": {
+    "Original": "Overriden by",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitModifyStatsFeature_m_WhenThisIsTurnedOff_TheChangedStLocalizedText": {
+    "Original": "When this is turned off, the changed stats will be \"forgotten\" after reloading the save because base stats are recalculated on save load.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideAiControlBehaviourFeature_Name": {
+    "Original": "Override AI Control Behaviour",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideAiControlBehaviourFeature_Description": {
+    "Original": "Allows toggling whether a unit should be controlled by the AI or by the player.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideAiControlBehaviourFeature_m_MakeCharacterAIControlledLocalizedText": {
+    "Original": "AI should controll this Character",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideMechanicalSizeFeature_Name": {
+    "Original": "Enable Mechanical Size Overrides",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideMechanicalSizeFeature_Description": {
+    "Original": "If this is disabled, none of the previously set mechanical size overrides will take effect.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideMechanicalSizeFeature_m_CurrentMechanicalSizeLocalizedText": {
+    "Original": "Current Mechanical Size",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideMechanicalSizeFeature_m_OverrideLocalizedText": {
+    "Original": "Override",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideVisualSizeFeature_Name": {
+    "Original": "Enable Visual Size Overrides",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideVisualSizeFeature_Description": {
+    "Original": "If this is disabled, none of the previously set visual size overrides will take effect.",
+    "Translated": null
+  },
+  "ToyBox_Features_PartyTab_Stats_UnitOverrideVisualSizeFeature_m_VisualOverrideLocalizedText": {
+    "Original": "Visual Override",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolApplyPatchesFeature_Name": {
+    "Original": "Apply blueprint patches on load",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolApplyPatchesFeature_Description": {
+    "Original": "When enabled, blueprint patches created with the Patch Tool are applied when the game loads its blueprints. Disable to run with unmodified blueprints without deleting your patches.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolDangerousPatchesFeature_Name": {
+    "Original": "Allow dangerous PatchTool patches",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolDangerousPatchesFeature_Description": {
+    "Original": "Master switch for dangerous patches. These edit shared prefabs/GameObjects globally and cannot be recommended. Off by default; enable only if you know what you're doing.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolFeatureTab_Name": {
+    "Original": "Patch Tool",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_WarningLabel": {
+    "Original": "Warning:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NoteLabel": {
+    "Original": "Note:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_PowerfulFeatureWarning": {
+    "Original": "This is a very powerful feature. You won't break your game by simply changing the damage of a weapon,",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_PowerfulFeatureWarning2": {
+    "Original": "but this feature allows doing a lot of things that could potentially cause issues.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_KeepABackup": {
+    "Original": "Beware of that and always keep a backup.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_RestartAdvised": {
+    "Original": "After finishing creating a patch, it is advised to restart the game before playing on a proper save.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NewFeatureWarning": {
+    "Original": "This feature is new. Please reach out if anything seems buggy or you encounter any issues.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ManageExistingPatches": {
+    "Original": "Manage existing patches",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Tabs": {
+    "Original": "Tabs",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CreateNewTab": {
+    "Original": "Create New Tab",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NewTab": {
+    "Original": "New Tab",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Close": {
+    "Original": "Close",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NoTabsOpen": {
+    "Original": "No tabs open.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_PatchesNotLoaded": {
+    "Original": "Patches not loaded yet...",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Blueprint": {
+    "Original": "Blueprint",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_PatchId": {
+    "Original": "PatchId",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Applied": {
+    "Original": "Applied?",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Yes": {
+    "Original": "Yes",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_No": {
+    "Original": "No",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Failed": {
+    "Original": "Failed!",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Enable": {
+    "Original": "Enable",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Disable": {
+    "Original": "Disable",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_OpenInTab": {
+    "Original": "Open in Tab",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Delete": {
+    "Original": "Delete",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowBrowserPicker": {
+    "Original": "Show Browser Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowBrowser": {
+    "Original": "Show Browser (starts loading all blueprints of the selected type)",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_BpCategory": {
+    "Original": "BP Category",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowPatchManager": {
+    "Original": "Show Patch Manager",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Inspect": {
+    "Original": "Inspect",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Remove": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ApplyChanges": {
+    "Original": "Apply Changes",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CurrentPatchInfo": {
+    "Original": "Current Patch targets bp: {0}({1}) and has {2} operations.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_OperationRow": {
+    "Original": "Operation: {0}",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_FieldRow": {
+    "Original": "Field: {0}",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ConfigureFieldsToShow": {
+    "Original": "Configure which types of fields to show:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Primitives": {
+    "Original": "Primitives",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Enums": {
+    "Original": "Enums",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_BlueprintReferences": {
+    "Original": "Blueprint References",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Collections": {
+    "Original": "Collections",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ComplexTypes": {
+    "Original": "Complex Types",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowUnityObjects": {
+    "Original": "Show Unity Objects",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_OtherSettings": {
+    "Original": "Other Settings:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowDeleteButton": {
+    "Original": "Show Delete Button",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowCreateButton": {
+    "Original": "Show Create Button",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CollapseOnPatch": {
+    "Original": "Close all opened fields on patch",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_EnableDangerousForThisPatch": {
+    "Original": "Enable Dangerous Patches for this Patch",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowFieldsEditor": {
+    "Original": "Show Fields Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AlreadyOpenedElsewhere": {
+    "Original": "Already opened on another level!",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Create": {
+    "Original": "Create",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NewItem": {
+    "Original": "New Item:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowValues": {
+    "Original": "Show Values",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Change": {
+    "Original": "Change",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_UnityObject": {
+    "Original": "Unity Object",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_DumpToToyBoxFolder": {
+    "Original": "Dump to ToyBox folder",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_EditReference": {
+    "Original": "Edit Reference",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NonGenericReference": {
+    "Original": "Non-Generic Reference. If you're seeing this please report to mod author!",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Null": {
+    "Original": "Null",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_NullValue": {
+    "Original": "Null (value)",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_Entries": {
+    "Original": "Entries",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowEntries": {
+    "Original": "Show Entries",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AddItem": {
+    "Original": "Add Item",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AddBefore": {
+    "Original": "Add Before",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AddAfter": {
+    "Original": "Add After",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ShowFields": {
+    "Original": "Show fields",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AddAsNewEntry": {
+    "Original": "Add as new entry",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ExceptionInToString": {
+    "Original": "Exception in ToString",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_FailedToParse": {
+    "Original": "Failed to parse value {0} to type {1}",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ExchangeUnityObject": {
+    "Original": "Exchange",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AssetGuid": {
+    "Original": "Asset Guid",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_AssetFileId": {
+    "Original": "File Id",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CurrentAsset": {
+    "Original": "Current asset: guid={0} fileid={1}",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CurrentAssetUnknown": {
+    "Original": "Current asset is not registered in the asset list (its id is unknown).",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_CouldNotResolveAsset": {
+    "Original": "Could not resolve a Unity asset for the given guid/fileid.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_IncompatibleAssetType": {
+    "Original": "Resolved asset is a {0}, which is not assignable to this {1} field.",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ComponentsHeader": {
+    "Original": "Components:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ChildrenHeader": {
+    "Original": "Children:",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ComponentRow": {
+    "Original": "Component: {0} [{1}]",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolStrings_ChildRow": {
+    "Original": "Child [{0}]: {1}",
+    "Translated": null
+  },
+  "ToyBox_Features_PatchTool_PatchToolTabUI_m_ShowBlueprintPickerLocalizedText": {
+    "Original": "Show Blueprint Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_Name": {
+    "Original": "Quest Editor",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_Description": {
+    "Original": "Browse your quests and objectives and force their state: start or complete objectives, restart failed ones, etc.",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_NoQuestsText": {
+    "Original": "You have no quests in your quest book yet.",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_HideCompletedText": {
+    "Original": "Hide Completed",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_ShowUnrevealedText": {
+    "Original": "Show Unrevealed Steps",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_ShowInspectorText": {
+    "Original": "Inspect Quests and Objectives",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_InspectText": {
+    "Original": "Inspect",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_StartText": {
+    "Original": "Start",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_CompleteText": {
+    "Original": "Complete",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_FinishText": {
+    "Original": "Finish",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_ResetTimeText": {
+    "Original": "Reset Time",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_RestartText": {
+    "Original": "Restart",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestEditorFeature_m_AddendumText": {
+    "Original": "Addendum",
+    "Translated": null
+  },
+  "ToyBox_Features_Quests_QuestsFeatureTab_Name": {
+    "Original": "Quests",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_BrowseSavesFeature_Name": {
+    "Original": "Browse Saves",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_BrowseSavesFeature_Description": {
+    "Original": "Allows looking through all available save games and viewing their char name, party level, area, save name and game id",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_BrowseSavesFeature_m_LevelLocalizedText": {
+    "Original": "Level",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_ChangeSaveIdFeature_Name": {
+    "Original": "Change Game Id",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_ChangeSaveIdFeature_Description": {
+    "Original": "Allows changing the game id of the current session, which causes saves after this to be grouped under a different header.",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_ChangeSaveIdFeature_m_N_ALocalizedText": {
+    "Original": "N/A",
+    "Translated": null
+  },
+  "ToyBox_Features_Saves_SavesFeatureTab_Name": {
+    "Original": "Saves",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_Name": {
+    "Original": "Search 'n Pick",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_Description": {
+    "Original": "Allows browsing through all the blueprints in the game and doing various actions with them.",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_m_ShowCharacterFilterPickerLocalizedText": {
+    "Original": "Show Character Filter Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_m_ActionParameterLocalizedText": {
+    "Original": "Number Parameter (used e.g. as the amount of items to add)",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_m_CurrentCollationCategoryLocalizedText": {
+    "Original": "Current Category",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_m_Collating_LocalizedText": {
+    "Original": "Collating!",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeature_m_ShowCategoryPickerLocalizedText": {
+    "Original": "Show Category Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SearchAndPickFeatureTab_Name": {
+    "Original": "Search 'n Pick",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SortCollationCategoriesByCountSetting_Name": {
+    "Original": "Sort by Count",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_SortCollationCategoriesByCountSetting_Description": {
+    "Original": "Whether to sort collation categories by their amount of blueprints instead of names.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_AllowAllFeatureRankChangesSetting_Name": {
+    "Original": "Allow Rank Changes For All Features",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_AllowAllFeatureRankChangesSetting_Description": {
+    "Original": "Allows changing the rank of every feature instead of only those which have multiple ranks or scale with their rank.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderChunkSizeSetting_Name": {
+    "Original": "Chunk Size",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderChunkSizeSetting_Description": {
+    "Original": "Affects the amount of blueprints a thread loads at once. A lower number means better load balancing but more synchronization overhead.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderNumShardSetting_Name": {
+    "Original": "Amount of Shards",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderNumShardSetting_Description": {
+    "Original": "This affects the amount of dictionaries that will be used to reduce synchronization overhead when threaded loading.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderNumThreadSetting_Name": {
+    "Original": "Amount of Threads",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BlueprintsLoaderNumThreadSetting_Description": {
+    "Original": "This affects the amount of threads that will be used to simultaneously load blueprints. Larger is not necessarily better.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BPIdCacheFeature_Name": {
+    "Original": "Enable BlueprintId Cache",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BPIdCacheFeature_Description": {
+    "Original": "When enabled, ToyBox will create a cache for ids of different blueprint types. Certain menus like Search 'n Pick will then try to load only blueprints of the specified type (e.g. BlueprintFeature), thereby speeding up load times.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_BPIdCacheFeature_ResetCache_inCaseOfIssues_Text": {
+    "Original": "Reset BlueprintId Cache (in case of issues)",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BlueprintLoaderSettings_PerformanceEnhancementFeatures_PerformanceEnhancementText": {
+    "Original": "Performance Enhancement",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BlueprintLoaderSettings_PerformanceEnhancementFeatures_EnhancesBlueprintLoadingPerforma": {
+    "Original": "Enhances Blueprint loading performance",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BlueprintLoaderSettings_PreloadBlueprintsFeature_PreloadBlueprintsText": {
+    "Original": "Preload Blueprints",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BlueprintLoaderSettings_PreloadBlueprintsFeature_AlwaysLoadAllBlueprintsOnGameSta": {
+    "Original": "Always load all Blueprints on game Start. This increases initial load times and RAM usage, but can decrease game loading times once finished.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowBlueprintAssetIdsSetting_Name": {
+    "Original": "Show Blueprint AssetGuids",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowBlueprintAssetIdsSetting_Description": {
+    "Original": "Whether Browsers should display the asset id of a blueprint.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowBlueprintTypeSetting_Name": {
+    "Original": "Show Blueprint Type",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowBlueprintTypeSetting_Description": {
+    "Original": "Whether Browsers should display the type of a blueprint.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowDisplayAndInternalNamesSetting_Name": {
+    "Original": "Show Display And Internal Names",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ShowDisplayAndInternalNamesSetting_Description": {
+    "Original": "Blueprints have both internal names and display names. By default, ToyBox will try to show the Display name and fall back to the Internal one in case of issues. This feature will display both at the same time.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ThreadedBlueprintsLoaderSetting_Name": {
+    "Original": "Enable threaded Blueprint Loader (Needs Restart!)",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_Blueprints_ThreadedBlueprintsLoaderSetting_Description": {
+    "Original": "Massively speeds up blueprint loading; but can have very rare bugs (especially after updates).",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_PageLimitSetting_Name": {
+    "Original": "Page Limit",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_PageLimitSetting_Description": {
+    "Original": "Restricts the amount of items a page of a list/browser can display",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchAsYouTypeFeature_Name": {
+    "Original": "Search as you type",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchAsYouTypeFeature_Description": {
+    "Original": "Automatically start a new search after a configurable delay even while you are typing",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchDelaySetting_Name": {
+    "Original": "Search Delay",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchDelaySetting_Description": {
+    "Original": "This is the time in seconds that is waited before a new search is automatically started",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchDescriptionsSetting_Name": {
+    "Original": "Search Descriptions",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_BrowserSettings_SearchDescriptionsSetting_Description": {
+    "Original": "Also search through the descriptions of blueprints",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_CopyLocationHotkeySetting_Name": {
+    "Original": "Hotkey to copy location to clipboard",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_CopyLocationHotkeySetting_m___ToyBox_FailedToCopyLocation_NoHLocalizedText": {
+    "Original": "[ToyBox] Failed to copy location: No hit for raycast.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_CopyLocationHotkeySetting_m___ToyBox_CopiedLocationToClipboarLocalizedText": {
+    "Original": "[ToyBox] Copied Location to clipboard:",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_DisplayGuidsInTooltipsFeature_Name": {
+    "Original": "Display GUIDs in most Tooltips",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_DisplayGuidsInTooltipsFeature_Description": {
+    "Original": "Displays the guids of the items etc. in their tooltips and allows copying them by pressing LMB + Hotkey.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_DisplayGuidsInTooltipsFeature_m_CopiedGuidToClipboard_LocalizedText": {
+    "Original": "Copied Guid to clipboard:",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_EnableGameDevelopmentModeSetting_Name": {
+    "Original": "Enable Game Development Mode",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Game_EnableGameDevelopmentModeSetting_Description": {
+    "Original": "This turns on the developer console which lets you access cheat commands, access a console and more.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorDrawLimitSetting_Name": {
+    "Original": "Inspector Draw Limit",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorDrawLimitSetting_Description": {
+    "Original": "Limits the amount of items/rows that are drawn to prevent freezing the ui. Items exceeding the limit are discarded.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorIndentWidthSetting_Name": {
+    "Original": "Indent Width",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorIndentWidthSetting_Description": {
+    "Original": "Amount of space that is indented for each nested level in the inspector",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorNameFractionOfWidthSetting_Name": {
+    "Original": "Name section relative width",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorNameFractionOfWidthSetting_Description": {
+    "Original": "The fraction of the screen width the name part of inspector takes (0.3 means 30%).",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorSearcherBatchSizeSetting_Name": {
+    "Original": "Inspector Searcher Batch Size",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorSearcherBatchSizeSetting_Description": {
+    "Original": "Lower numbers mean less ui lag during search but longer search time.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowCompilerGeneratedFields_Name": {
+    "Original": "Show compiler generated fields",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowCompilerGeneratedFields_Description": {
+    "Original": "Show fields that are marked as compiler generated in Inspector (e.g. backing fields of properties)",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowEnumerableFieldsSetting_Name": {
+    "Original": "Show fields on enumerable",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowEnumerableFieldsSetting_Description": {
+    "Original": "Whether to also show other fields besides the actual collection items of IEnumerable types.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowNullAndEmptyMembersSetting_Name": {
+    "Original": "Show members that are null or empty",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowNullAndEmptyMembersSetting_Description": {
+    "Original": "Shows Fields/Properties that are either null or an empty collection",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowStaticMembersSetting_Name": {
+    "Original": "Show static fields and properties",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorShowStaticMembersSetting_Description": {
+    "Original": "Whether to show static members of types.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorSlimModeSetting_Name": {
+    "Original": "Slim Mode",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Inspector_InspectorSlimModeSetting_Description": {
+    "Original": "If you hate whitespace and alignment",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LanguagePickerFeature_LanguagePickerText": {
+    "Original": "Language Picker",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LanguagePickerFeature_PickYourCurrentUiLocaleText": {
+    "Original": "Pick your current ui locale",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LanguagePickerFeature_CurrentCultureText": {
+    "Original": "Current Language",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_CharacterPickerNearbyRangeSetting_Name": {
+    "Original": "Nearby Range",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_CharacterPickerNearbyRangeSetting_Description": {
+    "Original": "Modifies the range for the Nearby Character Picker category",
+    "Translated": null
+  },
+  "ToyBox_Features_FontFix_FontFixFeature_Name": {
+    "Original": "Fix game fonts",
+    "Translated": null
+  },
+  "ToyBox_Features_FontFix_FontFixFeature_Description": {
+    "Original": "There is a Unity bug that causes some systen fonts to become weird in IMGUI (the mod GUI). This feature fixes that.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_Name": {
+    "Original": "Glyphs",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_Description": {
+    "Original": "ToyBox uses some non-ascii characters (▼ ▶ ✎ ✔ ✖) in its UI. If the game font can't render them, ToyBox falls back to plain ASCII.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_CheckLabel": {
+    "Original": "Auto-detect glyph support",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_CheckDescription": {
+    "Original": "Probe the game font on the first UI frame and pick glyphs or ASCII automatically.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_UseDefaultLabel": {
+    "Original": "Use fancy glyphs",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_GlyphSettingsFeature_UseDefaultDescription": {
+    "Original": "Off falls back to plain ASCII. Only used when auto-detect is disabled.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_ImguiColorFixFeature_Name": {
+    "Original": "Fix IMGUI Colors",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_ImguiColorFixFeature_Description": {
+    "Original": "A Unity Engine Update somehow switched the Color Space of the Mod UI, making colors look washed out. This is a bandaid fix for that issue.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_LazyInitFeature_Name": {
+    "Original": "Lazy Init",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_LazyInitFeature_Description": {
+    "Original": "The mod tries to speed up initial game load time by only doing important initialization on the main thread and doing the rest on a separate thread.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_LazyInit_X_Amount_Of_FeaturesFailedInitialization_LocalizedText": {
+    "Original": "features failed initialization!",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LogHotkeysToCombatLogSetting_Name": {
+    "Original": "Log Hotkey Execution",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LogHotkeysToCombatLogSetting_Description": {
+    "Original": "When ticked this shows ToyBox commands in the combat log which is helpful for you to know when you used the shortcut.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LogLevelSetting_Name": {
+    "Original": "Log Level",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_LogLevelSetting_Description": {
+    "Original": "Decides what type of messages get written to the log file.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_ShowRiskyTogglesFeature_Name": {
+    "Original": "Display Risky Options",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_ShowRiskyTogglesFeature_Description": {
+    "Original": "ToyBox hides some options by default. Activating this will unhide those features.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_Name": {
+    "Original": "Import ToyBox 1 Settings",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_Description": {
+    "Original": "Imports settings from an installed ToyBox 1 (the Settings.xml in its mod folder) into ToyBox 2. Settings whose meaning changed or that no longer exist are skipped.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_PathText": {
+    "Original": "ToyBox 1 Settings.xml",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_ImportText": {
+    "Original": "Import",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_ImportedText": {
+    "Original": "Imported {0} settings from ToyBox 1. Restart the game so every change takes full effect.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_PerSaveImportedText": {
+    "Original": "Also imported {0} save-specific settings from the loaded save (quick save and then load the new save for chanes to take effect).",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_PerSaveSkippedText": {
+    "Original": "Load a ToyBox 1 save and import again to also bring over its save-specific settings (unit size / AI overrides / skeleton changes).",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsTab_Other_TB1SettingsImporterFeature_FailedText": {
+    "Original": "Import failed.",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_UpdateText": {
+    "Original": "Update",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_VersionAndFileIntegrityCategory": {
+    "Original": "Version and File Integrity",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_BlueprintsCategory": {
+    "Original": "Blueprints",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_LanguageCategory": {
+    "Original": "Language",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_ListsAndBrowsersText": {
+    "Original": "Lists and Browsers",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_InspectorText": {
+    "Original": "Inspector",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_OtherText": {
+    "Original": "Other",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_SettingsText": {
+    "Original": "Settings",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_SettingsFeaturesTab_m_GameLocalizedText": {
+    "Original": "Game",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdateCompatabilityFeature_EnableIntegrityCheckText": {
+    "Original": "Enable Integrity Check",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdateCompatabilityFeature_CheckTheIntegrityOfToyBoxFilesTe": {
+    "Original": "Check the integrity of ToyBox files",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdaterFeature_RestartToFinishUpdateText": {
+    "Original": "Restart to finish update",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdaterFeature_TryReinstallCurrentVersionText": {
+    "Original": "Try reinstall current version",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdaterFeature_TryUpdatingToNewestVersionText": {
+    "Original": "Try updating to newest version",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_UpdaterFeature_DownloadProgress_Text": {
+    "Original": "Download Progress:",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_UpdateAndIntegrity_UpdaterFeature_UpdateModText": {
+    "Original": "Update Mod",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_UpdateAndIntegrity_UpdaterFeature_ReinstallTheCurrentModVersionOrU": {
+    "Original": "Reinstall the current mod version or update to the latest available version",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_VersionCompatabilityFeature_Name": {
+    "Original": "Enable Version Compatibility Check",
+    "Translated": null
+  },
+  "ToyBox_Features_UpdateAndIntegrity_VersionCompatabilityFeature_Description": {
+    "Original": "Check whether the current mod version is compatible with the current game version",
+    "Translated": null
+  },
+  "ToyBox_Features_SettingsFeatures_UpdateAndIntegrity_VersionCompatabilityFeature_ModVersionIsNotCompatibleWithThi": {
+    "Original": "Mod Version is not compatible with this game version!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizeColonyBA_ColonizeText": {
+    "Original": "Colonize",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizeColonyBA_Name": {
+    "Original": "Colonize BlueprintColony",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizeColonyBA_Description": {
+    "Original": "Tries to colonize the specified BlueprintColony in the current Star System.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizePlanetBA_ColonizeText": {
+    "Original": "Colonize",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizePlanetBA_Name": {
+    "Original": "Colonize BlueprintPlanet",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ColonizePlanetBA_Description": {
+    "Original": "Tries to colonize the specified BlueprintPlanet in the current Star System.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LoadAreaPresetBA_LoadPresetText": {
+    "Original": "Load Preset",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LoadAreaPresetBA_Name": {
+    "Original": "Load Area Preset",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LoadAreaPresetBA_Description": {
+    "Original": "Loads a specified BlueprintAreaPreset.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaBA_TeleportText": {
+    "Original": "Teleport",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaBA_Name": {
+    "Original": "Teleport to BlueprintArea",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaBA_Description": {
+    "Original": "Gets the first AreaEnterPoint corresponding to the specified BlueprintArea and loads it.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaEnterPointBA_TeleportText": {
+    "Original": "Teleport",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaEnterPointBA_Name": {
+    "Original": "Teleport to BlueprintAreaEnterPoint",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintAreaEnterPointBA_Description": {
+    "Original": "Loads the area of the specified BlueprintAreaEnterPoint.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintSectorMapPointStarSystemBA_TeleportText": {
+    "Original": "Teleport",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintSectorMapPointStarSystemBA_Name": {
+    "Original": "Teleport to BlueprintSectorMapPointStarSystem",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintSectorMapPointStarSystemBA_Description": {
+    "Original": "Gets the first AreaEnterPoint corresponding to the specified BlueprintSectorMapPointStarSystem and loads it.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintStarSystemMapBA_TeleportText": {
+    "Original": "Teleport",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintStarSystemMapBA_Name": {
+    "Original": "Teleport to BlueprintStarSystemMap",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_TeleportBlueprintStarSystemMapBA_Description": {
+    "Original": "Gets the first AreaEnterPoint corresponding to the specified BlueprintStarSystemMap and loads it.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddItemBA_Add_x": {
+    "Original": "Add {0} Items",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddItemBA_Name": {
+    "Original": "Add Item",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddItemBA_Description": {
+    "Original": "Adds the specified BlueprintItem to your inventory.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveItemBA_Remove_x": {
+    "Original": "Remove {0} Items",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveItemBA_Name": {
+    "Original": "Remove Item",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveItemBA_Description": {
+    "Original": "Removes the specified BlueprintItem from your inventory.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFlagValueBA_Name": {
+    "Original": "Modify Flag Value",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFlagValueBA_Description": {
+    "Original": "Increases or decreases the value of the specified BlueprintUnlockableFlag.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFlagValueBA_FlagIsNotUnlockedText": {
+    "Original": "Flag is not unlocked",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteEtudeBA_Name": {
+    "Original": "Complete Etude",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteEtudeBA_Description": {
+    "Original": "Complete the specified BlueprintEtude. A failed Etude is often used to mark a failed quest state.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteEtudeBA_CompleteText": {
+    "Original": "Complete",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteEtudeBA_EtudeIsNotStartedText": {
+    "Original": "Etude is not started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestBA_Name": {
+    "Original": "Complete Quest",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestBA_Description": {
+    "Original": "Completes the specified BlueprintQuest by forcing each objective to complete.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestBA_CompleteText": {
+    "Original": "Complete",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestBA_QuestIsNotStartedText": {
+    "Original": "Quest is not started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestObjectiveBA_Name": {
+    "Original": "Complete Quest Objective",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestObjectiveBA_Description": {
+    "Original": "Completes the specified BlueprintQuestObjective.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestObjectiveBA_CompleteText": {
+    "Original": "Complete",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_CompleteQuestObjectiveBA_QuestObjectiveIsNotStartedText": {
+    "Original": "Quest objective is not started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LockFlagBA_Name": {
+    "Original": "Lock Flag",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LockFlagBA_Description": {
+    "Original": "Locks the specified BlueprintUnlockableFlag.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LockFlagBA_LockText": {
+    "Original": "Lock",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_LockFlagBA_FlagIsNotUnlockedText": {
+    "Original": "Flag is not unlocked",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_PlayCutsceneBA_Name": {
+    "Original": "Play Cutscene",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_PlayCutsceneBA_Description": {
+    "Original": "Plays the specified Cutscene.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_PlayCutsceneBA_PlayText": {
+    "Original": "Play",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartEtudeBA_Name": {
+    "Original": "Start Etude",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartEtudeBA_Description": {
+    "Original": "Starts the specified BlueprintEtude.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartEtudeBA_StartText": {
+    "Original": "Start",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartEtudeBA_EtudeIsAlreadyStartedOrCompleted": {
+    "Original": "Etude is already started or completed",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestBA_Name": {
+    "Original": "Start Quest",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestBA_Description": {
+    "Original": "Starts the specified BlueprintQuest by starting its first objective.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestBA_StartText": {
+    "Original": "Start",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestBA_QuestAlreadyStartedText": {
+    "Original": "Quest already started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestObjectiveBA_Name": {
+    "Original": "Start Quest Objective",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestObjectiveBA_Description": {
+    "Original": "Starts the specified BlueprintQuestObjective.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestObjectiveBA_StartText": {
+    "Original": "Start",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_StartQuestObjectiveBA_QuestObjectiveStateIsNotNoneText": {
+    "Original": "QuestObjectiveState is not none",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockAchievementBA_Name": {
+    "Original": "Unlock Achievement",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockAchievementBA_Description": {
+    "Original": "Unlocks the specified achievement.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockAchievementBA_UnlockText": {
+    "Original": "Unlock",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockAchievementBA_AchievementAlreadyUnlockedText": {
+    "Original": "Achievement is already unlocked",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockFlagBA_Name": {
+    "Original": "Unlock Flag",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockFlagBA_Description": {
+    "Original": "Unlocks the specified BlueprintUnlockableFlag.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockFlagBA_UnlockText": {
+    "Original": "Unlock",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnlockFlagBA_FlagIsNotLockedText": {
+    "Original": "Flag is not locked",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnstartEtudeBA_Name": {
+    "Original": "Unstart Etude",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnstartEtudeBA_Description": {
+    "Original": "Unstarts the specified BlueprintEtude.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnstartEtudeBA_UnstartText": {
+    "Original": "Unstart",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_UnstartEtudeBA_EtudeIsNotStartedText": {
+    "Original": "Etude is not started or completed",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddAbilityResourceBA_Name": {
+    "Original": "Add Ability Resource",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddAbilityResourceBA_Description": {
+    "Original": "Adds the specified BlueprintAbilityResource to the chosen unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddAbilityResourceBA_AddText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddAbilityResourceBA_UnitAlreadyHasThisAbilityResourc": {
+    "Original": "Unit already has this ability resource",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechadendriteBA_Name": {
+    "Original": "Add Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechadendriteBA_Description": {
+    "Original": "Adds the specified mechadendrite to the specified unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechadendriteBA_m_AddLocalizedText": {
+    "Original": "Equip Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechadendriteBA_m_UnitAlreadyHasThisMechadendriteLocalizedText": {
+    "Original": "Unit already has this Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechanicEntityFactBA_AddText": {
+    "Original": "Add",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechanicEntityFactBA_Name": {
+    "Original": "Add Fact",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechanicEntityFactBA_Description": {
+    "Original": "Adds the specified BlueprintMechanicEntityFact to the chosen unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_AddMechanicEntityFactBA_UnitAlreadyHasThisFactText": {
+    "Original": "Unit already has this Fact",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeBuffRankBA_Name": {
+    "Original": "Modify Buff Rank",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeBuffRankBA_Description": {
+    "Original": "Increases or decreases the value of the specified BlueprintBuff on the unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeBuffRankBA_ThisBuffHasNoRanksText": {
+    "Original": "This buff has no ranks",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFeatureRankBA_Name": {
+    "Original": "Modify Feature Rank",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFeatureRankBA_Description": {
+    "Original": "Increases or decreases the value of the specified BlueprintFeature on the unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_ChangeFeatureRankBA_ThisFeatureHasNoRanksText": {
+    "Original": "This feature has no ranks",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_Units_ChangeVoiceBA_Name": {
+    "Original": "Change Voice",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_Units_ChangeVoiceBA_Description": {
+    "Original": "Changes the voice of the specified unit to the specified BlueprintUnitAsksList.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_Units_ChangeVoiceBA_m_ChangeVoiceLocalizedText": {
+    "Original": "Change Voice",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_Units_ChangeVoiceBA_m_ThisIsTheCurrentVoice_LocalizedText": {
+    "Original": "This is the current voice!",
+    "Translated": null
+  },
+  "ToyBox_Classes_Infrastructure_Blueprints_BlueprintActions_Units_PlayVoiceBA_Name": {
+    "Original": "Play Voice Example",
+    "Translated": null
+  },
+  "ToyBox_Classes_Infrastructure_Blueprints_BlueprintActions_Units_PlayVoiceBA_Description": {
+    "Original": "Plays the PartyMemberUnconscious sound with the specified voice (if that sound doesn't exist for said voice nothing happens).",
+    "Translated": null
+  },
+  "ToyBox_Classes_Infrastructure_Blueprints_BlueprintActions_Units_PlayVoiceBA_m_PlayExampleLocalizedText": {
+    "Original": "Play Example",
+    "Translated": null
+  },
+  "ToyBox_Classes_Infrastructure_Blueprints_BlueprintActions_Units_PlayVoiceBA_m_CanOnlyPlayAnExampleOfTheCurrentLocalizedText": {
+    "Original": "Can only play an example of the current voice!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveAbilityResourceBA_Name": {
+    "Original": "Remove Ability Resource",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveAbilityResourceBA_Description": {
+    "Original": "Removes the specified BlueprintAbilityResource from the chosen unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveAbilityResourceBA_RemoveText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveAbilityResourceBA_UnitAlreadyHasThisAbilityResourc": {
+    "Original": "Unit does not have this ability resource",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechadendriteBA_Name": {
+    "Original": "Remove Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechadendriteBA_Description": {
+    "Original": "Removes the specified mechadendrite from the specified unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechadendriteBA_m_RemoveLocalizedText": {
+    "Original": "Unequip Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechadendriteBA_m_UnitDoesn_tHaveThisMechadendriteLocalizedText": {
+    "Original": "Unit doesn't have this Mechadendrite",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechanicEntityFactBA_RemoveText": {
+    "Original": "Remove",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechanicEntityFactBA_Name": {
+    "Original": "Remove Fact",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechanicEntityFactBA_Description": {
+    "Original": "Removes the specified BlueprintMechanicEntityFact from the chosen unit.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_RemoveMechanicEntityFactBA_UnitDoesNotHaveThisFactText": {
+    "Original": "Unit does not have this Fact",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_SpawnUnitBA_Spawn_x": {
+    "Original": "Spawn",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_SpawnUnitBA_Name": {
+    "Original": "Spawn Unit",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintActions_SpawnUnitBA_Description": {
+    "Original": "Spawns the specified BlueprintUnit in the vicinity.",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AllLocalizedText": {
+    "Original": "All",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_FactsLocalizedText": {
+    "Original": "Facts",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_FeaturesLocalizedText": {
+    "Original": "Features",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_CareersLocalizedText": {
+    "Original": "Careers",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_ProgressionLocalizedText": {
+    "Original": "Progression",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AbilitiesLocalizedText": {
+    "Original": "Abilities",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_SpellsLocalizedText": {
+    "Original": "Spells",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_BrainsLocalizedText": {
+    "Original": "Brains",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AbilityRsrc_LocalizedText": {
+    "Original": "Ability Rsrc.",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_BuffsLocalizedText": {
+    "Original": "Buffs",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_ItemsLocalizedText": {
+    "Original": "Items",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_EquipmentLocalizedText": {
+    "Original": "Equipment",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_WeaponsLocalizedText": {
+    "Original": "Weapons",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_ArmorsLocalizedText": {
+    "Original": "Armors",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_UsableLocalizedText": {
+    "Original": "Usable",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_UnitsLocalizedText": {
+    "Original": "Units",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_UnitsCRLocalizedText": {
+    "Original": "Units CR",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_CRLocalizedText": {
+    "Original": "CR",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_RacesLocalizedText": {
+    "Original": "Races",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AreasLocalizedText": {
+    "Original": "Areas",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AreaEntryLocalizedText": {
+    "Original": "Area Entry",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_SystemMapLocalizedText": {
+    "Original": "System Map",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_SectorMapPointsLocalizedText": {
+    "Original": "Sector Map Points",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_CutscenesLocalizedText": {
+    "Original": "Cutscenes",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_QuestsLocalizedText": {
+    "Original": "Quests",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_QuestObj_LocalizedText": {
+    "Original": "Quest Obj.",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_EtudesLocalizedText": {
+    "Original": "Etudes",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_FlagsLocalizedText": {
+    "Original": "Flags",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_DailogsLocalizedText": {
+    "Original": "Dailogs",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AnswersLocalizedText": {
+    "Original": "Answers",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_PlanetsLocalizedText": {
+    "Original": "Planets",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_ColoniesLocalizedText": {
+    "Original": "Colonies",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_AreaPresetsLocalizedText": {
+    "Original": "Area Presets",
+    "Translated": null
+  },
+  "ToyBox_Features_SearchAndPick_BlueprintFilters_m_CuesLocalizedText": {
+    "Original": "Cues",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintFilter_AllLocalizedText": {
+    "Original": "All",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Blueprints_BlueprintUI_m_ShowSettingsLocalizedText": {
+    "Original": "Show Settings",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_CharacterPicker_ThereAreNoCharactersInThisList": {
+    "Original": "There are no characters in this list!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_PartyText": {
+    "Original": "Party",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_PartyAndPetsText": {
+    "Original": "Party & Pets",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_AllText": {
+    "Original": "All Characters",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_ActiveText": {
+    "Original": "Active",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_RemoteText": {
+    "Original": "Remote",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_CustomCompanionText": {
+    "Original": "Custom Companions",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_PetsText": {
+    "Original": "Pets",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_NearbyText": {
+    "Original": "Nearby",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_FriendlyText": {
+    "Original": "Friendly",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_EnemiesText": {
+    "Original": "Enemies",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_AllUnitsText": {
+    "Original": "All Units",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_CharacterListType_Localizer_m_StarshipsLocalizedText": {
+    "Original": "Starships",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_NotStartedLocalizedText": {
+    "Original": "Not Started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_StartedLocalizedText": {
+    "Original": "Started",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_ActiveLocalizedText": {
+    "Original": "Active",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_PreCompletedLocalizedText": {
+    "Original": "Pre Completed",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_CompletedLocalizedText": {
+    "Original": "Completed",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_EtudeState_Localizer_m_CompletionInProgressLocalizedText": {
+    "Original": "Completion in Progress",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_LogLevel_Localizer_ErrorText": {
+    "Original": "Error",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_LogLevel_Localizer_WarningText": {
+    "Original": "Warning",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_LogLevel_Localizer_InfoText": {
+    "Original": "Info",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_LogLevel_Localizer_DebugText": {
+    "Original": "Debug",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_LogLevel_Localizer_TraceText": {
+    "Original": "Trace",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_ClassesText": {
+    "Original": "Careers",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_StatsText": {
+    "Original": "Stats",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_FeaturesText": {
+    "Original": "Features",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_BuffsText": {
+    "Original": "Buffs",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_AbilitiesText": {
+    "Original": "Abilities",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_InspectText": {
+    "Original": "Inspect",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_PartyTabSectionType_Localizer_m_MechadendritesLocalizedText": {
+    "Original": "Mechadendrites",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_EveryoneText": {
+    "Original": "Everyone",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_EnemiesText": {
+    "Original": "Enemies",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_FriendlyText": {
+    "Original": "Friendly",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_PartyText": {
+    "Original": "Party",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_MainCharacterText": {
+    "Original": "Main Character",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_OffText": {
+    "Original": "Off",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_m_ShipLocalizedText": {
+    "Original": "Ship",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Enums_UnitSelectType_Localizer_m_EnemyShipLocalizedText": {
+    "Original": "Enemy Ship",
+    "Translated": null
+  },
+  "ToyBox_FeatureTab_m_FeatureFailedInitializationLocalizedText": {
+    "Original": "Feature failed initialization",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_ShowSearchText": {
+    "Original": "Show Search",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_ShowSearchSettingsText": {
+    "Original": "Show Settings",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_SearchByNameText": {
+    "Original": "Search by Name",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_SearchByTypeText": {
+    "Original": "Search by Type",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_SearchByValueText": {
+    "Original": "Search by Value",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_SearchDepthText": {
+    "Original": "Search Depth",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_StoppedDrawingEntriesToPreventUI": {
+    "Original": "Stopped drawing entries to prevent UI crash",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_Strings_SharedStrings_ThisCannotBeUsedFromTheMainMenu": {
+    "Original": "This cannot be used from the main menu!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_Strings_SharedStrings_TheCharacterPickerCannotBeUsedFromTheMainMenu": {
+    "Original": "The character picker cannot be used from the main menu!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_Strings_SharedStrings_Reset_to_default_Value": {
+    "Original": "Reset",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_Strings_SharedStrings_List_x_Matches": {
+    "Original": "Matches",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_VerticalList_PageText": {
+    "Original": "Page",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_Browser_ShowAllText": {
+    "Original": "Show All",
+    "Translated": null
+  },
+  "ToyBox_Main_ModFilesAreCorrupted_Text": {
+    "Original": "Mod files are corrupted!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_CurrentlyInspectingText": {
+    "Original": "Currently Inspecting",
+    "Translated": null
+  },
+  "ToyBox_Main_ResetText": {
+    "Original": "Reset",
+    "Translated": null
+  },
+  "ToyBox_Main_CurrentlyLoadedBPsText": {
+    "Original": "Currently loaded blueprints: {0}",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_Browser_SearchText": {
+    "Original": "Search",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_Browser_SortAscendingText": {
+    "Original": "Sort Ascending",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_Browser_SortDescendingText": {
+    "Original": "Sort Descending",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_UI_MinimumText": {
+    "Original": "min",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UI_UI_MaximumText": {
+    "Original": "max",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_SearchInProgres___Text": {
+    "Original": "Search in progres...",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Inspector_InspectorUI_CancelText": {
+    "Original": "Cancel",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_BlueprintPicker_EnterTargetBlueprintIdText": {
+    "Original": "Enter target blueprint id",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_BlueprintPicker_PickBlueprintText": {
+    "Original": "Pick Blueprint",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_BlueprintPicker_NoBlueprintWithThatGuidFound_Text": {
+    "Original": "No blueprint with that guid found.",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_BlueprintPicker_ShowListOfBlueprintsText": {
+    "Original": "Show List of Blueprints",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_BlueprintPicker_CurrentlySelectedBlueprint_Text": {
+    "Original": "Currently selected blueprint",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_UnitPicker_CurrentlySelectedUnit_Text": {
+    "Original": "Currently selected unit",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_ContextProvider_NoneText": {
+    "Original": "None",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_DeleteLocalizedText": {
+    "Original": "Delete",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_RebindLocalizedText": {
+    "Original": "Rebind",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_BindLocalizedText": {
+    "Original": "Bind",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_CancelLocalizedText": {
+    "Original": "Cancel",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_ApplyLocalizedText": {
+    "Original": "Apply",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_In_Progress_Keybind": {
+    "Original": "Currently",
+    "Translated": null
+  },
+  "ToyBox_FeatureWithBindableAction_m_CurrentKeybindConflictsWithExistLocalizedText": {
+    "Original": "Current keybind conflicts with existing binding!",
+    "Translated": null
+  },
+  "ToyBox_Infrastructure_Utilities_ContextProvider_PetsNotAllowedForThisFeature_LocalizedText": {
+    "Original": "Pets not allowed for this feature!",
+    "Translated": null
+  },
+  "ToyBox_Main_SomethingWentHorriblyWrongAndYou": {
+    "Original": "Something went horribly wrong and you've somehow opened the UI before ToyBox finished initialization. Please report this to the mod author!",
+    "Translated": null
+  },
+  "ToyBox_Main_m_ThisModWillAutomaticallyConntectLocalizedText": {
+    "Original": "This mod can attempt to connect to the internet for an automated version check. This can be turned off here or in the Mod Settings later.",
+    "Translated": null
+  },
+  "ToyBox_Main_m_ImportFromToyBox1LocalizedText": {
+    "Original": "ToyBox 1 Users can import their Settings here.",
+    "Translated": null
+  },
+  "ToyBox_Main_m_IUnderstandLocalizedText": {
+    "Original": "I understand",
+    "Translated": null
+  },
+  "ToyBox_Main_m_YouNeedToClearTheException_LocalizedText": {
+    "Original": "You need to clear the exception!",
+    "Translated": null
+  }
+}
