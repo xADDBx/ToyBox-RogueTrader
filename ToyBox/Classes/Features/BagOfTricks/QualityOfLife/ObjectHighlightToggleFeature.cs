@@ -132,4 +132,14 @@ public partial class ObjectHighlightToggleFeature : FeatureWithPatch, IGameModeH
         }
         return true;
     }
+    // 1.7 made it so fights are marked active *in a cutscene*. 
+    // In cutscenes, the controller is off, so we don't catch the combat start
+    // So we need this workaround; Yey
+    [HarmonyPatch(typeof(InteractionHighlightController), nameof(InteractionHighlightController.OnEnable)), HarmonyPostfix]
+    private static void InteractionHighlightController_OnEnable_Patch(InteractionHighlightController __instance) {
+        if (__instance.IsHighlighting && (Game.Instance.Player?.IsInCombat ?? false)) {
+            m_WasOnBeforeFightIntern = true;
+            __instance.HighlightOff();
+        }
+    }
 }

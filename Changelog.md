@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.24 (built for 1.7.0.2049)
+* (***ADDB***) Fix an issue with Toggle Highlight during combat.
+
 ### ToyBox Rogue - Ver 2.0.23 (built for 1.7.0.2049)
 * (***ADDB***) Recompile; Some TB2 upgrade shenanigans.
 * (***ADDB***) Make first start window a little better; have it force pop on start.
