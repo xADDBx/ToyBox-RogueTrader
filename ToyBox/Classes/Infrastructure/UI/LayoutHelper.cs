@@ -79,6 +79,11 @@ public static class LayoutHelper {
     }
 
     public static float EffectiveWindowWidth() {
-        return 0.98f * UnityModManager.Params.WindowWidth;
+        var width = (UnityModManager.UI.Instance is { } i) ? i.mWindowSize.x : 0f;
+        if (width <= 0f) {
+            var screenWidth = Mathf.Max(1, Screen.width);
+            width = Mathf.Clamp(UnityModManager.Params.WindowWidth, Mathf.Min(960, screenWidth), screenWidth);
+        }
+        return 0.98f * width;
     }
 }
