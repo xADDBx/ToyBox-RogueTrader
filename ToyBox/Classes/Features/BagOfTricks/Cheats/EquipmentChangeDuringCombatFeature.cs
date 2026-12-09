@@ -1,4 +1,6 @@
 ﻿using Kingmaker;
+using Kingmaker.Blueprints.Items.Equipment;
+using Kingmaker.Items;
 using Kingmaker.Code.UI.MVVM.VM.ServiceWindows.Inventory;
 using Kingmaker.Controllers.TurnBased;
 using Kingmaker.EntitySystem.Entities;
@@ -41,6 +43,16 @@ public partial class EquipmentChangeDuringCombatFeature : FeatureWithPatch {
         yield return AccessTools.Method(typeof(ItemSlot), nameof(ItemSlot.IsPossibleRemoveItems));
         yield return AccessTools.Method(typeof(ArmorSlot), nameof(ArmorSlot.IsItemSupported));
         yield return AccessTools.Method(typeof(ArmorSlot), nameof(ArmorSlot.CanRemoveItem));
+        yield return AccessTools.Method(typeof(EquipmentSlot<BlueprintItemEquipment>), nameof(ItemSlot.CanRemoveItem));
+    }
+    [HarmonyPatch]
+    private static class EquipmentSlotPatch {
+        [HarmonyPatch(typeof(EquipmentSlot<BlueprintItemEquipment>), nameof(ItemSlot.IsItemSupported)), HarmonyPrefix]
+        private static bool EquipmentSlot_IsItemSupported_Patch(ItemSlot __instance, ItemEntity item, ref bool __result) {
+            var type = __instance.GetType();
+            __result = __instance.Owner != null && (type.IsGenericType ? type : type.BaseType).GetGenericArguments()[0].IsInstanceOfType(item?.Blueprint);
+            return false;
+        }
     }
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> EquipmentChangeDuringCombatTranspiler(IEnumerable<CodeInstruction> instructions) {

@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.27 (built for 1.7.0.2260)
+* (***ADDB***) Fix Equipment Change during combat feature.
+
 ### ToyBox Rogue - Ver 2.0.26 (built for 1.7.0.2260)
 * (***ADDB***) Fix remote companion dialog having an issue in very niche situations (the game's ex companion lookups lost their target when that subfeature was not enabled).
 
