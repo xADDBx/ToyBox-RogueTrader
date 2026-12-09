@@ -100,7 +100,7 @@ public partial class RemoteCompanionDialogFeature : FeatureWithPatch {
         if (__instance.Owner is BlueprintCue or BlueprintAnswer) {
             m_OriginallyIncludedEx = __instance.IncludeExCompanions;
             m_OriginallyIncludedRemote = __instance.IncludeRemote;
-            __instance.IncludeExCompanions = GetInstance<ExCompanionDialogFeature>().IsEnabled;
+            __instance.IncludeExCompanions = m_OriginallyIncludedEx || GetInstance<ExCompanionDialogFeature>().IsEnabled;
             __instance.IncludeRemote = true;
             Debug($"Evalutors checking {__instance} Guid:{__instance.AssetGuid} Owner:{__instance.Owner.name} OwnerGuid: {__instance.Owner.AssetGuid}); Allowed ex: {m_OriginallyIncludedEx}, now: {__instance.IncludeExCompanions}; Allowed remote: {m_OriginallyIncludedRemote}, now: true");
         }

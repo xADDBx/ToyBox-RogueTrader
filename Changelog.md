@@ -1,4 +1,7 @@
-### ToyBox Rogue - Ver 2.0.25 (built for 1.7.0.2049)
+### ToyBox Rogue - Ver 2.0.26 (built for 1.7.0.2260)
+* (***ADDB***) Fix remote companion dialog having an issue in very niche situations (the game's ex companion lookups lost their target when that subfeature was not enabled).
+
+### ToyBox Rogue - Ver 2.0.25 (built for 1.7.0.2260)
 * (***ADDB***) Fix layout issue (e.g. preview not being shown) because UnityModManager not properly setting width param?
 
 ### ToyBox Rogue - Ver 2.0.24 (built for 1.7.0.2049)
