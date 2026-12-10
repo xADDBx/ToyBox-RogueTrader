@@ -807,6 +807,26 @@
     "Original": "Turns the object highlight key into a toggle (press to switch) outside of combat.",
     "Translated": "Macht die Taste zur Objekthervorhebung außerhalb des Kampfes zum Umschalter (einmal drücken zum Umschalten)."
   },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Name": {
+    "Original": "Press To Skip Cutscenes",
+    "Translated": "Zwischensequenzen per Tastendruck überspringen"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Description": {
+    "Original": "Skips skippable cutscenes on a single press of the skip cutscene key instead of having to hold it.",
+    "Translated": "Überspringbare Zwischensequenzen lassen sich mit einmaligem Drücken der Taste zum Überspringen abbrechen, ohne sie gedrückt halten zu müssen."
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Name": {
+    "Original": "Randomize Main Menu Theme",
+    "Translated": "Zufälliges Hauptmenü-Design"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Description": {
+    "Original": "Picks a random main menu theme (music and visuals) from the allowed pool each time the main menu is shown.",
+    "Translated": "Wählt bei jedem Aufruf des Hauptmenüs ein zufälliges Hauptmenü-Design (Musik und Optik) aus den erlaubten Designs."
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_m_CustomizePoolLocalizedText": {
+    "Original": "Customize allowed themes",
+    "Translated": "Erlaubte Designs festlegen"
+  },
   "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Name": {
     "Original": "Refill Belt Consumables",
     "Translated": "Gürtelverbrauchsgegenstände auffüllen"

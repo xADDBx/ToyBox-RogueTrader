@@ -807,6 +807,26 @@
     "Original": "Turns the object highlight key into a toggle (press to switch) outside of combat.",
     "Translated": null
   },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Name": {
+    "Original": "Press To Skip Cutscenes",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Description": {
+    "Original": "Skips skippable cutscenes on a single press of the skip cutscene key instead of having to hold it.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Name": {
+    "Original": "Randomize Main Menu Theme",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Description": {
+    "Original": "Picks a random main menu theme (music and visuals) from the allowed pool each time the main menu is shown.",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_m_CustomizePoolLocalizedText": {
+    "Original": "Customize allowed themes",
+    "Translated": null
+  },
   "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Name": {
     "Original": "Refill Belt Consumables",
     "Translated": null

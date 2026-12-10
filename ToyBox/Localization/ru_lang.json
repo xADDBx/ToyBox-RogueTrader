@@ -807,6 +807,26 @@
     "Original": "Turns the object highlight key into a toggle (press to switch) outside of combat.",
     "Translated": "Превращает клавишу подсветки объектов в переключатель (нажмите для переключения) вне боя."
   },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Name": {
+    "Original": "Press To Skip Cutscenes",
+    "Translated": "Пропуск катсцен одним нажатием"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Description": {
+    "Original": "Skips skippable cutscenes on a single press of the skip cutscene key instead of having to hold it.",
+    "Translated": "Пропускает катсцены одним нажатием клавиши пропуска, а не удержанием. Работает только для катсцен, которые можно пропустить."
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Name": {
+    "Original": "Randomize Main Menu Theme",
+    "Translated": "Случайная тема главного меню"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Description": {
+    "Original": "Picks a random main menu theme (music and visuals) from the allowed pool each time the main menu is shown.",
+    "Translated": "При каждом открытии главного меню выбирает случайную тему (музыку и оформление) из разрешённых."
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_m_CustomizePoolLocalizedText": {
+    "Original": "Customize allowed themes",
+    "Translated": "Выбрать разрешённые темы"
+  },
   "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Name": {
     "Original": "Refill Belt Consumables",
     "Translated": "Пополнение расходников на поясе"

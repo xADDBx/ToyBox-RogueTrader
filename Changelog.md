@@ -1,3 +1,7 @@
+### ToyBox Rogue - Ver 2.0.28 (built for 1.7.0.2260)
+* (***ADDB***) New Feature: Press To Skip Cutscenes
+* (***ADDB***) New Feature: Randomize Main Menu Theme
+
 ### ToyBox Rogue - Ver 2.0.27 (built for 1.7.0.2260)
 * (***ADDB***) Fix Equipment Change during combat feature.
 

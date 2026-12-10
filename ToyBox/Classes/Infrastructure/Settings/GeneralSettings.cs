@@ -1,4 +1,5 @@
 ﻿using Kingmaker.EntitySystem.Stats.Base;
+using Kingmaker.Settings;
 
 namespace ToyBox.Infrastructure;
 
@@ -117,6 +118,9 @@ public class GeneralSettings : AbstractJsonSettings {
     public float GameAlternateTimeScaleMultiplier = 3f;
     public bool DisableEndTurnKeybindFeature = false;
     public bool EnableLoadingWithBlueprintErrors = false;
+    public bool EnablePressToSkipCutscene = false;
+    public bool EnableRandomizeMainMenuTheme = false;
+    public HashSet<MainMenuTheme> ExcludedMainMenuThemes = [];
 
     // - RT Specific
     public bool DisableRandomWarpEncounters = false;

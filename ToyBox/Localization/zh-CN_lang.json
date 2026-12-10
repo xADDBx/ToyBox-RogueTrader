@@ -807,6 +807,26 @@
     "Original": "Turns the object highlight key into a toggle (press to switch) outside of combat.",
     "Translated": "将战斗外的物体高亮键改为切换模式（按一次开启或关闭）。"
   },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Name": {
+    "Original": "Press To Skip Cutscenes",
+    "Translated": "一键跳过过场动画"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_PressToSkipCutsceneFeature_Description": {
+    "Original": "Skips skippable cutscenes on a single press of the skip cutscene key instead of having to hold it.",
+    "Translated": "按一下跳过键即可跳过可跳过的过场动画，无需长按。"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Name": {
+    "Original": "Randomize Main Menu Theme",
+    "Translated": "随机主菜单主题"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_Description": {
+    "Original": "Picks a random main menu theme (music and visuals) from the allowed pool each time the main menu is shown.",
+    "Translated": "每次显示主菜单时，从允许的主题中随机选择一个（包括音乐和画面）。"
+  },
+  "ToyBox_Features_BagOfTricks_QualityOfLife_RandomizeMainMenuThemeFeature_m_CustomizePoolLocalizedText": {
+    "Original": "Customize allowed themes",
+    "Translated": "设置允许的主题"
+  },
   "ToyBox_Features_BagOfTricks_QualityOfLife_RefillBeltConsumablesFeature_Name": {
     "Original": "Refill Belt Consumables",
     "Translated": "自动补充腰带消耗品"
