@@ -1363,6 +1363,14 @@
     "Original": "Feature Search",
     "Translated": "Funktionssuche"
   },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
+    "Original": "Allow Skipping Talents",
+    "Translated": "Überspringen von Talenten erlauben"
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description": {
+    "Original": "Allows leaving career talent selections blank during level-up. Click a selected talent again to clear it.",
+    "Translated": "Erlaubt es, die Talentauswahl des Archetyps beim Stufenaufstieg leer zu lassen. Klicke ein ausgewähltes Talent erneut an, um die Auswahl aufzuheben."
+  },
   "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Name": {
     "Original": "Ignore Archetypes Prerequisites",
     "Translated": "Archetypvoraussetzungen ignorieren"

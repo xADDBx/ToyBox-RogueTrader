@@ -42,10 +42,10 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
         }
     }
 
-    private static bool IsTalentSelection(BlueprintSelection selection) {
+    internal static bool IsTalentSelection(BlueprintSelection selection) {
         return selection is BlueprintSelectionFeature {
-            Group: FeatureGroup.Talent or FeatureGroup.CommonTalent or FeatureGroup.AscensionTalent
-            or FeatureGroup.FirstCareerTalent or FeatureGroup.SecondCareerTalent or FeatureGroup.FirstOrSecondCareerTalent };
+            Group: FeatureGroup.Talent or FeatureGroup.CommonTalent or FeatureGroup.AscensionTalent or FeatureGroup.FirstCareerTalent or FeatureGroup.SecondCareerTalent or FeatureGroup.FirstOrSecondCareerTalent
+        };
     }
 
     private static int GetMultiplier(BaseUnitEntity unit) {
@@ -161,6 +161,13 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
             yield return instruction;
         }
         ThrowIfTrue(!found);
+    }
+
+    [HarmonyPatch(typeof(LevelUpManager), nameof(LevelUpManager.IsLastMadeSelection)), HarmonyPostfix]
+    private static void LevelUpManager_IsLastMadeSelection_Patch(SelectionState selection, LevelUpManager __instance, ref bool __result) {
+        if (__result && selection.Path is BlueprintCareerPath && IsTalentSelection(selection.Blueprint) && __instance.m_Selections.Count(s => s.Path == selection.Path && s.PathRank == selection.PathRank && s.Blueprint == selection.Blueprint) > 1) {
+            __result = false;
+        }
     }
     #endregion
 }

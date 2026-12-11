@@ -1,4 +1,8 @@
-### ToyBox Rogue - Ver 2.0.28 (built for 1.7.0.2260)
+### ToyBox Rogue - Ver 2.0.30 (built for 1.7.1.1)
+* (***ADDB***) Probably fix talent multiplier
+* (***ADDB***) New ***Experimental*** Feature: Allow Skipping Talents during levelup
+
+### ToyBox Rogue - Ver 2.0.29 (built for 1.7.0.2260)
 * (***ADDB***) Inspector now sees private fields and properties of base types.
 * (***ADDB***) Changed some setting import mappings for loot visiblity settings.
 

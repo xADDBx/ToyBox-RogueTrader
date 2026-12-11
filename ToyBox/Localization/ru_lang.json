@@ -1363,6 +1363,14 @@
     "Original": "Feature Search",
     "Translated": "Поиск функций"
   },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
+    "Original": "Allow Skipping Talents",
+    "Translated": "Разрешить пропуск талантов"
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description": {
+    "Original": "Allows leaving career talent selections blank during level-up. Click a selected talent again to clear it.",
+    "Translated": "Позволяет оставлять ячейки выбора талантов архетипа пустыми при повышении уровня. Нажмите на выбранный талант повторно, чтобы отменить выбор."
+  },
   "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Name": {
     "Original": "Ignore Archetypes Prerequisites",
     "Translated": "Игнорировать требования архетипов"

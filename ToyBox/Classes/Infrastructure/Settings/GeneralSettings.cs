@@ -228,6 +228,7 @@ public class GeneralSettings : AbstractJsonSettings {
     public bool EnableIgnoreClassLevelsPrerequisites = false;
     public bool EnableTalentSelectionMultiplier = false;
     public int TalentSelectionMultiplier = 1;
+    public bool EnableAllowSkippingTalents = false;
 
 
     // Party
