@@ -175,11 +175,8 @@ internal static class TB1SettingsPorter {
 
         // Loot
         MapBool("toggleLootAliveUnits", ref Settings.MassLootShowLivingNPCItems);
-        if (TryBool("toggleShowHiddenLoot", out var showHiddenLoot)) {
-            Settings.MassLootShowHiddenItems = showHiddenLoot;
-            Settings.LootChecklistShowHiddenLoot = showHiddenLoot;
-            applied++;
-        }
+        MapBool("toggleMassLootEverything", ref Settings.MassLootShowHiddenItems);
+        MapBool("toggleShowHiddenLoot", ref Settings.LootChecklistShowHiddenLoot);
 
         // Level up
         MapBool("toggleIgnorePrerequisiteStatValue", ref Settings.EnableIgnoreStatPrerequisites);

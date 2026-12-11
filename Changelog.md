@@ -1,4 +1,8 @@
 ### ToyBox Rogue - Ver 2.0.28 (built for 1.7.0.2260)
+* (***ADDB***) Inspector now sees private fields and properties of base types.
+* (***ADDB***) Changed some setting import mappings for loot visiblity settings.
+
+### ToyBox Rogue - Ver 2.0.28 (built for 1.7.0.2260)
 * (***ADDB***) New Feature: Press To Skip Cutscenes
 * (***ADDB***) New Feature: Randomize Main Menu Theme
 

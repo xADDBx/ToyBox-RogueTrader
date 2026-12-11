@@ -6,8 +6,6 @@ using UnityEngine;
 namespace ToyBox.Infrastructure.Inspector;
 
 public static class InspectorTraverser {
-    private const BindingFlags m_All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.GetField | BindingFlags.SetField | BindingFlags.GetProperty | BindingFlags.SetProperty;
-    private const BindingFlags m_AllInstance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.GetField | BindingFlags.SetField | BindingFlags.GetProperty | BindingFlags.SetProperty;
     public static readonly IComparer<string> Sorter = new NaturalSortComparer(StringComparison.CurrentCultureIgnoreCase);
     public static InspectorNode BuildRoot(object obj) {
         var type = obj?.GetType() ?? typeof(object);
@@ -72,8 +70,8 @@ public static class InspectorTraverser {
             return;
         }
 
-        foreach (var field in node.ConcreteType.GetFields(Settings.ToggleInspectorShowStaticMembers ? m_All : m_AllInstance)) {
-            bool isCompilerGenerated = field.GetCustomAttribute<CompilerGeneratedAttribute>() != null;
+        foreach (var field in ToyBoxReflectionHelper.GetFieldsIncludingBase(node.ConcreteType, Settings.ToggleInspectorShowStaticMembers)) {
+            var isCompilerGenerated = field.GetCustomAttribute<CompilerGeneratedAttribute>() != null;
             if (isCompilerGenerated && !Settings.ToggleInspectorShowCompilerGeneratedFields) {
                 continue;
             }
@@ -87,11 +85,8 @@ public static class InspectorTraverser {
             node.Children.Add(childNode);
         }
 
-        foreach (var prop in node.ConcreteType.GetProperties(Settings.ToggleInspectorShowStaticMembers ? m_All : m_AllInstance)) {
+        foreach (var prop in ToyBoxReflectionHelper.GetPropertiesIncludingBase(node.ConcreteType, Settings.ToggleInspectorShowStaticMembers)) {
             var getter = prop.GetMethod;
-            if (getter == null || getter.GetParameters().Length > 0) {
-                continue;
-            }
             object? propValue = null;
             Exception? exception = null;
             try {
