@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.31 (built for 1.7.1.1)
+* (***ADDB***) Allow Skipping Talents should now work better
+
 ### ToyBox Rogue - Ver 2.0.30 (built for 1.7.1.1)
 * (***ADDB***) Probably fix talent multiplier
 * (***ADDB***) New ***Experimental*** Feature: Allow Skipping Talents during levelup

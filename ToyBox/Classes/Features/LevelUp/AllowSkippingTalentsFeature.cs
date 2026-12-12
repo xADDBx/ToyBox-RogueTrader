@@ -1,4 +1,6 @@
 using Kingmaker.PubSubSystem.Core;
+using Kingmaker.UI.MVVM.VM.ServiceWindows.CharacterInfo.Sections.Careers.CareerPath;
+using Kingmaker.UI.MVVM.VM.ServiceWindows.CharacterInfo.Sections.Careers.RankEntry;
 using Kingmaker.UI.MVVM.VM.ServiceWindows.CharacterInfo.Sections.Careers.RankEntry.Feature;
 using Kingmaker.UnitLogic.Levelup;
 using Kingmaker.UnitLogic.Levelup.Selections;
@@ -27,6 +29,24 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
 
     private static bool CanSkip(SelectionState selection) {
         return selection.Path is BlueprintCareerPath && TalentSelectionMultiplierFeature.IsTalentSelection(selection.Blueprint);
+    }
+
+    private static bool CanSkip(RankEntrySelectionVM row) {
+        return row.NeedToSelect && row.IsValidSelection && !row.CareerPathVM.ReadOnly.Value && row.m_SelectionStateFeature.Value is { IsMade: false, IsValid: true } selection && CanSkip(selection) && ToyBoxUnitHelper.IsPartyOrPet(row.CareerPathVM.Unit);
+    }
+
+    [HarmonyPatch(typeof(RankEntrySelectionVM), nameof(RankEntrySelectionVM.SelectionMadeAndValid), MethodType.Getter), HarmonyPostfix]
+    private static void RankEntrySelectionVM_SelectionMadeAndValid_Patch(RankEntrySelectionVM __instance, ref bool __result) {
+        if (!__result) {
+            __result = CanSkip(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(CareerPathVM), nameof(CareerPathVM.UpdateRanks)), HarmonyPostfix]
+    private static void CareerPathVM_UpdateRanks_Patch(CareerPathVM __instance) {
+        if (__instance.UnitProgressionVM?.CurrentRankEntryItem.Value is RankEntrySelectionVM row && row.CareerPathVM == __instance && CanSkip(row) && __instance.FeaturesToVisit.Remove(row)) {
+            __instance.PointerItem.Value = __instance.FeaturesToVisit.FirstOrDefault();
+        }
     }
 
     [HarmonyPatch(typeof(LevelUpManager), nameof(LevelUpManager.IsAllSelectionsMadeAndValid), MethodType.Getter), HarmonyPostfix]
