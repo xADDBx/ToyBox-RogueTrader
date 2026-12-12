@@ -14,7 +14,7 @@ public class SaveSpecificSettings {
             return;
         }
         _ = Main.HarmonyInstance.Patch(AccessTools.Method(typeof(SaveManager), nameof(SaveManager.SaveRoutine)), new(AccessTools.Method(typeof(SaveSpecificSettings), nameof(SaveManager_SaveRoutine_Patch))));
-        _ = Main.HarmonyInstance.Patch(AccessTools.Method(typeof(SaveManager), nameof(SaveManager.LoadFolderSave)), new(AccessTools.Method(typeof(SaveSpecificSettings), nameof(SaveManager_LoadRoutine_Patch))));
+        _ = Main.HarmonyInstance.Patch(AccessTools.Method(typeof(Game), nameof(Game.DisposeState)), null, new(AccessTools.Method(typeof(SaveSpecificSettings), nameof(Game_DisposeState_Patch))));
         _ = Main.HarmonyInstance.Patch(AccessTools.Method(typeof(ThreadedGameLoader), nameof(ThreadedGameLoader.DeserializeInGameSettings)), null, new(AccessTools.Method(typeof(SaveSpecificSettings), nameof(ThreadedGameLoader_DeserializeInGameSettings_Patch))));
         m_IsInitialized = true;
     }
@@ -42,7 +42,7 @@ public class SaveSpecificSettings {
     }
     public static SaveSpecificSettings? Instance {
         get {
-            if (field == null) {
+            if (field == null && Game.Instance?.State?.PlayerState != null) {
                 TryLoadSaveSpecificSettings(null);
             }
             return field;
@@ -61,7 +61,7 @@ public class SaveSpecificSettings {
     private static void SaveManager_SaveRoutine_Patch() {
         Instance?.Save();
     }
-    private static void SaveManager_LoadRoutine_Patch() {
+    private static void Game_DisposeState_Patch() {
         Instance = null;
     }
     private static void ThreadedGameLoader_DeserializeInGameSettings_Patch(ref Task<InGameSettings> __result) {

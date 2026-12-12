@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.33 (built for 1.7.1.1)
+* (***ADDB***) Fixed the following issue: Loading a save with ToyBox state and then creating a new game would carry the stale ToyBox state into the new save. As reported by AlterAsc.
+
 ### ToyBox Rogue - Ver 2.0.32 (built for 1.7.1.1)
 * (***ADDB***) Talent Selection Multiplier => Selection Multiplier (Talents, Abilities)?
 
