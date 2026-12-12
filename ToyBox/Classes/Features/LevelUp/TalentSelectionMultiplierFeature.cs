@@ -27,17 +27,28 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
         }
     }
 
-    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Name", "Talent Selection Multiplier")]
+    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Name", "Selection Multiplier")]
     public override partial string Name { get; }
-    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Description", "Multiplies career talent selections (1 = normal). Learned talents remain after disabling, but extra choices are no longer shown in the career progression after reopening the character screen. Don't change this setting mid-levelup.")]
+    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Description", "Set separate multipliers for career talents and abilities (1 = normal). Extra talent and ability picks remain learned after disabling, but disappear from career progression when you reopen the character screen. Don't change these settings during level-up.")]
     public override partial string Description { get; }
+
+    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Talents", "Talents")]
+    private static partial string m_Talents { get; }
+    [LocalizedString("ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Abilities", "Abilities")]
+    private static partial string m_Abilities { get; }
 
     public override void OnGui() {
         base.OnGui();
         if (IsEnabled) {
             using (HorizontalScope()) {
                 Space(25);
+                UI.Label(m_Talents.Cyan(), Width(120));
                 _ = UI.Slider(ref Settings.TalentSelectionMultiplier, 1, 10, 1, null, null, Width(150));
+            }
+            using (HorizontalScope()) {
+                Space(25);
+                UI.Label(m_Abilities.Cyan(), Width(120));
+                _ = UI.Slider(ref Settings.AbilitySelectionMultiplier, 1, 10, 1, null, null, Width(150));
             }
         }
     }
@@ -48,8 +59,15 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
         };
     }
 
-    private static int GetMultiplier(BaseUnitEntity unit) {
-        return ToyBoxUnitHelper.IsPartyOrPet(unit) ? Math.Max(1, Math.Min(10, Settings.TalentSelectionMultiplier)) : 1;
+    internal static bool IsAbilitySelection(BlueprintSelection selection) {
+        return selection is BlueprintSelectionFeature {
+            Group: FeatureGroup.ActiveAbility or FeatureGroup.FirstCareerAbility or FeatureGroup.SecondCareerAbility or FeatureGroup.FirstOrSecondCareerAbility
+        };
+    }
+
+    private static int GetMultiplier(BaseUnitEntity unit, BlueprintSelection selection) {
+        var multiplier = IsTalentSelection(selection) ? Settings.TalentSelectionMultiplier : IsAbilitySelection(selection) ? Settings.AbilitySelectionMultiplier : 1;
+        return ToyBoxUnitHelper.IsPartyOrPet(unit) ? Math.Max(1, Math.Min(10, multiplier)) : 1;
     }
 
     private static int GetOccurrence(RankEntrySelectionVM row) {
@@ -77,13 +95,13 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
     }
 
     #region Patches
-    // Add extra career talent selections
+    // Add extra career selections
     [HarmonyPatch(typeof(LevelUpManager), nameof(LevelUpManager.CreatePathSelections)), HarmonyPostfix]
     private static IEnumerable<SelectionState> LevelUpManager_CreatePathSelections_Patch(IEnumerable<SelectionState> __result, LevelUpManager __instance) {
-        var multiplier = GetMultiplier(__instance.TargetUnit);
         foreach (var state in __result) {
             yield return state;
-            if (!__instance.AutoCommit && state.Path is BlueprintCareerPath && IsTalentSelection(state.Blueprint)) {
+            if (!__instance.AutoCommit && state.Path is BlueprintCareerPath) {
+                var multiplier = GetMultiplier(__instance.TargetUnit, state.Blueprint);
                 for (var i = 1; i < multiplier; i++) {
                     yield return new SelectionStateFeature(__instance, (BlueprintSelectionFeature)state.Blueprint, state.Path, state.PathRank);
                 }
@@ -91,17 +109,16 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
         }
     }
 
-    // Match talent rows to upcoming and learned selections
+    // Match rows to upcoming and learned selections
     [HarmonyPatch(typeof(CareerPathVM), nameof(CareerPathVM.InitializeRankEntries)), HarmonyPostfix]
     private static void CareerPathVM_InitializeRankEntries_Patch(CareerPathVM __instance) {
         var history = __instance.Unit.Progression.GetSelectionsByPath(__instance.CareerPath).ToLookup(s => (s.Level, s.Selection));
         var (min, max) = __instance.GetCurrentLevelupRange();
-        var multiplier = GetMultiplier(__instance.Unit);
         foreach (var rank in __instance.RankEntries) {
             foreach (var group in rank.Selections.GroupBy(row => row.m_SelectionFeature)) {
-                if (!IsTalentSelection(group.Key)) { continue; }
+                if (!IsTalentSelection(group.Key) && !IsAbilitySelection(group.Key)) { continue; }
                 var count = Math.Max(1, history[(rank.Rank, group.Key)].Count());
-                count = Math.Max(count, rank.Rank >= min && rank.Rank <= max ? multiplier : 1);
+                count = Math.Max(count, rank.Rank >= min && rank.Rank <= max ? GetMultiplier(__instance.Unit, group.Key) : 1);
                 if (count == group.Count()) { continue; }
                 __instance.m_AddedOnLevelUpFeatures = null;
                 foreach (var row in group.Skip(count)) {
@@ -165,7 +182,7 @@ public partial class TalentSelectionMultiplierFeature : FeatureWithPatch {
 
     [HarmonyPatch(typeof(LevelUpManager), nameof(LevelUpManager.IsLastMadeSelection)), HarmonyPostfix]
     private static void LevelUpManager_IsLastMadeSelection_Patch(SelectionState selection, LevelUpManager __instance, ref bool __result) {
-        if (__result && selection.Path is BlueprintCareerPath && IsTalentSelection(selection.Blueprint) && __instance.m_Selections.Count(s => s.Path == selection.Path && s.PathRank == selection.PathRank && s.Blueprint == selection.Blueprint) > 1) {
+        if (__result && selection.Path is BlueprintCareerPath && (IsTalentSelection(selection.Blueprint) || IsAbilitySelection(selection.Blueprint)) && __instance.m_Selections.Count(s => s.Path == selection.Path && s.PathRank == selection.PathRank && s.Blueprint == selection.Blueprint) > 1) {
             __result = false;
         }
     }

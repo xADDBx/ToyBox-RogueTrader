@@ -1364,12 +1364,20 @@
     "Translated": "功能搜索"
   },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
-    "Original": "Allow Skipping Talents",
-    "Translated": "允许跳过天赋"
+    "Original": "Allow Skipping Selections",
+    "Translated": "允许跳过选择"
   },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description": {
-    "Original": "Allows leaving career talent selections blank during level-up. Click a selected talent again to clear it.",
-    "Translated": "允许在升级时将职业天赋选择留空。再次点击已选天赋可取消选择。"
+    "Original": "Choose whether to allow skipping talents, abilities, or both during career level-up. Click a selected talent or ability again to clear it.",
+    "Translated": "可分别设置职业升级时是否允许跳过天赋或能力的选择。再次点击已选的天赋或能力即可取消选择。"
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Talents": {
+    "Original": "Talents",
+    "Translated": "天赋"
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Abilities": {
+    "Original": "Abilities",
+    "Translated": "能力"
   },
   "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Name": {
     "Original": "Ignore Archetypes Prerequisites",
@@ -1452,12 +1460,20 @@
     "Translated": "应用自定义等级"
   },
   "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Name": {
-    "Original": "Talent Selection Multiplier",
-    "Translated": "天赋选择倍率"
+    "Original": "Selection Multiplier",
+    "Translated": "选择次数倍率"
   },
   "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Description": {
-    "Original": "Multiplies career talent selections (1 = normal). Learned talents remain after disabling, but extra choices are no longer shown in the career progression after reopening the character screen. Don't change this setting mid-levelup.",
-    "Translated": "成倍增加职业天赋的选择次数（1 = 正常）。关闭功能后，已习得的天赋仍会保留，但重新打开角色界面后，职业进阶界面将不再显示额外的选择栏位。请勿在升级过程中更改此设置。"
+    "Original": "Set separate multipliers for career talents and abilities (1 = normal). Extra talent and ability picks remain learned after disabling, but disappear from career progression when you reopen the character screen. Don't change these settings during level-up.",
+    "Translated": "分别设置职业天赋和能力的选择次数倍率（1 = 正常）。关闭功能后，额外习得的天赋和能力仍会保留，但重新打开角色界面后，职业进阶界面将不再显示额外的选择栏位。请勿在升级过程中更改这些设置。"
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Talents": {
+    "Original": "Talents",
+    "Translated": "天赋"
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Abilities": {
+    "Original": "Abilities",
+    "Translated": "能力"
   },
   "ToyBox_Features_Loot_LootAoEFeature_Name": {
     "Original": "AoE Loot",

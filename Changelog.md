@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.32 (built for 1.7.1.1)
+* (***ADDB***) Talent Selection Multiplier => Selection Multiplier (Talents, Abilities)?
+
 ### ToyBox Rogue - Ver 2.0.31 (built for 1.7.1.1)
 * (***ADDB***) Allow Skipping Talents should now work better
 

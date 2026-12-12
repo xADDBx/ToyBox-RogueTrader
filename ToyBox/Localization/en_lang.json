@@ -1364,11 +1364,19 @@
     "Translated": null
   },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
-    "Original": "Allow Skipping Talents",
+    "Original": "Allow Skipping Selections",
     "Translated": null
   },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description": {
-    "Original": "Allows leaving career talent selections blank during level-up. Click a selected talent again to clear it.",
+    "Original": "Choose whether to allow skipping talents, abilities, or both during career level-up. Click a selected talent or ability again to clear it.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Talents": {
+    "Original": "Talents",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Abilities": {
+    "Original": "Abilities",
     "Translated": null
   },
   "ToyBox_Features_LevelUp_IgnoreArchetypePrerequisitesFeature_Name": {
@@ -1452,11 +1460,19 @@
     "Translated": null
   },
   "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Name": {
-    "Original": "Talent Selection Multiplier",
+    "Original": "Selection Multiplier",
     "Translated": null
   },
   "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Description": {
-    "Original": "Multiplies career talent selections (1 = normal). Learned talents remain after disabling, but extra choices are no longer shown in the career progression after reopening the character screen. Don't change this setting mid-levelup.",
+    "Original": "Set separate multipliers for career talents and abilities (1 = normal). Extra talent and ability picks remain learned after disabling, but disappear from career progression when you reopen the character screen. Don't change these settings during level-up.",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Talents": {
+    "Original": "Talents",
+    "Translated": null
+  },
+  "ToyBox_Features_LevelUp_TalentSelectionMultiplierFeature_Abilities": {
+    "Original": "Abilities",
     "Translated": null
   },
   "ToyBox_Features_Loot_LootAoEFeature_Name": {

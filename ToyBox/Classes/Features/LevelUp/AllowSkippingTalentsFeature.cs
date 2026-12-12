@@ -22,13 +22,33 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
         }
     }
 
-    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name", "Allow Skipping Talents")]
+    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name", "Allow Skipping Selections")]
     public override partial string Name { get; }
-    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description", "Allows leaving career talent selections blank during level-up. Click a selected talent again to clear it.")]
+    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Description", "Choose whether to allow skipping talents, abilities, or both during career level-up. Click a selected talent or ability again to clear it.")]
     public override partial string Description { get; }
 
+    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Talents", "Talents")]
+    private static partial string m_Talents { get; }
+    [LocalizedString("ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Abilities", "Abilities")]
+    private static partial string m_Abilities { get; }
+
+    public override void OnGui() {
+        base.OnGui();
+        if (IsEnabled) {
+            using (HorizontalScope()) {
+                Space(25);
+                _ = UI.Toggle(m_Talents, null, ref Settings.AllowSkippingTalents);
+                _ = UI.Toggle(m_Abilities, null, ref Settings.AllowSkippingAbilities);
+            }
+        }
+    }
+
+    private static bool CanSkip(BlueprintSelection selection) {
+        return (Settings.AllowSkippingTalents && TalentSelectionMultiplierFeature.IsTalentSelection(selection)) || (Settings.AllowSkippingAbilities && TalentSelectionMultiplierFeature.IsAbilitySelection(selection));
+    }
+
     private static bool CanSkip(SelectionState selection) {
-        return selection.Path is BlueprintCareerPath && TalentSelectionMultiplierFeature.IsTalentSelection(selection.Blueprint);
+        return selection.Path is BlueprintCareerPath && CanSkip(selection.Blueprint);
     }
 
     private static bool CanSkip(RankEntrySelectionVM row) {
@@ -58,7 +78,7 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
 
     [HarmonyPatch(typeof(LevelUpManager), nameof(LevelUpManager.Commit)), HarmonyPostfix]
     private static void LevelUpManager_Commit_Patch(LevelUpManager __instance) {
-        if (__instance.Path is BlueprintCareerPath && ToyBoxUnitHelper.IsPartyOrPet(__instance.TargetUnit)) {
+        if (__instance.m_Selections.Any(i => !i.IsMade && CanSkip(i)) && __instance.Path is BlueprintCareerPath && ToyBoxUnitHelper.IsPartyOrPet(__instance.TargetUnit)) {
             var targetRank = Math.Min(__instance.Path.Ranks, __instance.GetMaxAvailablePathRank());
             if (__instance.TargetUnit.Progression.GetPathRank(__instance.Path) < targetRank) {
                 __instance.AdvancePathRankTo(__instance.TargetUnit, __instance.Path, targetRank);
@@ -70,7 +90,7 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
     [HarmonyPatch(typeof(RankEntrySelectionFeatureVM), nameof(RankEntrySelectionFeatureVM.IsReadOnlyItem)), HarmonyPostfix]
     private static void RankEntrySelectionFeatureVM_IsReadOnlyItem_Patch(RankEntrySelectionFeatureVM __instance, ref bool __result) {
         if (__result && !__instance.Owner.CareerPathVM.ReadOnly.Value && __instance.Owner.NeedToSelect && ToyBoxUnitHelper.IsPartyOrPet(__instance.Owner.CareerPathVM.Unit)) {
-            var canReach = __instance.Owner.CareerPathVM.AllSelections.TakeWhile(s => s != __instance.Owner).All(s => s.IsValidSelection && (!s.NeedToSelect || TalentSelectionMultiplierFeature.IsTalentSelection(s.m_SelectionFeature)));
+            var canReach = __instance.Owner.CareerPathVM.AllSelections.TakeWhile(s => s != __instance.Owner).All(s => s.IsValidSelection && (!s.NeedToSelect || CanSkip(s.m_SelectionFeature)));
             if (canReach) {
                 __result = false;
             }
@@ -79,7 +99,7 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
 
     [HarmonyPatch(typeof(RankEntrySelectionFeatureVM), nameof(RankEntrySelectionFeatureVM.Select)), HarmonyPrefix]
     private static bool RankEntrySelectionFeatureVM_Select_Patch(RankEntrySelectionFeatureVM __instance) {
-        if (__instance.m_IsSelected && __instance.SelectionState.Value != null && !__instance.Owner.CareerPathVM.ReadOnly.Value && ToyBoxUnitHelper.IsPartyOrPet(__instance.Owner.CareerPathVM.Unit) && TalentSelectionMultiplierFeature.IsTalentSelection(__instance.Owner.m_SelectionFeature)) {
+        if (__instance.m_IsSelected && __instance.SelectionState.Value != null && !__instance.Owner.CareerPathVM.ReadOnly.Value && ToyBoxUnitHelper.IsPartyOrPet(__instance.Owner.CareerPathVM.Unit) && CanSkip(__instance.Owner.m_SelectionFeature)) {
             __instance.m_SelectFeatureSelectionAction?.Invoke(null);
             RankEntrySelectionFeatureVM.UpdateUnitFacts(__instance.UnitProgressionVM?.LevelUpManager?.PreviewUnit ?? __instance.UnitProgressionVM?.Unit.Value);
             return false;
