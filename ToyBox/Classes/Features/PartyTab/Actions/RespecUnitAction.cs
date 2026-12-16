@@ -36,7 +36,7 @@ public partial class RespecUnitAction : FeatureWithAction, INeedContextFeature<B
     }
     public override void ExecuteAction(ActionParameter parameter) {
         LogExecution(parameter);
-        ToggleModWindow();
+        ToggleModWindow(false);
         var unit = parameter.UnitParam!;
         var pet = unit.Pet;
         unit.Progression.Respec();

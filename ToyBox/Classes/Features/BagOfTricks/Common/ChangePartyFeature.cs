@@ -17,7 +17,7 @@ public partial class ChangePartyFeature : FeatureWithBindableAction {
     public override void ExecuteAction(ActionParameter parameter) {
         if (CanExecute(parameter)) {
             LogExecution(parameter);
-            ToggleModWindow();
+            ToggleModWindow(false);
             new ShowPartySelection() {
                 ActionsAfterPartySelection = new(),
                 ActionsIfCanceled = new(),

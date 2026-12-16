@@ -14,7 +14,7 @@ public partial class PlayCutsceneBA : BlueprintActionFeature, IBlueprintAction<C
 
     public bool Execute(Cutscene blueprint, ActionParameter parameter) {
         LogExecution(blueprint);
-        ToggleModWindow();
+        ToggleModWindow(false);
 
         var cutscenePlayerData = CutscenePlayerData.Queue.FirstOrDefault(c => c.PlayActionId == blueprint.name);
         if (cutscenePlayerData != null) {

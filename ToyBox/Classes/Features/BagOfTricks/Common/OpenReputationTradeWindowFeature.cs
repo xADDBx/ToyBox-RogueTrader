@@ -92,7 +92,7 @@ public partial class OpenReputationTradeWindowFeature : FeatureWithBindableActio
                     }
                 }
             }
-            ToggleModWindow();
+            ToggleModWindow(false);
         }
     }
 }
