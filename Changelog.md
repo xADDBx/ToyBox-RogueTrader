@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.35 (built for 1.7.2.2442)
+* (***ADDB***) Fix an issue where the respec button in party tab could be missing.
+
 ### ToyBox Rogue - Ver 2.0.34 (built for 1.7.1.5)
 * (***ADDB***) Hotkeys for: ChangeParty, OpenReputationTradeWindow, RespecUnit and PlayCutscene now no longer open the mod UI if used.
 

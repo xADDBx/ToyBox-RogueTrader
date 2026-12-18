@@ -25,7 +25,7 @@ public partial class RespecUnitAction : FeatureWithAction, INeedContextFeature<B
             }
             var component = unit.OriginalBlueprint.GetComponent<CharacterLevelLimit>();
             var num = (component != null) ? component.LevelLimit : 0;
-            if (GetInstance<RespecFromLevelXFeature>().IsEnabled) {
+            if (GetInstance<RespecFromLevelXFeature>().IsEnabled && Settings.CurrentRespecLevelSetting.HasValue) {
                 return unit.Progression.CharacterLevel > Settings.CurrentRespecLevelSetting;
             } else {
                 return unit.Progression.CharacterLevel > num;
