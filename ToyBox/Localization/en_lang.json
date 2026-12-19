@@ -371,6 +371,14 @@
     "Original": "Tries to load the sector map area. Don't use in prologue.",
     "Translated": null
   },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
+    "Original": "Open Augmentations Window",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
+    "Original": "Opens the augmentations window (when available).",
+    "Translated": null
+  },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",
     "Translated": null

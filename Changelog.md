@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.36 (built for 1.7.2.2442)
+* (***chen8chen6***) New Feature: Open Augmentations Window
+
 ### ToyBox Rogue - Ver 2.0.35 (built for 1.7.2.2442)
 * (***ADDB***) Fix an issue where the respec button in party tab could be missing.
 

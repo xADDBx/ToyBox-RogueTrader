@@ -68,6 +68,7 @@ public partial class BagOfTricksFeatureTab : FeatureTab {
         AddFeature(new ChangeWeatherFeature(), m_CommonLocalizedText);
         AddFeature(new GiveAllItemsFeature(), m_CommonLocalizedText);
         AddFeature(new OpenReputationTradeWindowFeature(), m_CommonLocalizedText);
+        AddFeature(new OpenAugmentationsWindowFeature(), m_CommonLocalizedText);
 
         AddFeature(new PreviewDialogResultsFeature(), m_PreviewLocalizedText);
         AddFeature(new PreviewDialogConditionsFeature(), m_PreviewLocalizedText);

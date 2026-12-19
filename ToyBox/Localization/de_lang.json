@@ -371,6 +371,14 @@
     "Original": "Tries to load the sector map area. Don't use in prologue.",
     "Translated": "Versucht, die Sektorkarte zu laden. Nicht im Prolog verwenden."
   },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
+    "Original": "Open Augmentations Window",
+    "Translated": "Augmentation öffnen"
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
+    "Original": "Opens the augmentations window (when available).",
+    "Translated": "Öffnet das Augmentation für den Fraktionsruf, sofern verfügbar."
+  },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",
     "Translated": "Handelsfenster öffnen"
