@@ -1,3 +1,7 @@
+### ToyBox Rogue - Ver 2.0.36 (built for 1.7.2.2442)
+* (***ADDB***) Fix an issue where ToyBox didn't handle recursively created preview units (e.g. tooltips during level up), relevant for Respec From Level X and Party => Stats.
+* (***ADDB***) Respec From Level X now has its fixup keyed to the preview unit blueprint instead of the originals; which could cause a mismatch e.g. for later chapter companion variants, which the game "pretends" are the originals (Blueprint != OriginalBlueprint)
+
 ### ToyBox Rogue - Ver 2.0.35 (built for 1.7.2.2442)
 * (***ADDB***) Fix an issue where the respec button in party tab could be missing.
 
