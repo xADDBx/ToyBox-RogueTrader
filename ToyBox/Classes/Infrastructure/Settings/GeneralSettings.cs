@@ -142,6 +142,7 @@ public class GeneralSettings : AbstractJsonSettings {
 
     // - Cheats
     public bool PreventTrapsFromTriggering = false;
+    public bool DisarmTrapsOnTriggered = false;
     public bool EnableUnlimitedStackingOfModifiers = false;
     public bool HighlightHiddenObjects = false;
     public bool HighlightInFogOfWar = false;

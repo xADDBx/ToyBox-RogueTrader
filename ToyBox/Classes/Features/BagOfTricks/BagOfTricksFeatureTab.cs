@@ -114,6 +114,7 @@ public partial class BagOfTricksFeatureTab : FeatureTab {
         AddFeature(new ResetCameraAimToDefaultFeature(), m_CameraLocalizedText);
 
         AddFeature(new PreventTrapsFromTriggeringFeature(), m_CheatsText);
+        AddFeature(new DisarmTrapsOnTriggered(), m_CheatsText);
         AddFeature(new UnlimitedStackingOfModifiersFeature(), m_CheatsText);
         AddFeature(new HighlightHiddenObjectsFeature(), m_CheatsText);
         AddFeature(new FreeAbilitiesFeature(), m_CheatsText);
