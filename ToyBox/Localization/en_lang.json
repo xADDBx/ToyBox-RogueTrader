@@ -139,6 +139,14 @@
     "Original": "Resets the camera perspective to what it was before orbiting it.",
     "Translated": null
   },
+  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Name": {
+    "Original": "Always Pass Skill Check When Out of Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Description": {
+    "Original": "Party always pass skill check even at 0% success rate when out of combat.",
+    "Translated": null
+  },
   "ToyBox_Features_BagOfTricks_Cheats_CompleteUnlimitedActionsPerTurnFeature_Name": {
     "Original": "Don't use any AP",
     "Translated": null
