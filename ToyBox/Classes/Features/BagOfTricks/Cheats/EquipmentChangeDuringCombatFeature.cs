@@ -2,7 +2,9 @@
 using Kingmaker.Blueprints.Items.Equipment;
 using Kingmaker.Items;
 using Kingmaker.Code.UI.MVVM.VM.ServiceWindows.Inventory;
+using Kingmaker.Code.UI.MVVM.VM.Slots;
 using Kingmaker.Controllers.TurnBased;
+using Kingmaker.ElementsSystem.ContextData;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.Items.Slots;
 using Kingmaker.UI.Common;
@@ -46,12 +48,25 @@ public partial class EquipmentChangeDuringCombatFeature : FeatureWithPatch {
         yield return AccessTools.Method(typeof(EquipmentSlot<BlueprintItemEquipment>), nameof(ItemSlot.CanRemoveItem));
     }
     [HarmonyPatch]
-    private static class EquipmentSlotPatch {
-        [HarmonyPatch(typeof(EquipmentSlot<BlueprintItemEquipment>), nameof(ItemSlot.IsItemSupported)), HarmonyPrefix]
-        private static bool EquipmentSlot_IsItemSupported_Patch(ItemSlot __instance, ItemEntity item, ref bool __result) {
-            var type = __instance.GetType();
-            __result = __instance.Owner != null && (type.IsGenericType ? type : type.BaseType).GetGenericArguments()[0].IsInstanceOfType(item?.Blueprint);
-            return false;
+    private static class IsItemSupportedCallerPatch {
+        [HarmonyTargetMethods]
+        private static IEnumerable<MethodBase> GetMethods() {
+            yield return AccessTools.Method(typeof(ItemSlot), nameof(ItemSlot.CanInsertItem));
+            yield return AccessTools.Method(typeof(ItemSlot), nameof(ItemSlot.PossibleEquipItem));
+            yield return AccessTools.Method(typeof(ItemSlotVM), nameof(ItemSlotVM.IsSlotAllowedToCompare));
+            yield return AccessTools.Method(typeof(UIUtilityItem), nameof(UIUtilityItem.IsTargetEquipmentSlotLocked));
+        }
+        [HarmonyTranspiler]
+        private static IEnumerable<CodeInstruction> IsItemSupportedTranspiler(IEnumerable<CodeInstruction> instructions) {
+            return instructions.MethodReplacer(AccessTools.Method(typeof(ItemSlot), nameof(ItemSlot.IsItemSupported)), AccessTools.Method(typeof(IsItemSupportedCallerPatch), nameof(IsItemSupportedInCombat)));
+        }
+        private static bool IsItemSupportedInCombat(ItemSlot slot, ItemEntity item) {
+            if (slot is HandSlot) {
+                return slot.IsItemSupported(item);
+            }
+            using (ContextData<ItemSlot.IgnoreLock>.Request()) {
+                return slot.IsItemSupported(item);
+            }
         }
     }
     [HarmonyTranspiler]
