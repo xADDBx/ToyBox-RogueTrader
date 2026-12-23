@@ -50,8 +50,9 @@ public partial class DialogEditorFeature : Feature {
             TitleGUI(title);
             using (VerticalScope()) {
                 var displayText = cue.DisplayText;
-                if (visited && displayText.Length > 50) {
-                    displayText = StripHTML(displayText).Substring(0, 50) + "...";
+                var stripped = StripHTML(displayText);
+                if (visited && stripped.Length > 50) {
+                    displayText = stripped.Substring(0, 50) + "...";
                 }
                 UI.Label($"{cue.name.Yellow()} {displayText.Orange()}");
                 var resultsText = StripHTML(DialogPreviewUtilities.GetCueResultText(cue)).Trim();

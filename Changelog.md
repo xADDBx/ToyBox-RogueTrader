@@ -2,6 +2,7 @@
 * (***chen8chen6***) New Feature: Open Augmentations Window
 * (***chen8chen6***) New Feature: Ignore Skill Check Success Rate When Out of Combat
 * (***chen8chen6***) New Feature: Disarm Traps On Triggered
+* (***ADDB***) Fix Dialog Tab sometimes throwing ArgumentOutOfRange
 
 ### ToyBox Rogue - Ver 2.0.35 (built for 1.7.2.2442)
 * (***ADDB***) Fix an issue where the respec button in party tab could be missing.
