@@ -162,7 +162,7 @@ public class GeneralSettings : AbstractJsonSettings {
     public bool EnableIgnoreLineOfSightAbilityRequirement = false;
     public bool EnableIgnoreTargetTooFarAbilityRequirement = false;
     public bool EnableIgnoreTargetTooCloseAbilityRequirement = false;
-    public bool EnableAlwaysPassSkillCheckWhenOutOfCombat = false;
+    public bool EnableIgnoreSkillCheckSuccessRateWhenOutOfCombat = false;
 
     // - Experience Multipliers
     public bool UseCombatExperienceMultiplier = false;

@@ -1,6 +1,6 @@
 ### ToyBox Rogue - Ver 2.0.36 (built for 1.7.2.2442)
 * (***chen8chen6***) New Feature: Open Augmentations Window
-* (***chen8chen6***) New Feature: Always Pass Skill Check When Out of Combat
+* (***chen8chen6***) New Feature: Ignore Skill Check Success Rate When Out of Combat
 * (***chen8chen6***) New Feature: Disarm Traps On Triggered
 * (***chen8chen6***) Fix dialog editor substring crash for text length less than 50 after striped.
 

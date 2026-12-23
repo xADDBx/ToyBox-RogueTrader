@@ -139,14 +139,6 @@
     "Original": "Resets the camera perspective to what it was before orbiting it.",
     "Translated": "Setzt die Kameraperspektive auf den Zustand vor dem Schwenken zurück."
   },
-  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Name": {
-    "Original": "Always Pass Skill Check When Out of Combat",
-    "Translated": null
-  },
-  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Description": {
-    "Original": "Party always pass skill check even at 0% success rate when out of combat.",
-    "Translated": null
-  },
   "ToyBox_Features_BagOfTricks_Cheats_CompleteUnlimitedActionsPerTurnFeature_Name": {
     "Original": "Don't use any AP",
     "Translated": "Keine AP verbrauchen"
@@ -225,6 +217,14 @@
   },
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreLineOfSightAbilityRequirementFeature_Description": {
     "Original": "",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Name": {
+    "Original": "Ignore Skill Check Success Rate When Out of Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Description": {
+    "Original": "When out of combat, party pass skill checks even at 0% success rate, unless they are doomed (by owlcat) to fail.",
     "Translated": null
   },
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Name": {

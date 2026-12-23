@@ -139,14 +139,6 @@
     "Original": "Resets the camera perspective to what it was before orbiting it.",
     "Translated": "将镜头视角重置为环绕旋转前的状态。"
   },
-  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Name": {
-    "Original": "Always Pass Skill Check When Out of Combat",
-    "Translated": "非战斗时无条件通过技能检定"
-  },
-  "ToyBox_Features_BagOfTricks_Cheats_AlwaysPassSkillCheckWhenOutOfCombat_Description": {
-    "Original": "Party always pass skill check even at 0% success rate when out of combat.",
-    "Translated": "非战斗时，即使检定成功率显示为0%，队伍也能无条件通过技能检定。"
-  },
   "ToyBox_Features_BagOfTricks_Cheats_CompleteUnlimitedActionsPerTurnFeature_Name": {
     "Original": "Don't use any AP",
     "Translated": "行动不消耗 AP"
@@ -226,6 +218,14 @@
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreLineOfSightAbilityRequirementFeature_Description": {
     "Original": "",
     "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Name": {
+    "Original": "Ignore Skill Check Success Rate When Out of Combat",
+    "Translated": "无视技能检定成功率（非战斗时）"
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Description": {
+    "Original": "When out of combat, party pass skill checks even at 0% success rate, unless they are doomed (by owlcat) to fail.",
+    "Translated": "非战斗时，即使技能检定成功率为0%，也能够通过检定。除非该检定被Owlcat设置为强制失败。"
   },
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Name": {
     "Original": "Ignore Ability Requirements - Too Close",

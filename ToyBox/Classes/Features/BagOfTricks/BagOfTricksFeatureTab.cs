@@ -93,7 +93,7 @@ public partial class BagOfTricksFeatureTab : FeatureTab {
         AddFeature(new LoadingWithBlueprintErrorsFeature(), m_QualityOfLifeText);
         AddFeature(new PressToSkipCutsceneFeature(), m_QualityOfLifeText);
         AddFeature(new RandomizeMainMenuThemeFeature(), m_QualityOfLifeText);
-        AddFeature(new AlwaysPassSkillCheckWhenOutOfCombat(), m_QualityOfLifeText);
+        AddFeature(new IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature(), m_QualityOfLifeText);
 
         AddFeature(new ModifyFactionReputationFeature(), m_RTFactionReputationLocalizedText);
 
