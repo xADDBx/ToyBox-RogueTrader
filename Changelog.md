@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.38 (built for 1.7.2.2533)
+* (***ADDB***) Fix Mechadendrite actions and browser throwing an exception for units with an empty Mechadendrite slot.
+
 ### ToyBox Rogue - Ver 2.0.37 (built for 1.7.2.2442)
 * (***ADDB***) Fix issue where the incompatibility system would unpatch itself; causing it to not notify users and allowing the default UI to run. This is actually pretty critical and I don't know how to get people to properly update ._.
 * (***ADDB***) Fix disabling "Allow Equipment Change During Combat" causing base game thing to break because an empty Harmony patch sticks around which breaks the generic original method.

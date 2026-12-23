@@ -16,7 +16,7 @@ public partial class RemoveMechadendriteBA : BlueprintActionFeature, IBlueprintA
 
     public bool CanExecute(BlueprintItemMechadendrite blueprint, ActionParameter parameter) {
         if (parameter.UnitParam is BaseUnitEntity unit) {
-            return unit.Body.Mechadendrites.Any(slot => slot?.Item?.Blueprint == blueprint);
+            return unit.Body.Mechadendrites.Any(slot => slot?.MaybeItem?.Blueprint == blueprint);
         } else {
             return false;
         }
@@ -24,11 +24,10 @@ public partial class RemoveMechadendriteBA : BlueprintActionFeature, IBlueprintA
     public bool Execute(BlueprintItemMechadendrite blueprint, ActionParameter parameter) {
         LogExecution(blueprint, parameter);
         var ch = parameter.UnitParam!;
-        var slot = ch.Body.Mechadendrites.First(slot => slot?.Item?.Blueprint == blueprint);
+        var slot = ch.Body.Mechadendrites.First(slot => slot?.MaybeItem?.Blueprint == blueprint);
         var item = slot.Item;
         _ = slot.RemoveItem(true, true);
         _ = ch.Body.Mechadendrites.Remove(slot);
-        _ = ch.View.Mechadendrites.Remove(item);
         try {
             _ = Game.Instance.Player.Inventory.Remove(item);
         } catch (Exception ex) {

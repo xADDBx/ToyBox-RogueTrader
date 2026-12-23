@@ -30,7 +30,7 @@ public partial class PartyBrowseMechadendritesFeature : Feature, INeedContextFea
     public void OnGui(BaseUnitEntity unit) {
         if (!m_CachedBrowsers.TryGetValue(unit, out var browser) || !m_IsValid.Contains(unit)) {
             browser ??= new(BPHelper.GetSortKey, BPHelper.GetSearchKey, null, func => BPLoader.GetBlueprintsOfType(func), overridePageWidth: (int)(EffectiveWindowWidth() - (40 * Main.UIScale)));
-            browser.UpdateItems(unit.Body.Mechadendrites.Select(f => f?.Item?.Blueprint as BlueprintItemMechadendrite).NotNull()!);
+            browser.UpdateItems(unit.Body.Mechadendrites.Select(f => f?.MaybeItem?.Blueprint as BlueprintItemMechadendrite).NotNull()!);
             _ = m_IsValid.Add(unit);
             m_CachedBrowsers[unit] = browser;
         }
