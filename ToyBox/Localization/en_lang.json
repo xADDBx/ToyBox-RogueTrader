@@ -147,14 +147,6 @@
     "Original": "This allows doing Infinite Actions per turn.",
     "Translated": null
   },
-  "ToyBox_Features_BagOfTricks_Cheats_DisarmTrapsOnTriggered_Name": {
-    "Original": "Disarm Traps on Triggered",
-    "Translated": null
-  },
-  "ToyBox_Features_BagOfTricks_Cheats_DisarmTrapsOnTriggered_Description": {
-    "Original": "Entering a trap zone will disarm traps instand of triggering them. Not compatible with feature: Prevent Traps from Triggering",
-    "Translated": null
-  },
   "ToyBox_Features_BagOfTricks_Cheats_EquipmentChangeDuringCombatFeature_Name": {
     "Original": "Equipment Change during Combat",
     "Translated": null
