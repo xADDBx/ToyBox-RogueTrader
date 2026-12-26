@@ -151,7 +151,11 @@ public partial class UnitModifyStatsFeature : FeatureWithPatch, INeedContextFeat
     }
     [HarmonyPatch(typeof(UnitHelper), nameof(UnitHelper.CreatePreview)), HarmonyPostfix]
     private static void UnitHelper_CreatePreview_Patch(BaseUnitEntity _this, ref BaseUnitEntity __result) {
-        if (InSaveSettings?.AppliedUnitStatChanges.TryGetValue(_this.UniqueId, out var changes) ?? false) {
+        var source = _this;
+        while (source.CopyOf.Entity is { } original) {
+            source = original;
+        }
+        if (InSaveSettings?.AppliedUnitStatChanges.TryGetValue(source.UniqueId, out var changes) ?? false) {
             foreach (var change in changes) {
                 try {
                     var modifiableValue2 = __result.Stats.GetStatOptional(change.Key) ?? AddStat(change.Key, __result);
