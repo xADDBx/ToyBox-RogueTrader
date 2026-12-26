@@ -211,6 +211,14 @@
     "Original": "",
     "Translated": null
   },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Name": {
+    "Original": "Ignore Skill Check Success Rate When Out of Combat",
+    "Translated": null
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Description": {
+    "Original": "When out of combat, party pass skill checks even at 0% success rate, unless they are doomed (by owlcat) to fail.",
+    "Translated": null
+  },
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Name": {
     "Original": "Ignore Ability Requirements - Too Close",
     "Translated": "Игнорировать требования способностей - Слишком близко"
@@ -370,6 +378,14 @@
   "ToyBox_Features_BagOfTricks_Common_GoToGlobalMapFeature_Description": {
     "Original": "Tries to load the sector map area. Don't use in prologue.",
     "Translated": "Пытается загрузить область карты сектора. Не используйте в прологе."
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
+    "Original": "Open Augmentations Window",
+    "Translated": "Открыть Аугментация"
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
+    "Original": "Opens the augmentations window (when available).",
+    "Translated": "Открывает Аугментация за репутацию фракции (когда доступно)."
   },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",

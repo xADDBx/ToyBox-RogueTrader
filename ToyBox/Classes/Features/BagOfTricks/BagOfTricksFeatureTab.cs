@@ -68,6 +68,7 @@ public partial class BagOfTricksFeatureTab : FeatureTab {
         AddFeature(new ChangeWeatherFeature(), m_CommonLocalizedText);
         AddFeature(new GiveAllItemsFeature(), m_CommonLocalizedText);
         AddFeature(new OpenReputationTradeWindowFeature(), m_CommonLocalizedText);
+        AddFeature(new OpenAugmentationsWindowFeature(), m_CommonLocalizedText);
 
         AddFeature(new PreviewDialogResultsFeature(), m_PreviewLocalizedText);
         AddFeature(new PreviewDialogConditionsFeature(), m_PreviewLocalizedText);
@@ -92,6 +93,7 @@ public partial class BagOfTricksFeatureTab : FeatureTab {
         AddFeature(new LoadingWithBlueprintErrorsFeature(), m_QualityOfLifeText);
         AddFeature(new PressToSkipCutsceneFeature(), m_QualityOfLifeText);
         AddFeature(new RandomizeMainMenuThemeFeature(), m_QualityOfLifeText);
+        AddFeature(new IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature(), m_QualityOfLifeText);
 
         AddFeature(new ModifyFactionReputationFeature(), m_RTFactionReputationLocalizedText);
 
