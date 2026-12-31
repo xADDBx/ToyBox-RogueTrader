@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.39 (built for 1.7.2.2639)
+* (***ADDB***) Fixed Portrait Browser being broken when even a single malformed/broken portrait is present.
+
 ### ToyBox Rogue - Ver 2.0.38 (built for 1.7.2.2533)
 * (***ADDB***) Fix Mechadendrite actions and browser throwing an exception for units with an empty Mechadendrite slot.
 

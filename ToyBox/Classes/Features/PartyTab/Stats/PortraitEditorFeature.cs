@@ -138,7 +138,7 @@ public partial class PortraitEditorFeature : Feature, INeedContextFeature<BaseUn
             if (m_BlueprintPortraitBrowser == null) {
                 m_BlueprintPortraitBrowser = new(BPHelper.GetSortKey, BPHelper.GetSearchKey, null,
                     func => BPLoader.GetBlueprintsOfType((IEnumerable<BlueprintPortrait> bps) => {
-                        func(bps.Where(bp => bp.FullLengthPortrait != null));
+                        func(bps.Where(bp => GetFullLengthPortraitSafe(bp) != null));
                     }), showDivBetweenItems: false, overridePageLimit: 18, overridePageWidth: (int)(EffectiveWindowWidth() * 0.9f), hideShowAllEvenWithFunc: true);
                 m_BlueprintPortraitBrowser.ForceShowAll();
             }
@@ -218,9 +218,22 @@ public partial class PortraitEditorFeature : Feature, INeedContextFeature<BaseUn
             }
         }
     }
+    private static readonly HashSet<BlueprintPortrait> m_BrokenBlueprintPortraits = [];
+    private static Sprite? GetFullLengthPortraitSafe(BlueprintPortrait portrait) {
+        if (m_BrokenBlueprintPortraits.Contains(portrait)) {
+            return null;
+        }
+        try {
+            return portrait.FullLengthPortrait;
+        } catch (Exception ex) {
+            _ = m_BrokenBlueprintPortraits.Add(portrait);
+            Warn($"Skipping broken portrait blueprint {portrait.name} ({portrait.AssetGuid})\n{ex}");
+            return null;
+        }
+    }
     public void OnPortraitGUI(BlueprintPortrait portrait, bool isButton = true, float scaling = 0.5f, int? targetWidth = null) {
         if (portrait != null) {
-            var sprite = portrait.FullLengthPortrait;
+            var sprite = GetFullLengthPortraitSafe(portrait);
             if (sprite == null) {
                 return;
             }
@@ -240,7 +253,7 @@ public partial class PortraitEditorFeature : Feature, INeedContextFeature<BaseUn
                 } else {
                     GUILayout.Label(sprite.texture, GUI.skin.button, Width(w), Height(h));
                 }
-                UI.Button(m_SavePortraitAsPngLocalizedText, () => {
+                _ = UI.Button(m_SavePortraitAsPngLocalizedText, () => {
                     try {
                         var portraitDir = new DirectoryInfo(Path.Combine(Main.ModEntry.Path, "Portraits", portrait.name));
                         if (!portraitDir.Exists) {
