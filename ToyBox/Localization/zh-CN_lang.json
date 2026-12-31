@@ -211,6 +211,14 @@
     "Original": "",
     "Translated": null
   },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Name": {
+    "Original": "Ignore Skill Check Success Rate When Out of Combat",
+    "Translated": "无视技能检定成功率（非战斗时）"
+  },
+  "ToyBox_Features_BagOfTricks_Cheats_IgnoreSkillCheckSuccessRateWhenOutOfCombatFeature_Description": {
+    "Original": "When out of combat, party pass skill checks even at 0% success rate, unless they are doomed (by owlcat) to fail.",
+    "Translated": "非战斗时，即使技能检定成功率为0%，也能够通过检定。除非该检定被Owlcat设置为强制失败。"
+  },
   "ToyBox_Features_BagOfTricks_Cheats_IgnoreTargetTooCloseAbilityRequirementFeature_Name": {
     "Original": "Ignore Ability Requirements - Too Close",
     "Translated": "忽略能力要求：目标过近"
@@ -370,6 +378,14 @@
   "ToyBox_Features_BagOfTricks_Common_GoToGlobalMapFeature_Description": {
     "Original": "Tries to load the sector map area. Don't use in prologue.",
     "Translated": "尝试载入星区地图区域。请勿在序章中使用。"
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
+    "Original": "Open Augmentations Window",
+    "Translated": "打开植入物窗口"
+  },
+  "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
+    "Original": "Opens the augmentations window (when available).",
+    "Translated": "在可用时打开植入物窗口"
   },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",
