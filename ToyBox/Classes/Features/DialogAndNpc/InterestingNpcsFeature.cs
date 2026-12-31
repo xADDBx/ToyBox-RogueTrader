@@ -253,7 +253,7 @@ public partial class InterestingNpcsFeature : Feature {
     }
 
     private static string CaptionString(Condition condition) {
-        return $"{condition.GetCaption().Orange()} -> {(condition.CheckCondition() ? m_TrueText.Green() : m_FalseText.Yellow())}";
+        return $"{condition.GetCaption().Orange()} -> {(condition.Check() ? m_TrueText.Green() : m_FalseText.Yellow())}";
     }
 
     private static string ColorByState(string text, QuestObjectiveState state) {

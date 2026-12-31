@@ -43,13 +43,13 @@ public static class InterestingNpcUtils {
     public static bool IsActive(this Element element) {
         return element switch {
             Conditional conditional => conditional.ConditionsChecker.Check(),
-            Condition condition => condition.CheckCondition(),
+            Condition condition => condition.Check(),
             _ => false,
         };
     }
 
     public static bool IsActive(this ConditionsChecker checker) {
-        return checker.Conditions.Any(c => c.CheckCondition());
+        return checker.HasConditions && checker.Check();
     }
 
     public static bool IsQuestRelated(this Element element) {
