@@ -1,5 +1,7 @@
 ﻿using Kingmaker.Blueprints.Items.Equipment;
+using Kingmaker.ElementsSystem.ContextData;
 using Kingmaker.EntitySystem.Entities;
+using Kingmaker.Items.Slots;
 using ToyBox.Classes.Infrastructure.Features;
 using ToyBox.Infrastructure.Utilities;
 
@@ -14,7 +16,7 @@ public partial class AddMechadendriteBA : BlueprintActionFeature, IBlueprintActi
 
     public bool CanExecute(BlueprintItemMechadendrite blueprint, ActionParameter parameter) {
         if (parameter.UnitParam is BaseUnitEntity unit) {
-            return !unit.Body.Mechadendrites.Any(slot => slot?.Item?.Blueprint == blueprint);
+            return !unit.Body.Mechadendrites.Any(slot => slot?.MaybeItem?.Blueprint == blueprint);
         } else {
             return false;
         }
@@ -22,10 +24,11 @@ public partial class AddMechadendriteBA : BlueprintActionFeature, IBlueprintActi
     public bool Execute(BlueprintItemMechadendrite blueprint, ActionParameter parameter) {
         LogExecution(blueprint, parameter);
         var ch = parameter.UnitParam!;
-        var slot = new Kingmaker.Items.Slots.EquipmentSlot<BlueprintItemMechadendrite>(ch);
+        var slot = new EquipmentSlot<BlueprintItemMechadendrite>(ch);
         ch.Body.Mechadendrites.Add(slot);
-        ch.Body.TryInsertItem(blueprint, slot);
-        ch.View.Mechadendrites.Add(slot.Item);
+        using (ContextData<ItemSlot.IgnoreLock>.Request()) {
+            ch.Body.TryInsertItem(blueprint, slot);
+        }
         return true;
     }
     public bool? OnGui(BlueprintItemMechadendrite blueprint, bool isFeatureSearch, ActionParameter parameter) {

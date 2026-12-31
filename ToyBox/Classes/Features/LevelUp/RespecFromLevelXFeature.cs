@@ -34,7 +34,7 @@ public partial class RespecFromLevelXFeature : FeatureWithPatch {
             using (HorizontalScope()) {
                 Space(25);
                 using (VerticalScope()) {
-                    UI.DisclosureToggle(ref m_ShowDisclaimer, m_TryToKeepThisFeatureActivatedAftLocalizedText.Orange());
+                    _ = UI.DisclosureToggle(ref m_ShowDisclaimer, m_TryToKeepThisFeatureActivatedAftLocalizedText.Orange());
                     if (m_ShowDisclaimer) {
                         using (HorizontalScope()) {
                             Space(35);
@@ -81,7 +81,7 @@ public partial class RespecFromLevelXFeature : FeatureWithPatch {
                             }
                         }
                         Space(5);
-                        UI.TextField(ref m_CustomLevel, null, GUILayout.MinWidth(100 * Main.UIScale), GUILayout.MaxWidth(300 * Main.UIScale));
+                        _ = UI.TextField(ref m_CustomLevel, null, GUILayout.MinWidth(100 * Main.UIScale), GUILayout.MaxWidth(300 * Main.UIScale));
                         Space(5);
                         if (UI.Button(m_ApplyCustomLevelLocalizedText)) {
                             Settings.CurrentRespecLevelSetting = m_CustomLevel;
@@ -151,7 +151,7 @@ public partial class RespecFromLevelXFeature : FeatureWithPatch {
     private static void BlueprintUnit_CreateEntity_Patch(BlueprintUnit __instance, BaseUnitEntity __result) {
         // Don't do this for e.g. Mercenaries
         if (__instance.GetDefaultLevel() > 0) {
-            if (ContextData<UnitHelper.PreviewUnit>.Current && (InSaveSettings?.LastRespecLevelForUnit?.TryGetValue(__instance.AssetGuid, out _) ?? false)) {
+            if (ContextData<UnitHelper.PreviewUnit>.Current && (InSaveSettings?.LastRespecLevelForUnit?.TryGetValue(__result.Blueprint.AssetGuid, out _) ?? false)) {
                 __result.Progression.Respec();
             }
         }

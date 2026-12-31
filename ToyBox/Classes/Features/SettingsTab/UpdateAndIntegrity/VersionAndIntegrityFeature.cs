@@ -35,7 +35,15 @@ public partial class VersionCompatabilityFeature : FeatureWithPatch, INeedEarlyI
     private static void UnityModManager_UI_Postfix(UnityModManager.UI __instance) {
         if (VersionChecker.ResultOfCheck.HasValue && !VersionChecker.ResultOfCheck.Value) {
             __instance.ShowModSettings = UnityModManager.ModEntries.FindIndex(mod => mod == Main.ModEntry);
+            m_IsCausingUnload = true;
             _ = Main.ModEntry.OnUnload(Main.ModEntry);
+            m_IsCausingUnload = false;
+        }
+    }
+    private static bool m_IsCausingUnload = false;
+    public override void Unload() {
+        if (!m_IsCausingUnload) {
+            base.Unload();
         }
     }
     [LocalizedString("ToyBox_Features_SettingsFeatures_UpdateAndIntegrity_VersionCompatabilityFeature_ModVersionIsNotCompatibleWithThi", "Mod Version is not compatible with this game version!")]
