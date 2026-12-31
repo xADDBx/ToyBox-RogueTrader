@@ -1,3 +1,6 @@
+### ToyBox Rogue - Ver 2.0.40 (built for 1.7.2.2639)
+* (***ADDB***) Add "Level Up" => "Allow Partial Level Up"
+
 ### ToyBox Rogue - Ver 2.0.39 (built for 1.7.2.2639)
 * (***ADDB***) Fixed Portrait Browser being broken when even a single malformed/broken portrait is present.
 

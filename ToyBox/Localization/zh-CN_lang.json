@@ -1363,6 +1363,14 @@
     "Original": "Feature Search",
     "Translated": "功能搜索"
   },
+  "ToyBox_Features_LevelUp_AllowPartialLevelUpFeature_Name": {
+    "Original": "Allow Partial Level Up",
+    "Translated": "允许分次升级"
+  },
+  "ToyBox_Features_LevelUp_AllowPartialLevelUpFeature_Description": {
+    "Original": "Allows completing a career level-up at any time. Fully selected ranks are applied; the remaining ranks are kept for later. Selections in an unfinished rank are discarded. Does not work with the controller UI.",
+    "Translated": "可随时完成职业升级。已完成全部选择的等级会生效，其余等级会保留到以后使用。尚未选完的等级中，已做的选择不会保留。不支持手柄界面。"
+  },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
     "Original": "Allow Skipping Selections",
     "Translated": "允许跳过选择"

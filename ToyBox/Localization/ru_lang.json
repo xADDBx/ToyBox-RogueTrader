@@ -1363,6 +1363,14 @@
     "Original": "Feature Search",
     "Translated": "Поиск функций"
   },
+  "ToyBox_Features_LevelUp_AllowPartialLevelUpFeature_Name": {
+    "Original": "Allow Partial Level Up",
+    "Translated": "Разрешить частичное повышение уровня"
+  },
+  "ToyBox_Features_LevelUp_AllowPartialLevelUpFeature_Description": {
+    "Original": "Allows completing a career level-up at any time. Fully selected ranks are applied; the remaining ranks are kept for later. Selections in an unfinished rank are discarded. Does not work with the controller UI.",
+    "Translated": "Позволяет в любой момент завершить повышение уровня архетипа. Полностью заполненные ранги применяются, а остальные сохраняются на потом. Выбор в незавершенном ранге сбрасывается. Не работает с интерфейсом для геймпада."
+  },
   "ToyBox_Features_LevelUp_AllowSkippingTalentsFeature_Name": {
     "Original": "Allow Skipping Selections",
     "Translated": "Разрешить пропуск выбора"

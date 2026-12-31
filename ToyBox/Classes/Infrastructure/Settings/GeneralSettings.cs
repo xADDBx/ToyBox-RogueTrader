@@ -232,6 +232,7 @@ public class GeneralSettings : AbstractJsonSettings {
     public bool EnableAllowSkippingTalents = false;
     public bool AllowSkippingTalents = true;
     public bool AllowSkippingAbilities = false;
+    public bool EnableAllowPartialLevelUp = false;
 
 
     // Party

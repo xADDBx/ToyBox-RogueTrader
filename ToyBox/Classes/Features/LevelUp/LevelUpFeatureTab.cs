@@ -11,5 +11,6 @@ public partial class LevelUpFeatureTab : FeatureTab {
         AddFeature(new RespecFromLevelXFeature());
         AddFeature(new TalentSelectionMultiplierFeature());
         AddFeature(new AllowSkippingTalentsFeature());
+        AddFeature(new AllowPartialLevelUpFeature());
     }
 }

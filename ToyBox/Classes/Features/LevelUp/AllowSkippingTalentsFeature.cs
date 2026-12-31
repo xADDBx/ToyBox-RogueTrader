@@ -47,7 +47,7 @@ public partial class AllowSkippingTalentsFeature : FeatureWithPatch {
         return (Settings.AllowSkippingTalents && TalentSelectionMultiplierFeature.IsTalentSelection(selection)) || (Settings.AllowSkippingAbilities && TalentSelectionMultiplierFeature.IsAbilitySelection(selection));
     }
 
-    private static bool CanSkip(SelectionState selection) {
+    internal static bool CanSkip(SelectionState selection) {
         return selection.Path is BlueprintCareerPath && CanSkip(selection.Blueprint);
     }
 
