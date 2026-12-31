@@ -1,4 +1,4 @@
-### ToyBox Rogue - Ver 2.0.39 (built for 1.7.2.2533)
+### ToyBox Rogue - Ver 2.0.39 (built for 1.7.2.2639)
 * (***chen8chen6***) New Feature: Open Augmentations Window
 * (***chen8chen6***) New Feature: Ignore Skill Check Success Rate When Out of Combat
 * (***ADDB***) Fix Dialog Tab sometimes throwing ArgumentOutOfRange
