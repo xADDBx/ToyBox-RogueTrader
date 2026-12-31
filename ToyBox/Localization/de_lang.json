@@ -381,11 +381,11 @@
   },
   "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
     "Original": "Open Augmentations Window",
-    "Translated": "Augmentation öffnen"
+    "Translated": null
   },
   "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
     "Original": "Opens the augmentations window (when available).",
-    "Translated": "Öffnet das Augmentation für den Fraktionsruf, sofern verfügbar."
+    "Translated": null
   },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",

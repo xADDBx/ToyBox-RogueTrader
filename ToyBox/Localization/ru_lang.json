@@ -381,11 +381,11 @@
   },
   "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Name": {
     "Original": "Open Augmentations Window",
-    "Translated": "Открыть Аугментация"
+    "Translated": null
   },
   "ToyBox_Features_BagOfTricks_Common_OpenAugmentationsWindowFeature_Description": {
     "Original": "Opens the augmentations window (when available).",
-    "Translated": "Открывает Аугментация за репутацию фракции (когда доступно)."
+    "Translated": null
   },
   "ToyBox_Features_BagOfTricks_Common_OpenReputationTradeWindowFeature_Name": {
     "Original": "Open Trade Window",
